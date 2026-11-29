@@ -378,14 +378,30 @@ body {
     overflow: hidden;
 }
 
+/* The detail page box is landscape but 5% of the photos are portrait.
+   object-fit: cover was cutting up to 63% off those, so show the whole
+   image and fill the gap with a blurred copy of itself. */
+.image-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--room-photo);
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) brightness(0.55);
+    transform: scale(1.15);
+    z-index: 0;
+}
+
 .image-placeholder img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 1;
 }
 
 .image-placeholder-text {
@@ -696,7 +712,7 @@ body {
     }
     
     .image-placeholder img {
-        object-fit: cover;
+        object-fit: contain;
         width: 100%;
         height: 100%;
     }

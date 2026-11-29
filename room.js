@@ -233,6 +233,7 @@
             }
             
             if (photoUrl) {
+                photoContainer.style.setProperty('--room-photo', `url("${photoUrl}")`);
                 photoContainer.innerHTML = `<img src="${photoUrl}" alt="${room.name}">`;
             } else {
                 photoContainer.innerHTML = `
