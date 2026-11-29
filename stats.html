@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=202611290125">
+    <link rel="stylesheet" href="style.css?v=202611290141">
     <style>
         .stats-hero {
             background: #1a1a1a;
@@ -536,8 +536,11 @@
                 
                 rows.forEach(row => {
                     if (!row[0]) return; // Skip empty rows
-                    // Unplayed rooms carry no rating from either of us.
-                    if (!(row[mikeRatingIdx] || '').trim() &&
+                    // A room booked but not yet played has a Together # and no
+                    // ratings. A solo play has no Together # and is a real room,
+                    // so it still counts toward that person's individual total.
+                    if (Number.isFinite(parseInt(row[togetherIdx])) &&
+                        !(row[mikeRatingIdx] || '').trim() &&
                         !(row[mattRatingIdx] || '').trim()) return;
                     
                     const roomName = row[roomNameIdx] || '';
@@ -877,6 +880,6 @@
             <div class="mobile-nav-label">TERPECA</div>
         </a>
     </nav>
-    <script src="ptr.js?v=202611290125"></script>
+    <script src="ptr.js?v=202611290141"></script>
 </body>
 </html>
