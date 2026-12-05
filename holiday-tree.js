@@ -1,0 +1,163 @@
+/* Seasonal: a small tree in the corner of the home page. Click it, enter the
+   combination from the holiday card, and the Krampus card opens.
+
+   The code is stored as a salted hash rather than in the clear, so the page
+   source does not simply hand it over. Four digits are brute-forceable in a
+   blink, so this is decoration, not security.
+
+   To retire this in January: delete the <script src="holiday-tree.js"> line
+   from index.html. Nothing else references it. */
+(function () {
+    var CODE_HASH = '0f9a173a4f00182d';          // sha256('lq2026:1205'), first 16 hex
+    var KEY = 'lq-krampus-v1';
+    var ART = 'sitemedia/holiday/krampus.svg';
+
+    var css = ''
+      + '.xmas-tree{position:fixed;left:16px;bottom:16px;z-index:900;width:58px;height:70px;'
+      +   'border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}'
+      + '.xmas-tree:hover{transform:translateY(-3px)}'
+      + '.xmas-tree{transition:transform .2s}'
+      + '.xmas-tree .bulb{animation:xmasTwinkle 2.4s ease-in-out infinite}'
+      + '.xmas-tree .b2{animation-delay:.5s}.xmas-tree .b3{animation-delay:1s}'
+      + '.xmas-tree .b4{animation-delay:1.5s}.xmas-tree .b5{animation-delay:2s}'
+      + '@keyframes xmasTwinkle{0%,100%{opacity:1}50%{opacity:.25}}'
+      + '.kr-wrap{position:fixed;inset:0;z-index:1200;background:rgba(12,10,20,.82);'
+      +   'display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}'
+      + '.kr-wrap.open{display:flex}'
+      + '.kr-box{background:#1b1826;color:#efeaf7;max-width:460px;width:100%;border-radius:14px;'
+      +   'overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.6);margin:auto}'
+      + '.kr-box img{display:block;width:100%}'
+      + '.kr-pad{padding:20px 22px 24px}'
+      + '.kr-pad h2{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.9rem;letter-spacing:2px;'
+      +   'line-height:1;color:#e8c979;margin-bottom:4px}'
+      + '.kr-pad .date{font-size:.82rem;letter-spacing:2px;text-transform:uppercase;color:#9b93b4;margin-bottom:14px}'
+      + '.kr-pad p{font-size:.95rem;line-height:1.55;margin-bottom:10px;color:#ded8ec}'
+      + '.kr-sign{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-size:1.1rem;color:#e8c979}'
+      + '.kr-gate{padding:22px}'
+      + '.kr-gate h2{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.6rem;letter-spacing:1.5px;'
+      +   'color:#e8c979;line-height:1.05;margin-bottom:6px}'
+      + '.kr-gate p{font-size:.92rem;color:#c7c0da;margin-bottom:14px}'
+      + '.kr-row{display:flex;gap:9px}'
+      + '.kr-row input{flex:1 1 auto;min-width:0;font:inherit;font-size:1.25rem;letter-spacing:7px;'
+      +   'text-align:center;padding:11px 10px;border-radius:9px;border:1px solid #4a4260;'
+      +   'background:#13111c;color:#fff}'
+      + '.kr-row input:focus{outline:2px solid #e8c979;outline-offset:1px}'
+      + '.kr-row button{flex:0 0 auto;font:inherit;font-weight:700;border:0;border-radius:9px;'
+      +   'padding:11px 18px;background:#e8c979;color:#241f16;cursor:pointer}'
+      + '.kr-miss{display:none;color:#e58b8b;font-size:.85rem;margin-top:9px}'
+      + '.kr-gate.miss .kr-miss{display:block}'
+      + '.kr-close{position:absolute;top:14px;right:16px;z-index:2;background:rgba(0,0,0,.45);'
+      +   'color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:19px;cursor:pointer;line-height:1}'
+      + '@media (prefers-reduced-motion:reduce){.xmas-tree,.xmas-tree .bulb{transition:none;animation:none}}';
+
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+
+    var tree = document.createElement('button');
+    tree.className = 'xmas-tree';
+    tree.type = 'button';
+    tree.setAttribute('aria-label', 'Open the holiday card');
+    tree.title = 'Holiday card';
+    tree.innerHTML =
+      '<svg viewBox="0 0 58 70" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="25" y="56" width="8" height="11" fill="#6b4a2f"/>' +
+        '<path d="M29 4 L41 25 L17 25 Z" fill="#2f6136"/>' +
+        '<path d="M29 17 L46 40 L12 40 Z" fill="#37713e"/>' +
+        '<path d="M29 31 L51 58 L7 58 Z" fill="#2f6136"/>' +
+        '<path d="M29 1 l2.6 5.4 5.9.8 -4.3 4.1 1 5.9 -5.2-2.8 -5.2 2.8 1-5.9 -4.3-4.1 5.9-.8Z" fill="#e8c979"/>' +
+        '<circle class="bulb" cx="24" cy="23" r="2.1" fill="#ff5a5a"/>' +
+        '<circle class="bulb b2" cx="36" cy="36" r="2.1" fill="#ffd166"/>' +
+        '<circle class="bulb b3" cx="20" cy="38" r="2.1" fill="#6ad3ff"/>' +
+        '<circle class="bulb b4" cx="40" cy="52" r="2.1" fill="#ff8ad1"/>' +
+        '<circle class="bulb b5" cx="18" cy="53" r="2.1" fill="#ffd166"/>' +
+      '</svg>';
+    document.body.appendChild(tree);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'kr-wrap';
+    wrap.innerHTML =
+      '<div class="kr-box" style="position:relative">' +
+        '<button class="kr-close" type="button" aria-label="Close">&times;</button>' +
+        '<div class="kr-gate" id="krGate">' +
+          '<h2>Something Is Waiting Out There</h2>' +
+          '<p>You found the tree. Now you need the four digits from the card.</p>' +
+          '<div class="kr-row">' +
+            '<input id="krCode" type="text" inputmode="numeric" maxlength="4" ' +
+                   'autocomplete="off" placeholder="0000" aria-label="Four digit code">' +
+            '<button type="button" id="krGo">Open</button>' +
+          '</div>' +
+          '<p class="kr-miss">Not the one. The cats would know.</p>' +
+        '</div>' +
+        '<div id="krCard" hidden>' +
+          '<img src="' + ART + '" alt="Krampus in a snowy pine wood under a full moon">' +
+          '<div class="kr-pad">' +
+            '<h2>Krampusnacht</h2>' +
+            '<p class="date">The Fifth of December</p>' +
+            '<p>Everyone else spends December waiting on the one who brings presents. ' +
+               'We have always been more interested in the other one.</p>' +
+            '<p>He keeps a list too. He checks it twice. He has read yours, and the ' +
+               'verdict is that you are fine &mdash; mostly, narrowly, on a technicality.</p>' +
+            '<p>So no chains this year, no sack, no cold walk into the pines. ' +
+               'Just the treat, the tree, and the warm end of winter.</p>' +
+            '<p class="kr-sign">Happy holidays from the Lock Quest Monsters</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var gate = wrap.querySelector('#krGate');
+    var card = wrap.querySelector('#krCard');
+    var input = wrap.querySelector('#krCode');
+
+    function unlocked() {
+        try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    }
+    function remember() {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+    function show() {
+        gate.hidden = true;
+        card.hidden = false;
+    }
+    if (unlocked()) show();
+
+    function open() {
+        wrap.classList.add('open');
+        if (!card.hidden) return;
+        setTimeout(function () { input.focus(); }, 60);
+    }
+    function close() { wrap.classList.remove('open'); }
+
+    async function check() {
+        var v = (input.value || '').replace(/[^0-9a-z]/gi, '').toUpperCase();
+        if (!v) return;
+        var hex;
+        try {
+            var buf = new TextEncoder().encode('lq2026:' + v);
+            var out = await crypto.subtle.digest('SHA-256', buf);
+            hex = Array.prototype.map
+                .call(new Uint8Array(out), function (b) { return b.toString(16).padStart(2, '0'); })
+                .join('').slice(0, 16);
+        } catch (e) {
+            gate.querySelector('.kr-miss').textContent =
+                'This needs https. Open lockquests.com rather than a local file.';
+            gate.classList.add('miss');
+            return;
+        }
+        if (hex === CODE_HASH) { remember(); show(); }
+        else { gate.classList.add('miss'); }
+    }
+
+    tree.addEventListener('click', open);
+    wrap.querySelector('.kr-close').addEventListener('click', close);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) close();
+    });
+    wrap.querySelector('#krGo').addEventListener('click', check);
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); check(); }
+    });
+    input.addEventListener('input', function () { gate.classList.remove('miss'); });
+})();
