@@ -1,5 +1,10 @@
-/* Seasonal: a small glowing snowman in the corner of the home page. Click it,
-   enter the combination from the holiday card, and the Krampus card opens.
+/* Seasonal: a small glowing snowman in the site header, next to the nav.
+   Click it, enter the combination from the holiday card, and the Krampus
+   card opens.
+
+   It lives in .header-right (not a fixed corner button) so it stays
+   visible on mobile too, where .nav is hidden and the fixed bottom nav
+   would otherwise cover a floating corner icon.
 
    The code is stored as a salted hash rather than in the clear, so the page
    source does not simply hand it over. Four digits are brute-forceable in a
@@ -13,14 +18,15 @@
     var ART = 'sitemedia/holiday/krampus.svg';
 
     var css = ''
-      + '.xmas-tree{position:fixed;left:12px;bottom:12px;z-index:900;width:72px;height:86px;'
-      +   'border:0;background:none;cursor:pointer;padding:0;'
-      +   'filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(173,216,255,.65)) drop-shadow(0 3px 6px rgba(0,0,0,.35));'
+      + '.xmas-tree{order:-1;flex:0 0 auto;width:40px;height:48px;'
+      +   'border:0;background:none;cursor:pointer;padding:0;margin-right:4px;'
+      +   'filter:drop-shadow(0 0 7px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(173,216,255,.7));'
       +   'animation:xmasGlow 2.6s ease-in-out infinite}'
-      + '.xmas-tree:hover{transform:translateY(-3px)}'
+      + '.xmas-tree:hover{transform:translateY(-2px)}'
       + '.xmas-tree{transition:transform .2s}'
-      + '@keyframes xmasGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(173,216,255,.65)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}'
-      +   '50%{filter:drop-shadow(0 0 16px rgba(255,255,255,1)) drop-shadow(0 0 30px rgba(173,216,255,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}}'
+      + '@keyframes xmasGlow{0%,100%{filter:drop-shadow(0 0 7px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(173,216,255,.7))}'
+      +   '50%{filter:drop-shadow(0 0 11px rgba(255,255,255,1)) drop-shadow(0 0 20px rgba(173,216,255,.95))}}'
+      + '@media (max-width:768px){.xmas-tree{width:34px;height:41px;margin-right:2px}}'
       + '.kr-wrap{position:fixed;inset:0;z-index:1200;background:rgba(12,10,20,.82);'
       +   'display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}'
       + '.kr-wrap.open{display:flex}'
@@ -86,7 +92,12 @@
         '<circle cx="36" cy="40" r="1.3" fill="#2d2d2d"/>' +
         '<circle cx="36" cy="44.5" r="1.3" fill="#2d2d2d"/>' +
       '</svg>';
-    document.body.appendChild(tree);
+    var headerRight = document.querySelector('.header-right');
+    if (headerRight) {
+        headerRight.insertBefore(tree, headerRight.firstChild);
+    } else {
+        document.body.appendChild(tree);
+    }
 
     var wrap = document.createElement('div');
     wrap.className = 'kr-wrap';
