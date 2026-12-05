@@ -100,6 +100,8 @@
                'verdict is that you are fine &mdash; mostly, narrowly, on a technicality.</p>' +
             '<p>So no chains this year, no sack, no cold walk into the pines. ' +
                'Just the treat, the tree, and the warm end of winter.</p>' +
+            '<p><b>Go ahead and open the lock on the card.</b> Same four digits. ' +
+               'The treat is yours.</p>' +
             '<p class="kr-sign">Happy holidays from the Lock Quest Monsters</p>' +
           '</div>' +
         '</div>' +

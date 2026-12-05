@@ -6,94 +6,99 @@ Printed insert: holiday-card-cat.html (5.5 x 8.5in, both sides of one sheet)
 
 === SIDE ONE — THE STORY ===============================================
 
-Every December the Lock Quest Monsters come up out of the escape rooms to
-do something nice for somebody. It does not come naturally; we are better
-at counting padlocks in the dark than at wrapping paper. But we try, and
-this year we tried hard. We even found a treat so good that no cat on
-earth could stay furious while eating it.
+Every December the Lock Quest Monsters try to do something nice for
+somebody. We are much better at escape rooms than we are at wrapping
+paper, but we try. This year we found a treat so good that no cat could
+stay angry while eating it.
 
-Then, somewhere between the wrapping and the giving, the cats found the
-catnip.
+Then the cats got into the catnip.
 
-What followed is best described as weather. The tree leaned. The stockings
-came off the mantel and went down the hall by committee. There is tinsel
-in the kitchen, tinsel in the laundry, and tinsel in two places we would
-rather not discuss. All eight of them are awake and delighted and tearing
-through Christmas like it owes them money.
+They have been through the entire house. The tree is leaning. The
+stockings are off the mantel and somewhere in the hallway. There is
+tinsel in the kitchen, tinsel in the laundry, and tinsel in a few places
+we would rather not talk about. All eight of them are awake and very
+pleased with themselves.
 
-One thing in this house will settle a cat in that condition, and it is
-that treat. We know, because we bought it for exactly this. We also sealed
-it in this envelope and clamped a four-digit lock on it, on the reasoning
-that Christmas was weeks away. The cats are not interested in weeks. They
-have been EXTREMELY CLEAR about the weeks.
+The treat would calm them down. The problem is that we sealed it in this
+envelope and put a four-digit lock on it, because it was supposed to be a
+Christmas present. The cats do not want to wait for Christmas, and they
+have made that VERY CLEAR.
 
-Which is where you come in. Somewhere in the havoc they knocked the
-combination loose, and the four digits are scattered through the house
-now. One is lying in the tinsel. One is filed in our escape room logbook.
-One is hiding in the small print nobody reads. One is in a pile of gift
-tags that appear to have started doing arithmetic.
+So we need your help. While they were tearing around the house, the cats
+scattered the four digits of the combination. One is in the tinsel under
+the tree. One is in our escape room logbook. One is on the back of this
+card. One is in the pile of gift tags they left on the floor.
 
-   > Four puzzles. One digit each. In the right order they open the lock,
-   > the treat comes out, and the house is ours again. Please hurry —
-   > they're back up on the counter.
+   > Four puzzles, one digit each. Find all four, put them in order, and
+   > the cats get their treat.
 
                                                           TURN OVER →
 
 
 === SIDE TWO — THE FOUR DIGITS =========================================
 
-Left to right, in the order they're written here.
-
-
 1 · THE TINSEL                                           [ answer: 1 ]
 
-Start with the mess, because the mess is not a mess. Stand back from the
-tinsel on this card and you'll see the strands settled into shapes rather
-than a heap — letters, in a code older than any of us, with a key beside
-them to read it by. The tinsel is spelling a number.
+The cats dragged tinsel through the whole house, but the pile under the
+tree did not land like the rest of it. The strands are lying in shapes,
+so we copied them down exactly as we found them:
 
-   (pigpen, drawn as tinsel, spelling ONE — art on the card)
+   [ three pigpen symbols drawn as tinsel, printed on the card itself ]
+   [ the decoding key is drawn inside the physical card ]
+
+The key for reading them is inside the card. The shapes spell a number.
+
+   (pigpen cipher spelling ONE — the three glyphs are now rendered
+    directly on the insert as tinsel-strand art; the key goes in the card)
 
 
 2 · THE LIST                                             [ answer: 2 ]
 
-The second is filed, which is the one orderly thing about this evening.
-A cat has parked herself on the laptop, open to lockquests.com, where we
-log every room we've escaped. Find room #659 — a holiday room whose name
-is advice about a certain famous list. Santa makes it, then goes over it.
-How many times does he check?
+One of the cats has been on the laptop all evening and will not move. She
+has it open to lockquests.com, where we keep a log of every escape room
+we have done, and she is sitting on room #659. It is a Christmas room.
+There is a number hiding in its name.
 
-   (#659 is "Check It Twice" on lockquests.com)
+   (#659 is "Check It Twice" on lockquests.com — doesn't name Santa so
+    the answer can't be guessed without looking it up)
 
 
 3 · THE FINE PRINT                                       [ answer: 0 ]
 
-One cat spent ten minutes batting at the back of this card and we assumed
-she was just being a cat. She wasn't. Turn it over, past the greeting,
-down to the letters so small they're practically a rumour: there's a
-warning there about eating it. Take it literally. How many of these
-should be eaten?
+Another cat spent ten minutes batting at the back of this card. We
+ignored her until we turned it over and found a strange warning in the
+small print at the bottom, about eating the card. Take the warning
+seriously. How many of these cards should be eaten?
 
-   (needs the ingestion-hazard line printed on the back of the card)
+   (needs the ingestion-hazard line printed on the back of the physical
+    card)
 
 
-4 · THE HEADCOUNT                                        [ answer: 5 ]
+4 · THE GIFT TAGS                                        [ answer: 5 ]
 
-And while you were reading that, they got the gift tags. Every tag, off
-every present, dragged to the middle of the floor and arranged into what
-we can only call a ledger: eight cats, two wreaths, three stockings,
-stacked in rows like they're going somewhere. Work out what each one is
-worth. Then solve the bottom line.
+Last, they pulled the gift tags off every present and left them in rows
+on the floor. Work out what each tag is worth, then solve the bottom row.
 
-   (symbol maths on the card — 8 cats, 2 wreaths, 3 stockings, = 5)
+   cat + cat + cat        = 12      (cat = 4)
+   cat + stocking          = 7       (stocking = 3)
+   stocking − wreath       = 1       (wreath = 2)
+   -----------------------------
+   cat + stocking − wreath = ?       (4 + 3 − 2 = 5)
+
+   (rendered as a flat-icon equation block on the insert: cat / stocking
+    / wreath symbols, solved top to bottom, answer = 5)
 
 
 --- CLOSING -------------------------------------------------------------
 
    [ _ ] [ _ ] [ _ ] [ _ ]
 
-Four digits, in order, and the treat is theirs.
+Got all four? Don't open the lock yet. Go to lockquests.com, find the
+little tree in the corner of the page, and give it the four digits.
+Then do what it tells you.
 
 Merry Christmas from the Lock Quest Monsters
 
-There's a tree waiting on lockquests.com. It wants four digits too.
+   (the tree on the site gates the Krampus reveal at code 1205; the
+    Krampus card's closing line now tells them to go ahead and open the
+    physical lock on the card — same four digits)
