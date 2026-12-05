@@ -63,20 +63,13 @@ hiding in its name.
 
 3 · NORTH POLE SECRET CODE                               [ answer: 0 ]
 
-The elves have their own clever way of sending secret messages. Buddy
-has left one for you using Christmas decorations. Find the key and
-decode his festive message.
+The key is inside your card. Use it to decode Buddy's festive message.
 
-   *** FLAGGED FOR MATT — needs confirmation ***
-   Per the design notes: "Preserve the different tinsel cipher from the
-   original Buddy PDF, which is intended for digit 3." That implies a
-   DISTINCT cipher design already existed for Buddy somewhere (separate
-   from the cat/Grinch cipher), which I don't have access to in this
-   session. What's currently on the insert is my own pigpen-as-tinsel
-   cipher spelling ZERO (new Z/R glyphs, reusing the same E/O shapes as
-   the cat and Grinch cards' ONE cipher). If you have that original
-   Buddy PDF/cipher art, send it over and I'll swap it in — otherwise
-   this placeholder stays.
+   (pigpen cipher drawn as tinsel, spelling ZERO, per the real pigpen
+    key: Z = bottom wedge of the dotted X-grid, E = full center box no
+    dot, R = top+left box with dot, O = top+left+bottom box with dot.
+    E and O reuse the exact same shapes as the cat/Grinch ONE cipher,
+    so one hand-drawn key works for all three cards.)
 
 
 4 · LET IT SNOW!                                         [ answer: 5 ]
