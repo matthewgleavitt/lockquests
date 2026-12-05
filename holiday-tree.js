@@ -112,7 +112,7 @@
                    'autocomplete="off" placeholder="0000" aria-label="Four digit code">' +
             '<button type="button" id="krGo">Open</button>' +
           '</div>' +
-          '<p class="kr-miss">Not the one. The cats would know.</p>' +
+          '<p class="kr-miss">Not quite. Check your answers again.</p>' +
         '</div>' +
         '<div id="krCard" hidden>' +
           '<img src="' + ART + '" alt="Krampus in a snowy pine wood under a full moon">' +
