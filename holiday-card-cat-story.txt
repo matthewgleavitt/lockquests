@@ -70,14 +70,12 @@ seriously. How many of these cards should be eaten?
 4 · THE GIFT TAGS                                        [ answer: 5 ]
 
 Last, they pulled the gift tags off every present and left them in a
-pile on the floor. Count how many of each one you see, then solve the
+pile on the floor. Work out what each symbol is worth, then solve the
 equation below.
 
-   tally shown on the card: 8 cats, 3 stockings, 2 wreaths, 1 star
-   (14 icons scattered in a pile, counts not labeled — reader counts them)
-
-   equation:   cat − wreath − star = ?
-                8  −   2    −  1   = 5
+   equation shown on the card (only the symbols that are in the math):
+   cat − wreath − star = ?
+    8  −   2    −  1   = 5
 
 
 --- CLOSING -------------------------------------------------------------
