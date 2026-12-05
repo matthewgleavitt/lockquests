@@ -1,0 +1,89 @@
+OPERATION: SAVE WHOVILLE
+The Lock Quest Monsters — Holiday Card Two of Three
+Combination: 1 · 2 · 0 · 5
+Printed insert: holiday-card-grinch.html (5.5 x 8.5in, both sides of one sheet)
+
+
+=== SIDE ONE — THE STORY ===============================================
+
+The Lock Quest Monsters took a trip up to Whoville this year, right in
+the middle of helping everyone get ready for Christmas. We got there to
+find the Grinch had beaten us to it.
+
+He had already stripped every string of tinsel off every tree on the
+mountain. The roast beast was missing from every kitchen in town. And
+somewhere between the Who-pudding and the empty icebox, he had gotten
+his hands on the one treat we brought up for everybody.
+
+He locked it in this envelope with a four-digit combination, same as he
+always does, and he was gone before anyone could stop him. The cats are
+not here to help this time — Whoville is on its own, and Christmas
+morning is NOT WAITING.
+
+   > Four puzzles, one digit each. Find all four, put them in order,
+   > and Whoville gets its Christmas back.
+
+                                                          TURN OVER →
+
+
+=== SIDE TWO — THE FOUR DIGITS =========================================
+
+1 · THE TINSEL                                           [ answer: 1 ]
+
+The Grinch has always had a thing about tinsel, and this year he
+stripped every strand of it off every tree in Whoville. We found the
+pile he left behind, and it was not just lying there — it was arranged
+into shapes. We copied them down exactly as we found them. The key for
+reading them is inside the card. The shapes spell a number.
+
+   (same pigpen cipher as the cat card, spelling ONE — identical glyphs,
+    reused so the decoding key works the same way on every card)
+
+
+2 · THE LIST                                             [ answer: 2 ]
+
+On his way out of town, the Grinch left our laptop open on the counter.
+It is parked on lockquests.com, open to room #659, one of our Christmas
+rooms. There is a number hiding in its name.
+
+   (#659 is "Check It Twice" on lockquests.com — same room as the cat
+    card, same mechanic)
+
+
+3 · THE FINE PRINT                                       [ answer: 0 ]
+
+We all know how this story goes. The Grinch takes something that is not
+his, and by the end he always gives it back — he never actually eats
+any of it. Turn the card over. Down in the small print at the bottom
+there is a warning about eating the card too. Take it just as literally
+as he does. How many of these cards should be eaten?
+
+   (needs the ingestion-hazard line printed on the back of the physical
+    card, same as the cat card — the "he never eats it" framing sets up
+    the zero)
+
+
+4 · THE STARS                                            [ answer: 5 ]
+
+Before he left, the Grinch pulled every star off the tree and dumped
+them in a pile — red ones, blue ones, gold ones. Work out what each
+color is worth, then solve the equation below.
+
+   equation shown on the card (only the colors that are in the math):
+   red − blue − gold = ?
+    9  −  3   −  1   = 5
+
+   (counts to draw on the physical card: 9 red stars, 3 blue stars,
+    1 gold star — 13 stars total if you want a few extra plain/white
+    stars scattered in as decoration, those don't count toward the math)
+
+
+--- CLOSING -------------------------------------------------------------
+
+   [ _ ] [ _ ] [ _ ] [ _ ]
+
+Got all four? Don't open the lock yet. Go to lockquests.com, find the
+little tree in the corner of the page, and give it the four digits.
+Then do what it tells you.
+
+Merry Christmas from the Lock Quest Monsters
