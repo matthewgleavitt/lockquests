@@ -66,6 +66,14 @@
   .eq .rhs{font-family:'Bebas Neue',sans-serif; font-size:1.25rem; color:var(--ink); line-height:1}
   .eq .ask{color:var(--red)}
 
+  .beatgrid{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:4px}
+  .beat{border:1px solid var(--rule); border-radius:6px; padding:5px 7px; background:#faf8f2;
+     display:flex; gap:5px; align-items:flex-start}
+  .beat-num{flex:0 0 auto; width:15px; height:15px; border-radius:50%; background:var(--green);
+     color:#fff; font-family:'Bebas Neue',sans-serif; font-size:.6rem; display:flex;
+     align-items:center; justify-content:center; padding-top:1px; margin-top:1px}
+  .beat p{font-size:.74rem; line-height:1.18; margin-bottom:0}
+
   .surprise{margin-top:auto; padding-top:6px; border-top:1px solid var(--rule); text-align:center}
   .surprise-box{background:#f6f2e8; border:1px solid var(--rule); border-radius:8px;
      padding:8px 14px 7px}
@@ -125,11 +133,13 @@ graphics&rdquo; so the tinsel and shaded boxes print. This note won&rsquo;t prin
     </div>
     <div class="pzbox full">
       <div class="pz-head"><div class="pz-num">3</div><h3>Max&rsquo;s Secret Message</h3><span class="digit">Third digit</span></div>
-      <p>Match each memory below to a picture on the back of your card, in order, and note the letter beside it.</p>
-      <p>Cindy Lou Who woke to find a stranger outside her house, and asked him, plain and simple, why he was taking Christmas away.</p>
-      <p>Max stood loyally at the Grinch’s side, same as always — the one soul already in on his master’s secret.</p>
-      <p>Peeking out from behind the tree he’d just loaded with stolen presents, the Grinch told her not to worry — he was only taking it home to fix it.</p>
-      <p>Up the mountain his sleigh climbed, carrying off every stolen gift, higher and higher toward his lair on Mount Crumpit.</p>
+      <p>Match each memory below to a picture on the back of your card, in order, and note the letter near it.</p>
+      <div class="beatgrid">
+        <div class="beat"><span class="beat-num">1</span><p>Cindy Lou Who, a little blonde girl from Whoville, was woken by a strange sound coming from her living room. When she went to check, she found a stranger, unaffectionately known as the Grinch, taking her tree. She asked him, plain and simple, why he was stealing it.</p></div>
+        <div class="beat"><span class="beat-num">2</span><p>Just outside, the Grinch’s dog, Max, could hear the commotion. He stayed put, waiting nervously for his master’s plan to finish.</p></div>
+        <div class="beat"><span class="beat-num">3</span><p>The Grinch, peeking from behind the Christmas tree, told the little girl not to worry. He was merely taking it home to fix it, and would return it when he was done.</p></div>
+        <div class="beat"><span class="beat-num">4</span><p>With that, he said his goodbyes, hopped onto his sleigh, and sent Max climbing up the mountain, carrying Christmas away so he could toss it off the edge and destroy it for good.</p></div>
+      </div>
       
     </div>
     <div class="pzbox full">
