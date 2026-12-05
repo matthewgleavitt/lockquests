@@ -76,18 +76,18 @@ shapes spell a number.
 
 4 · THE SNOWFLAKES                                       [ answer: 5 ]
 
-Then he spent the rest of the night cutting paper snowflakes — big
-ones, medium ones, tiny ones — and left them scattered across the
-floor. Work out what each size is worth, then solve the equation below.
+Then he spent the rest of the night cutting paper snowflakes — red
+ones, blue ones, green ones — and left them scattered across the
+floor. Work out what each color is worth, then solve the equation
+below.
 
-   equation shown on the card (only the sizes that are in the math):
-   big − medium − small = ?
-    9  −    3    −  1   = 5
+   equation shown on the card (only the colors that are in the math):
+   red − blue − green = ?
+    10 −  3   −   2    = 5
 
-   (counts to actually draw on the physical card: 9 big snowflakes,
-    3 medium, 1 tiny — same underlying numbers as the star puzzle on
-    the Grinch card, just reskinned as snowflake sizes instead of star
-    colors)
+   (counts to actually draw on the physical card: 10 red snowflakes,
+    3 blue, 2 green — same colors and counts as the star puzzle on the
+    Grinch card, just reskinned as snowflakes)
 
 
 --- CLOSING -------------------------------------------------------------

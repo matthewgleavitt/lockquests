@@ -65,16 +65,16 @@ as he does. How many of these cards should be eaten?
 4 · THE STARS                                            [ answer: 5 ]
 
 Before he left, the Grinch pulled every star off the tree and dumped
-them in a pile — red ones, blue ones, gold ones. Work out what each
+them in a pile — red ones, blue ones, green ones. Work out what each
 color is worth, then solve the equation below.
 
    equation shown on the card (only the colors that are in the math):
-   red − blue − gold = ?
-    9  −  3   −  1   = 5
+   red − blue − green = ?
+    10 −  3   −   2    = 5
 
-   (counts to draw on the physical card: 9 red stars, 3 blue stars,
-    1 gold star — 13 stars total if you want a few extra plain/white
-    stars scattered in as decoration, those don't count toward the math)
+   (counts to draw on the physical card: 10 red stars, 3 blue stars,
+    2 green stars — add a few extra plain/white stars as decoration if
+    you like, those don't count toward the math)
 
 
 --- CLOSING -------------------------------------------------------------
