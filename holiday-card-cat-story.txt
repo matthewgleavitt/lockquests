@@ -1,79 +1,99 @@
 OPERATION: CALM THE CATS
 The Lock Quest Monsters — Holiday Card One of Three
 Combination: 1 · 2 · 0 · 5
+Printed insert: holiday-card-cat.html (5.5 x 8.5in, both sides of one sheet)
 
 
---- OPENING -------------------------------------------------------------
+=== SIDE ONE — THE STORY ===============================================
 
-The Lock Quest Monsters set out to spread holiday cheer this year.
+Every December the Lock Quest Monsters come up out of the escape rooms to
+do something nice for somebody. It does not come naturally; we are better
+at counting padlocks in the dark than at wrapping paper. But we try, and
+this year we tried hard. We even found a treat so good that no cat on
+earth could stay furious while eating it.
 
-Then the cats got into the catnip.
+Then, somewhere between the wrapping and the giving, the cats found the
+catnip.
 
-There is now tinsel in places tinsel does not belong. The stockings are
-on the floor. Eight very pleased troublemakers are tearing through
-Christmas like it owes them money, and there is exactly one thing that
-will settle them down: their favourite treat.
+What followed is best described as weather. The tree leaned. The stockings
+came off the mantel and went down the hall by committee. There is tinsel
+in the kitchen, tinsel in the laundry, and tinsel in two places we would
+rather not discuss. All eight of them are awake and delighted and tearing
+through Christmas like it owes them money.
 
-It is sealed in this envelope, locked until Christmas morning. The cats,
-unfortunately, need calming right now.
+One thing in this house will settle a cat in that condition, and it is
+that treat. We know, because we bought it for exactly this. We also sealed
+it in this envelope and clamped a four-digit lock on it, on the reasoning
+that Christmas was weeks away. The cats are not interested in weeks. They
+have been EXTREMELY CLEAR about the weeks.
 
-Four puzzles. Each one gives you a single digit. Put them in order,
-open the lock, save Christmas.
+Which is where you come in. Somewhere in the havoc they knocked the
+combination loose, and the four digits are scattered through the house
+now. One is lying in the tinsel. One is filed in our escape room logbook.
+One is hiding in the small print nobody reads. One is in a pile of gift
+tags that appear to have started doing arithmetic.
+
+   > Four puzzles. One digit each. In the right order they open the lock,
+   > the treat comes out, and the house is ours again. Please hurry —
+   > they're back up on the counter.
+
+                                                          TURN OVER →
 
 
---- ONE · THE TINSEL ----------------------------------------------------
+=== SIDE TWO — THE FOUR DIGITS =========================================
 
-They made a proper mess of the living room, and the tinsel went
-everywhere.
-
-Look closely at where it landed, though. That is not mess.
-
-That is handwriting.
-
-   [ pigpen symbols spelling ONE + the decoding key ]
+Left to right, in the order they're written here.
 
 
---- TWO · THE LIST ------------------------------------------------------
+1 · THE TINSEL                                           [ answer: 1 ]
 
-One of the cats has been sitting on the laptop again. It is open to our
-escape room log, and she seems convinced there is something in there
-about making a list.
+Start with the mess, because the mess is not a mess. Stand back from the
+tinsel on this card and you'll see the strands settled into shapes rather
+than a heap — letters, in a code older than any of us, with a key beside
+them to read it by. The tinsel is spelling a number.
 
-Go to lockquests.com and find escape room #659.
+   (pigpen, drawn as tinsel, spelling ONE — art on the card)
 
-Santa makes that list. Then he checks it.
 
+2 · THE LIST                                             [ answer: 2 ]
+
+The second is filed, which is the one orderly thing about this evening.
+A cat has parked herself on the laptop, open to lockquests.com, where we
+log every room we've escaped. Find room #659 — a holiday room whose name
+is advice about a certain famous list. Santa makes it, then goes over it.
 How many times does he check?
 
-
---- THREE · THE FINE PRINT ----------------------------------------------
-
-One cat has been batting at this card for ten minutes, insisting there
-is something on the back of it.
-
-She is, annoyingly, correct.
-
-Turn it over. Down past everything nobody ever reads, there is a warning
-about what happens if you eat it.
-
-So: how many of these cards should be eaten?
+   (#659 is "Check It Twice" on lockquests.com)
 
 
---- FOUR · THE HEADCOUNT ------------------------------------------------
+3 · THE FINE PRINT                                       [ answer: 0 ]
 
-While you were reading that, the cats pulled the gift tags off
-everything and rearranged them into some kind of accounting.
+One cat spent ten minutes batting at the back of this card and we assumed
+she was just being a cat. She wasn't. Turn it over, past the greeting,
+down to the letters so small they're practically a rumour: there's a
+warning there about eating it. Take it literally. How many of these
+should be eaten?
 
-Work out what each one is worth, then solve the last line.
+   (needs the ingestion-hazard line printed on the back of the card)
 
-   [ your symbol maths ]
+
+4 · THE HEADCOUNT                                        [ answer: 5 ]
+
+And while you were reading that, they got the gift tags. Every tag, off
+every present, dragged to the middle of the floor and arranged into what
+we can only call a ledger: eight cats, two wreaths, three stockings,
+stacked in rows like they're going somewhere. Work out what each one is
+worth. Then solve the bottom line.
+
+   (symbol maths on the card — 8 cats, 2 wreaths, 3 stockings, = 5)
 
 
 --- CLOSING -------------------------------------------------------------
 
+   [ _ ] [ _ ] [ _ ] [ _ ]
+
 Four digits, in order, and the treat is theirs.
 
-Merry Christmas from the Lock Quest Monsters.
+Merry Christmas from the Lock Quest Monsters
 
-   [ and if you get the lock open, there is a tree waiting on the
-     website that wants those same four digits ]
+There's a tree waiting on lockquests.com. It wants four digits too.

@@ -3,188 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cat Card Insert | Lock Quest Monsters</title>
+<title>Operation: Calm the Cats | Card Insert</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1f1d29; --soft:#5d5970; --purple:#3F3B52; --red:#b9202e; --green:#2f6136; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family:'Source Sans 3', system-ui, sans-serif;
-    color:var(--ink); background:#e9e7e2; line-height:1.5;
-    padding:24px 16px;
+  :root{
+    --ink:#20202a; --soft:#6b6678; --rule:#d9d3c7;
+    --red:#9d1c28; --green:#2c5d35; --gold:#9a7b33; --paper:#fffdf8;
   }
-  .sheet {
-    width:5.5in; max-width:100%; margin:0 auto 24px;
-    background:#fff; padding:0.45in 0.5in 0.5in;
-    box-shadow:0 2px 14px rgba(0,0,0,.14);
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#e7e4dd; color:var(--ink);
+    font-family:'Source Sans 3',system-ui,sans-serif; line-height:1.52;
+    padding:20px 14px;
   }
-  .brand {
-    font-family:'Bebas Neue',sans-serif; letter-spacing:2px;
-    font-size:.82rem; color:var(--purple); text-align:center;
-  }
-  h1 {
-    font-family:'Bebas Neue',sans-serif; font-size:2.1rem; line-height:1;
-    text-align:center; color:var(--red); letter-spacing:1px; margin:4px 0 2px;
-  }
-  .sub { text-align:center; font-size:.82rem; color:var(--soft); margin-bottom:14px; }
-  .rule { border:0; border-top:1px solid #ddd; margin:14px 0; }
 
-  .intro { font-size:.95rem; }
-  .intro p + p { margin-top:8px; }
-  .intro strong { color:var(--red); }
-
-  .lockline {
-    margin:14px 0 4px; text-align:center;
-    font-family:'Bebas Neue',sans-serif; letter-spacing:3px;
-    font-size:1.5rem; color:var(--purple);
+  .sheet{
+    width:5.5in; min-height:8.5in; margin:0 auto 20px; background:var(--paper);
+    padding:0.44in 0.5in 0.38in; position:relative;
+    box-shadow:0 2px 16px rgba(0,0,0,.16);
+    display:flex; flex-direction:column;
   }
-  .boxes { display:flex; gap:10px; justify-content:center; margin-bottom:4px; }
-  .boxes span {
-    width:38px; height:46px; border:2px solid var(--purple); border-radius:5px;
+  .sheet::before{
+    content:""; position:absolute; inset:0.18in;
+    border:1px solid var(--rule); pointer-events:none;
+  }
+  .inner{position:relative; z-index:1; display:flex; flex-direction:column; flex:1}
+  .inner > *{flex-shrink:0}
+
+  .crest{text-align:center}
+  .crest .mark{
+    font-family:'Bebas Neue',sans-serif; font-size:.66rem; letter-spacing:3.4px;
+    color:var(--green);
+  }
+  .crest .holly{color:var(--red); letter-spacing:4px; font-size:.7rem; margin-top:1px}
+
+  h1{
+    font-family:'Bebas Neue',sans-serif; font-size:2.08rem; line-height:.94;
+    text-align:center; color:var(--red); letter-spacing:1.2px; margin-top:7px;
+  }
+  .deck{
+    text-align:center; font-size:.68rem; letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--soft); margin-top:4px;
+  }
+  .divider{
+    display:flex; align-items:center; gap:9px; margin:9px 0 8px; color:var(--green);
+  }
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--rule)}
+  .divider span{font-size:.78rem; letter-spacing:2px}
+
+  .story p{font-size:.85rem; margin-bottom:8px; text-align:justify; hyphens:auto}
+  .story p:last-child{margin-bottom:0}
+  .story .lead::first-letter{
+    font-family:'Bebas Neue',sans-serif; font-size:2.7rem; line-height:.78; float:left;
+    color:var(--red); padding:4px 6px 0 0;
+  }
+  .story .charge{
+    margin-top:10px; padding:8px 11px; background:#f6f2e8; text-align:left;
+    border-left:3px solid var(--gold); font-size:.87rem;
+  }
+  .story .pop{color:var(--red); font-weight:700}
+
+  .over{text-align:center; font-size:.68rem; letter-spacing:2.2px; text-transform:uppercase;
+    color:var(--soft); margin-top:auto; padding-top:8px; font-style:italic}
+
+  h2.sec{
+    font-family:'Bebas Neue',sans-serif; font-size:1.55rem; letter-spacing:1.6px;
+    color:var(--red); text-align:center; line-height:1;
+  }
+  .sec-sub{text-align:center; font-size:.73rem; color:var(--soft); margin-top:3px}
+
+  .pz{margin-top:9px; break-inside:avoid; page-break-inside:avoid}
+  .pz-head{display:flex; align-items:baseline; gap:8px; margin-bottom:3px}
+  .pz-num{
+    flex:0 0 auto; width:20px; height:20px; border-radius:50%; align-self:center;
+    background:var(--green); color:#fff; font-family:'Bebas Neue',sans-serif;
+    font-size:.86rem; display:flex; align-items:center; justify-content:center; padding-top:2px;
+  }
+  .pz-head h3{
+    font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:1.3px; color:var(--ink);
+  }
+  .pz-head .digit{
+    margin-left:auto; font-size:.58rem; letter-spacing:1.5px; color:var(--soft);
+    text-transform:uppercase; white-space:nowrap;
+  }
+  .pz p{font-size:.845rem; text-align:justify; hyphens:auto}
+  .pz .q{color:var(--red); font-weight:700}
+
+  .close{margin-top:auto; padding-top:6px}
+  .boxes{display:flex; gap:8px; justify-content:center; margin-bottom:8px}
+  .boxes span{
+    width:32px; height:36px; border:1.6px solid var(--green); border-radius:4px;
     display:flex; align-items:center; justify-content:center;
-    font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:#bbb;
+    font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:#cfc9bb;
   }
-  .boxcap { text-align:center; font-size:.72rem; color:var(--soft); }
+  .close p{text-align:center; font-size:.845rem}
+  .sign{
+    font-family:'Bebas Neue',sans-serif; letter-spacing:1.6px; font-size:1.05rem;
+    color:var(--green); text-align:center; margin-top:5px;
+  }
+  .ps{text-align:center; font-size:.71rem; color:var(--soft); margin-top:5px; font-style:italic}
 
-  .puzzle { margin-top:16px; page-break-inside:avoid; break-inside:avoid; }
-  .puzzle h2 {
-    font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:1px;
-    color:var(--green); display:flex; align-items:baseline; gap:8px;
+  .note{
+    max-width:5.5in; margin:0 auto 14px; font-size:.82rem; color:#55505e;
+    background:#fff8e4; border:1px solid #e4d7a8; padding:9px 12px; border-radius:6px;
   }
-  .puzzle h2 em {
-    font-style:normal; font-size:.7rem; letter-spacing:1px;
-    color:var(--soft); margin-left:auto;
-  }
-  .puzzle p { font-size:.92rem; margin-top:5px; }
-  .art { text-align:center; margin:10px 0 4px; }
-  .art img { width:100%; max-width:3.9in; }
-  .arthint { text-align:center; font-size:.72rem; color:var(--soft); }
-  .ask {
-    margin-top:7px; padding:7px 10px; background:#f5f3ef;
-    border-left:3px solid var(--purple); font-size:.9rem;
-  }
-  .ask b { color:var(--purple); }
-  .todo { background:#fff4f4; border-left-color:var(--red); }
-  .todo b { color:var(--red); }
+  .note b{color:#3b3545}
 
-  .key { margin-top:6px; }
-  .key table { border-collapse:collapse; margin:0 auto; }
-  .key td {
-    width:30px; height:30px; text-align:center; vertical-align:middle;
-    font-family:'Bebas Neue',sans-serif; font-size:1rem;
-  }
-  .key .g td { border:1px solid var(--ink); }
-  .key .g tr:first-child td { border-top:0; }
-  .key .g tr:last-child td { border-bottom:0; }
-  .key .g td:first-child { border-left:0; }
-  .key .g td:last-child { border-right:0; }
-  .keywrap { display:flex; gap:18px; justify-content:center; align-items:center; flex-wrap:wrap; }
-  .dot::after { content:"•"; color:var(--red); font-size:1.1rem; margin-left:1px; }
-  .xkey { font-family:'Bebas Neue',sans-serif; font-size:.95rem; text-align:center; line-height:1.35; }
-
-  .foot { margin-top:16px; font-size:.78rem; color:var(--soft); text-align:center; }
-
-  @media print {
-    body { background:#fff; padding:0; }
-    .sheet { box-shadow:none; margin:0; width:auto; padding:0.4in 0.5in; }
-    .noprint { display:none !important; }
-    @page { margin:0.4in; }
-  }
-  .noprint {
-    max-width:5.5in; margin:0 auto 14px; font-size:.84rem; color:#555;
-    background:#fffbe9; border:1px solid #e8dca8; padding:10px 12px; border-radius:6px;
+  @media print{
+    body{background:#fff; padding:0}
+    .note{display:none !important}
+    .sheet{
+      box-shadow:none; margin:0; width:auto; min-height:0; height:8.44in;
+      page-break-after:always; break-after:page;
+    }
+    .sheet:last-of-type{page-break-after:auto; break-after:auto}
+    @page{size:5.5in 8.5in; margin:0}
   }
 </style>
 </head>
 <body>
 
-<div class="noprint">
-  <b>Print view.</b> Use your browser's print dialog; this box won't print.
-  All four puzzles are complete. The combination is 1205.
+<div class="note">
+  <b>Print view &mdash; two sides of one sheet.</b> Each page is 5.5&times;8.5in, half a letter
+  sheet, so it drops straight into the card. Print double-sided: side one is the story,
+  side two is the four digits. This yellow note won't print.
 </div>
 
-<div class="sheet">
-  <p class="brand">THE LOCK QUEST MONSTERS</p>
-  <h1>Operation: Calm the Cats</h1>
-  <p class="sub">Card One of Three &middot; Four puzzles, four digits</p>
+<!-- ============================ SIDE ONE ============================ -->
+<div class="sheet"><div class="inner">
 
-  <div class="intro">
-    <p>The Lock Quest Monsters set out to spread holiday cheer this year. Then
-    the cats got into the catnip.</p>
-    <p>Now there is tinsel in the tree skirt, stockings on the floor, and eight
-    very pleased troublemakers tearing through Christmas like it owes them money.
-    There is exactly one thing that will settle them: their favourite treat.</p>
-    <p>It's sealed in this envelope, locked until Christmas. The cats, however,
-    need calming <strong>right now</strong>.</p>
-    <p>Four puzzles. Each one gives you a single digit. Put them in order and the
-    lock opens.</p>
+  <div class="crest">
+    <div class="mark">THE LOCK QUEST MONSTERS</div>
+    <div class="holly">&#10052; &#10053; &#10052;</div>
   </div>
 
-  <p class="lockline">THE COMBINATION</p>
-  <div class="boxes"><span>?</span><span>?</span><span>?</span><span>?</span></div>
-  <p class="boxcap">one &middot; two &middot; three &middot; four</p>
+  <h1>Operation:<br>Calm the Cats</h1>
+  <p class="deck">Card One &middot; A Christmas Emergency</p>
 
-  <hr class="rule">
+  <div class="divider"><span>&#9733;</span></div>
 
-  <div class="puzzle">
-    <h2>1 &middot; The Tinsel <em>FIRST DIGIT</em></h2>
-    <p>They made a proper mess of the living room, and the tinsel went
-    everywhere. Look closely at where it landed, though. That isn't mess.
-    That's handwriting.</p>
-    <div class="art"><img src="sitemedia/holiday/cat-pigpen-tinsel.svg" alt="Three symbols drawn in tinsel"></div>
-    <p class="arthint">Three symbols. Use the key below.</p>
+  <div class="story">
+    <p class="lead">Every December the Lock Quest Monsters come up out of the escape
+    rooms to do something nice for somebody. It does not come naturally; we are better
+    at counting padlocks in the dark than at wrapping paper. But we try, and this year
+    we tried hard. We even found a treat so good that no cat on earth could stay
+    furious while eating it.</p>
 
-    <div class="key">
-      <div class="keywrap">
-        <table class="g"><tr><td>A</td><td>B</td><td>C</td></tr>
-          <tr><td>D</td><td>E</td><td>F</td></tr>
-          <tr><td>G</td><td>H</td><td>I</td></tr></table>
-        <table class="g"><tr><td class="dot">J</td><td class="dot">K</td><td class="dot">L</td></tr>
-          <tr><td class="dot">M</td><td class="dot">N</td><td class="dot">O</td></tr>
-          <tr><td class="dot">P</td><td class="dot">Q</td><td class="dot">R</td></tr></table>
-        <div class="xkey">S T U V<br>(plain X)<br><br>W X Y Z<br>(X with dots)</div>
-      </div>
-    </div>
-    <div class="ask">Each symbol is the <b>lines around a letter</b> in the grid.
-    A dot means the second grid. Read the three symbols, get a word, and the word
-    <b>is</b> your digit.</div>
+    <p>Then, somewhere between the wrapping and the giving, the cats found the catnip.</p>
+
+    <p>What followed is best described as weather. The tree leaned. The stockings came
+    off the mantel and went down the hall by committee. There is tinsel in the kitchen,
+    tinsel in the laundry, and tinsel in two places we would rather not discuss. All
+    eight of them are awake and delighted and tearing through Christmas like it owes
+    them money.</p>
+
+    <p>One thing in this house will settle a cat in that condition, and it is that
+    treat. We know, because we bought it for exactly this. We also sealed it in this
+    envelope and clamped a four-digit lock on it, on the reasoning that Christmas was
+    weeks away. The cats are not interested in weeks. They have been
+    <span class="pop">extremely clear</span> about the weeks.</p>
+
+    <p>Which is where you come in. Somewhere in the havoc they knocked the combination
+    loose, and the four digits are scattered through the house now. One is lying in the
+    tinsel. One is filed in our escape room logbook. One is hiding in the small print
+    nobody reads. One is in a pile of gift tags that appear to have started doing
+    arithmetic.</p>
+
+    <p class="charge">Four puzzles. One digit each. In the right order they open the
+    lock, the treat comes out, and the house is ours again. Please hurry &mdash;
+    they're back up on the counter.</p>
   </div>
 
-  <div class="puzzle">
-    <h2>2 &middot; The List <em>SECOND DIGIT</em></h2>
-    <p>One of the cats has been sitting on the laptop again, and it's open to
-    our escape room log. She seems to think there's something in there about
-    making a list.</p>
-    <div class="ask">Go to <b>lockquests.com</b> and find escape room
-    <b>#659</b>. Santa makes that list, then he checks it. <b>How many times
-    does he check?</b> Write the number.</div>
+  <p class="over">Turn over &#8594;</p>
+
+</div></div>
+
+<!-- ============================ SIDE TWO ============================ -->
+<div class="sheet"><div class="inner">
+
+  <h2 class="sec">The Four Digits</h2>
+  <p class="sec-sub">Left to right, in the order they're written here.</p>
+  <div class="divider"><span>&#9733;</span></div>
+
+  <div class="pz">
+    <div class="pz-head"><div class="pz-num">1</div><h3>The Tinsel</h3>
+      <span class="digit">First digit</span></div>
+    <p>Start with the mess, because the mess is not a mess. Stand back from the tinsel
+    on this card and you'll see the strands settled into shapes rather than a heap
+    &mdash; letters, in a code older than any of us, with a key beside them to read it
+    by. <span class="q">The tinsel is spelling a number.</span></p>
   </div>
 
-  <div class="puzzle">
-    <h2>3 &middot; The Fine Print <em>THIRD DIGIT</em></h2>
-    <p>One cat has been batting at this very card for ten minutes, insisting
-    there's something on the back of it. She is, annoyingly, correct.</p>
-    <p>Turn the card over. Down in the small print, past everything nobody ever
-    reads, there's a warning about what happens if you eat it.</p>
-    <div class="ask">The warning calls this card an <b>ingestion hazard</b>.
-    So: how many of these cards should be eaten? <b>That</b> is your digit.</div>
+  <div class="pz">
+    <div class="pz-head"><div class="pz-num">2</div><h3>The List</h3>
+      <span class="digit">Second digit</span></div>
+    <p>The second is filed, which is the one orderly thing about this evening. A cat
+    has parked herself on the laptop, open to <b>lockquests.com</b>, where we log every
+    room we've escaped. Find <b>room #659</b> &mdash; a holiday room whose name is
+    advice about a certain famous list. Santa makes it, then goes over it.
+    <span class="q">How many times does he check?</span></p>
   </div>
 
-  <div class="puzzle">
-    <h2>4 &middot; The Headcount <em>FOURTH DIGIT</em></h2>
-    <p>Time to take stock of the damage. There are <b>eight cats</b> in this
-    house. There are <b>two wreaths</b>, both now sideways. There are
-    <b>three stockings</b> on the floor.</p>
-    <p>Three of the cats crawled into the stockings, went still, and fell
-    asleep. Nothing will move them until morning.</p>
-    <div class="ask">How many cats are <b>still awake</b> and still a problem?</div>
+  <div class="pz">
+    <div class="pz-head"><div class="pz-num">3</div><h3>The Fine Print</h3>
+      <span class="digit">Third digit</span></div>
+    <p>One cat spent ten minutes batting at the back of this card and we assumed she
+    was just being a cat. She wasn't. Turn it over, past the greeting, down to the
+    letters so small they're practically a rumour: there's a warning there about eating
+    it. Take it literally.
+    <span class="q">How many of these should be eaten?</span></p>
   </div>
 
-  <hr class="rule">
-  <p class="foot">Four digits, in order, and the treat is yours.<br>
-  Merry Christmas from the Lock Quest Monsters.</p>
-</div>
+  <div class="pz">
+    <div class="pz-head"><div class="pz-num">4</div><h3>The Headcount</h3>
+      <span class="digit">Fourth digit</span></div>
+    <p>And while you were reading that, they got the gift tags. Every tag, off every
+    present, dragged to the middle of the floor and arranged into what we can only call
+    a ledger: eight cats, two wreaths, three stockings, stacked in rows like they're
+    going somewhere. Work out what each one is worth.
+    <span class="q">Then solve the bottom line.</span></p>
+  </div>
+
+  <div class="close">
+    <div class="divider"><span>&#9733;</span></div>
+    <div class="boxes"><span>&middot;</span><span>&middot;</span><span>&middot;</span><span>&middot;</span></div>
+    <p>Four digits, in order, and the treat is theirs.</p>
+    <p class="sign">Merry Christmas from the Lock Quest Monsters</p>
+    <p class="ps">There's a tree waiting on lockquests.com. It wants four digits too.</p>
+  </div>
+
+</div></div>
 
 </body>
 </html>
