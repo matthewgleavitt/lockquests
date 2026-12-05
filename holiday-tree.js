@@ -13,7 +13,7 @@
     var ART = 'sitemedia/holiday/krampus.svg';
 
     var css = ''
-      + '.xmas-tree{position:fixed;left:12px;bottom:12px;z-index:900;width:72px;height:80px;'
+      + '.xmas-tree{position:fixed;left:12px;bottom:12px;z-index:900;width:72px;height:86px;'
       +   'border:0;background:none;cursor:pointer;padding:0;'
       +   'filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(173,216,255,.65)) drop-shadow(0 3px 6px rgba(0,0,0,.35));'
       +   'animation:xmasGlow 2.6s ease-in-out infinite}'
@@ -62,25 +62,29 @@
     tree.setAttribute('aria-label', 'Open the holiday card');
     tree.title = 'Holiday card';
     tree.innerHTML =
-      '<svg viewBox="0 0 72 80" xmlns="http://www.w3.org/2000/svg">' +
-        '<ellipse cx="36" cy="74" rx="20" ry="4" fill="#9fd1ff" opacity=".35"/>' +
-        '<circle cx="36" cy="60" r="16" fill="#fff"/>' +
-        '<circle cx="36" cy="34" r="12.5" fill="#fff"/>' +
-        '<circle cx="36" cy="14" r="9" fill="#fff"/>' +
-        '<path d="M27 11 L45 11 L41 2 L31 2 Z" fill="#20232b"/>' +
-        '<rect x="25" y="9" width="22" height="3.4" rx="1.2" fill="#20232b"/>' +
-        '<path d="M22 44 L7 36 M22 46 L6 50 M50 44 L65 36 M50 46 L66 50" stroke="#6b4a2f" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="31.5" cy="12.5" r="1.3" fill="#20232b"/>' +
-        '<circle cx="40.5" cy="12.5" r="1.3" fill="#20232b"/>' +
-        '<path d="M36 15.5 L47 17.5 L36 19 Z" fill="#ff8a3d"/>' +
-        '<circle cx="36" cy="31" r="1.2" fill="#20232b"/>' +
-        '<circle cx="36" cy="35" r="1.2" fill="#20232b"/>' +
-        '<circle cx="36" cy="39" r="1.2" fill="#20232b"/>' +
-        '<path d="M24 50 Q36 56 48 50 L46 58 Q36 62 26 58 Z" fill="#d63b3b"/>' +
-        '<path d="M44 52 L52 58 L46 60 Z" fill="#b82f2f"/>' +
-        '<circle cx="29" cy="57" r="1.4" fill="#20232b"/>' +
-        '<circle cx="36" cy="59.5" r="1.4" fill="#20232b"/>' +
-        '<circle cx="43" cy="57" r="1.4" fill="#20232b"/>' +
+      '<svg viewBox="0 0 72 86" xmlns="http://www.w3.org/2000/svg">' +
+        '<ellipse cx="36" cy="81" rx="19" ry="3.4" fill="#9fd1ff" opacity=".3"/>' +
+        '<circle cx="36" cy="66" r="17" fill="#fcfdff"/>' +
+        '<circle cx="36" cy="40" r="13" fill="#fcfdff"/>' +
+        '<circle cx="36" cy="18" r="9.5" fill="#fcfdff"/>' +
+        '<path d="M24 36 Q12 29 5 32 Q11 33 15 37" fill="none" stroke="#7a5637" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M15 37 L9 34 M15 37 L10 40" stroke="#7a5637" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M48 36 Q60 29 67 32 Q61 33 57 37" fill="none" stroke="#7a5637" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M57 37 L63 34 M57 37 L62 40" stroke="#7a5637" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M26.5 29 Q36 35 45.5 29 L45.5 24 Q36 29 26.5 24 Z" fill="#c23b3b"/>' +
+        '<path d="M43 28 L51 33 Q52.5 33.6 52 35 Q51.4 36.3 50 35.8 L42.5 32.5 Z" fill="#a52f2f"/>' +
+        '<path d="M27 9.5 L45 9.5 L42 1 L30 1 Z" fill="#1f2128"/>' +
+        '<ellipse cx="36" cy="10" rx="12.5" ry="2.4" fill="#1f2128"/>' +
+        '<circle cx="31.5" cy="4.8" r="1.1" fill="#3a3d47"/>' +
+        '<circle cx="32.5" cy="16" r="1.35" fill="#262626"/>' +
+        '<circle cx="39.5" cy="16" r="1.35" fill="#262626"/>' +
+        '<circle cx="29" cy="20.5" r="2.1" fill="#ffb3b8" opacity=".55"/>' +
+        '<circle cx="43" cy="20.5" r="2.1" fill="#ffb3b8" opacity=".55"/>' +
+        '<path d="M36 18.5 L45.5 20.3 L36 21.6 Z" fill="#ff9142"/>' +
+        '<path d="M31 24.5 Q36 27.3 41 24.5" fill="none" stroke="#262626" stroke-width="1.15" stroke-linecap="round"/>' +
+        '<circle cx="36" cy="35.5" r="1.3" fill="#2d2d2d"/>' +
+        '<circle cx="36" cy="40" r="1.3" fill="#2d2d2d"/>' +
+        '<circle cx="36" cy="44.5" r="1.3" fill="#2d2d2d"/>' +
       '</svg>';
     document.body.appendChild(tree);
 
