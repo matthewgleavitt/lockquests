@@ -1,5 +1,5 @@
-/* Seasonal: a small tree in the corner of the home page. Click it, enter the
-   combination from the holiday card, and the Krampus card opens.
+/* Seasonal: a small glowing snowman in the corner of the home page. Click it,
+   enter the combination from the holiday card, and the Krampus card opens.
 
    The code is stored as a salted hash rather than in the clear, so the page
    source does not simply hand it over. Four digits are brute-forceable in a
@@ -13,14 +13,14 @@
     var ART = 'sitemedia/holiday/krampus.svg';
 
     var css = ''
-      + '.xmas-tree{position:fixed;left:16px;bottom:16px;z-index:900;width:58px;height:70px;'
-      +   'border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}'
+      + '.xmas-tree{position:fixed;left:12px;bottom:12px;z-index:900;width:72px;height:80px;'
+      +   'border:0;background:none;cursor:pointer;padding:0;'
+      +   'filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(173,216,255,.65)) drop-shadow(0 3px 6px rgba(0,0,0,.35));'
+      +   'animation:xmasGlow 2.6s ease-in-out infinite}'
       + '.xmas-tree:hover{transform:translateY(-3px)}'
       + '.xmas-tree{transition:transform .2s}'
-      + '.xmas-tree .bulb{animation:xmasTwinkle 2.4s ease-in-out infinite}'
-      + '.xmas-tree .b2{animation-delay:.5s}.xmas-tree .b3{animation-delay:1s}'
-      + '.xmas-tree .b4{animation-delay:1.5s}.xmas-tree .b5{animation-delay:2s}'
-      + '@keyframes xmasTwinkle{0%,100%{opacity:1}50%{opacity:.25}}'
+      + '@keyframes xmasGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(173,216,255,.65)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}'
+      +   '50%{filter:drop-shadow(0 0 16px rgba(255,255,255,1)) drop-shadow(0 0 30px rgba(173,216,255,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}}'
       + '.kr-wrap{position:fixed;inset:0;z-index:1200;background:rgba(12,10,20,.82);'
       +   'display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}'
       + '.kr-wrap.open{display:flex}'
@@ -33,6 +33,7 @@
       + '.kr-pad .date{font-size:.82rem;letter-spacing:2px;text-transform:uppercase;color:#9b93b4;margin-bottom:14px}'
       + '.kr-pad p{font-size:.95rem;line-height:1.55;margin-bottom:10px;color:#ded8ec}'
       + '.kr-sign{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-size:1.1rem;color:#e8c979}'
+      + '.kr-open{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-size:1.25rem;color:#e8c979;text-align:center;margin:16px 0 10px}'
       + '.kr-gate{padding:22px}'
       + '.kr-gate h2{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.6rem;letter-spacing:1.5px;'
       +   'color:#e8c979;line-height:1.05;margin-bottom:6px}'
@@ -48,7 +49,8 @@
       + '.kr-gate.miss .kr-miss{display:block}'
       + '.kr-close{position:absolute;top:14px;right:16px;z-index:2;background:rgba(0,0,0,.45);'
       +   'color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:19px;cursor:pointer;line-height:1}'
-      + '@media (prefers-reduced-motion:reduce){.xmas-tree,.xmas-tree .bulb{transition:none;animation:none}}';
+      + '@media (prefers-reduced-motion:reduce){.xmas-tree{transition:none;animation:none;'
+      +   'filter:drop-shadow(0 0 14px rgba(255,255,255,.9)) drop-shadow(0 0 24px rgba(173,216,255,.75)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}}';
 
     var st = document.createElement('style');
     st.textContent = css;
@@ -60,17 +62,25 @@
     tree.setAttribute('aria-label', 'Open the holiday card');
     tree.title = 'Holiday card';
     tree.innerHTML =
-      '<svg viewBox="0 0 58 70" xmlns="http://www.w3.org/2000/svg">' +
-        '<rect x="25" y="56" width="8" height="11" fill="#6b4a2f"/>' +
-        '<path d="M29 4 L41 25 L17 25 Z" fill="#2f6136"/>' +
-        '<path d="M29 17 L46 40 L12 40 Z" fill="#37713e"/>' +
-        '<path d="M29 31 L51 58 L7 58 Z" fill="#2f6136"/>' +
-        '<path d="M29 1 l2.6 5.4 5.9.8 -4.3 4.1 1 5.9 -5.2-2.8 -5.2 2.8 1-5.9 -4.3-4.1 5.9-.8Z" fill="#e8c979"/>' +
-        '<circle class="bulb" cx="24" cy="23" r="2.1" fill="#ff5a5a"/>' +
-        '<circle class="bulb b2" cx="36" cy="36" r="2.1" fill="#ffd166"/>' +
-        '<circle class="bulb b3" cx="20" cy="38" r="2.1" fill="#6ad3ff"/>' +
-        '<circle class="bulb b4" cx="40" cy="52" r="2.1" fill="#ff8ad1"/>' +
-        '<circle class="bulb b5" cx="18" cy="53" r="2.1" fill="#ffd166"/>' +
+      '<svg viewBox="0 0 72 80" xmlns="http://www.w3.org/2000/svg">' +
+        '<ellipse cx="36" cy="74" rx="20" ry="4" fill="#9fd1ff" opacity=".35"/>' +
+        '<circle cx="36" cy="60" r="16" fill="#fff"/>' +
+        '<circle cx="36" cy="34" r="12.5" fill="#fff"/>' +
+        '<circle cx="36" cy="14" r="9" fill="#fff"/>' +
+        '<path d="M27 11 L45 11 L41 2 L31 2 Z" fill="#20232b"/>' +
+        '<rect x="25" y="9" width="22" height="3.4" rx="1.2" fill="#20232b"/>' +
+        '<path d="M22 44 L7 36 M22 46 L6 50 M50 44 L65 36 M50 46 L66 50" stroke="#6b4a2f" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="31.5" cy="12.5" r="1.3" fill="#20232b"/>' +
+        '<circle cx="40.5" cy="12.5" r="1.3" fill="#20232b"/>' +
+        '<path d="M36 15.5 L47 17.5 L36 19 Z" fill="#ff8a3d"/>' +
+        '<circle cx="36" cy="31" r="1.2" fill="#20232b"/>' +
+        '<circle cx="36" cy="35" r="1.2" fill="#20232b"/>' +
+        '<circle cx="36" cy="39" r="1.2" fill="#20232b"/>' +
+        '<path d="M24 50 Q36 56 48 50 L46 58 Q36 62 26 58 Z" fill="#d63b3b"/>' +
+        '<path d="M44 52 L52 58 L46 60 Z" fill="#b82f2f"/>' +
+        '<circle cx="29" cy="57" r="1.4" fill="#20232b"/>' +
+        '<circle cx="36" cy="59.5" r="1.4" fill="#20232b"/>' +
+        '<circle cx="43" cy="57" r="1.4" fill="#20232b"/>' +
       '</svg>';
     document.body.appendChild(tree);
 
@@ -81,7 +91,7 @@
         '<button class="kr-close" type="button" aria-label="Close">&times;</button>' +
         '<div class="kr-gate" id="krGate">' +
           '<h2>Something Is Waiting Out There</h2>' +
-          '<p>You found the tree. Now you need the four digits from the card.</p>' +
+          '<p>You found the snowman. Now you need the four digits from the card.</p>' +
           '<div class="kr-row">' +
             '<input id="krCode" type="text" inputmode="numeric" maxlength="4" ' +
                    'autocomplete="off" placeholder="0000" aria-label="Four digit code">' +
@@ -99,9 +109,8 @@
             '<p>He keeps a list too. He checks it twice. He has read yours, and the ' +
                'verdict is that you are fine &mdash; mostly, narrowly, on a technicality.</p>' +
             '<p>So no chains this year, no sack, no cold walk into the pines. ' +
-               'Just the treat, the tree, and the warm end of winter.</p>' +
-            '<p><b>Go ahead and open the lock on the card.</b> Same four digits. ' +
-               'The treat is yours.</p>' +
+               'Just the treat, the snowman, and the warm end of winter.</p>' +
+            '<p class="kr-open"><b>YOU CAN NOW OPEN YOUR ENVELOPE.</b></p>' +
             '<p class="kr-sign">Happy holidays from the Lock Quest Monsters</p>' +
           '</div>' +
         '</div>' +
