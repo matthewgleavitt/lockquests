@@ -1,101 +1,115 @@
-OPERATION: BUDDY'S PRESENT
+BUDDY'S CHRISTMAS ADVENTURE
 The Lock Quest Monsters — Holiday Card Three of Three
 Combination: 1 · 2 · 0 · 5
 Printed insert: holiday-card-elf.html (5.5 x 8.5in, both sides of one sheet)
 
+Source: approved copy from "Lock Quest Monsters Christmas Card Stories" (player-
+facing rewrite PDF), implemented verbatim where possible.
 
-=== SIDE ONE — THE STORY ===============================================
 
-This year we put Buddy the Elf in charge of wrapping the last present,
-which in hindsight was a mistake.
+=== SIDE ONE — OPENING STORY ===========================================
 
-He took it completely seriously. He wrapped it, then wrapped it again,
-then decided wrapping paper was not secure enough and sealed the whole
-thing in this envelope with a four-digit lock, the way they do things
-at the North Pole.
+When Santa asked Buddy the Elf to help spread Christmas cheer this
+year, he couldn't have been more excited.
 
-Then he forgot the combination. He does not seem concerned about this.
-He has been singing carols at full volume for twenty minutes and eating
-candy canes straight out of the box, and every time we ask about the
-lock he just says "SMILING'S MY FAVORITE."
+He packed his favorite candy canes, put on his little green hat, and
+set off on another Christmas adventure.
 
-So we need your help getting it open before Christmas. Buddy scattered
-the four digits of the combination all over the house without meaning
-to — he gets distracted easily. One is on the back of this card. One is
-on our website. One is in the tinsel he strung up everywhere. One is in
-a pile of paper snowflakes he cut out and left on the floor.
+Along the way, he met the Lock Quest Monsters and learned all about
+something even more exciting than making toys: escape rooms!
 
-   > Four puzzles, one digit each. Find all four, put them in order,
-   > and the present is yours before Buddy eats the rest of the candy
-   > canes.
+Buddy immediately decided that everyone deserved a little Christmas
+puzzle adventure of their own. So he offered to deliver your Christmas
+gift, complete with his very own four-digit puzzle lock.
+
+From the Candy Cane Forest to the streets of New York City, he's
+collected clues and hidden them throughout this card, just for you.
+
+So put on your imaginary elf hat, grab some Christmas candy, and join
+Buddy on his adventure.
+
+   Solve Buddy's four festive puzzles to complete your Christmas
+   delivery!
 
                                                           TURN OVER →
 
 
-=== SIDE TWO — THE FOUR DIGITS =========================================
+=== SIDE TWO — THE FOUR PUZZLES ========================================
 
-1 · THE BACK OF THE CARD                                 [ answer: 1 ]
+1 · FOLLOW THAT ELF!                                     [ answer: 1 ]
 
-Before you do anything else, turn this card over. Buddy stopped there
-too. He says there is only one rose in the whole world that smells as
-good as Christmas morning, and he found it on the back of this card.
-He is talking about a number.
+Buddy has been busy enjoying all of his favorite Christmas activities.
+Your adventure begins beside a little red rose on the back of your
+card. Follow Buddy's trail and see where his favorite things take you.
 
-   (needs whatever is actually printed/drawn on the back of the physical
-    elf card — the puzzle text assumes a Buddy-themed line about roses
-    is there; adjust the wording here to match the real back-of-card art
-    once that's finalized)
+   IMPORTANT CORRECTION from an earlier draft: the rose is the STARTING
+   POINT of a hand-drawn trail on the physical card, not something to
+   count for a digit. An earlier version of this insert wrongly said
+   "there's only one rose... that's the answer" — that's not the
+   mechanic. This insert now just states the clue as given and doesn't
+   attempt to depict the trail itself (that's physical-card artwork we
+   don't have).
 
 
-2 · THE LIST                                             [ answer: 2 ]
+2 · A VERY MERRY ESCAPE                                  [ answer: 2 ]
 
-Buddy also found our laptop and will not stop touching the trackpad. It
-is parked on lockquests.com, open to room #659, one of our Christmas
-rooms. There is a number hiding in its name.
+Buddy couldn't believe there were entire escape rooms dedicated to
+Christmas! Visit lockquests.com and find room #659. There's a number
+hiding in its name.
 
    (#659 is "Check It Twice" on lockquests.com — same room as the other
-    two cards, same mechanic)
+    two cards)
 
 
-3 · THE TINSEL                                           [ answer: 0 ]
+3 · NORTH POLE SECRET CODE                               [ answer: 0 ]
 
-Buddy strung up more tinsel in one afternoon than this house has seen
-in years, and some of it landed in shapes. We copied them down exactly
-as we found them. The key for reading them is inside the card. The
-shapes spell a number.
+The elves have their own clever way of sending secret messages. Buddy
+has left one for you using Christmas decorations. Find the key and
+decode his festive message.
 
-   (pigpen cipher spelling ZERO — four glyphs: Z, E, R, O. E and O reuse
-    the exact same shape/dot combos as the cat and Grinch cards' ONE
-    cipher, so one hand-drawn key works for all three cards. Z and R
-    are new shapes, distinct from O/N/E:
-      Z = top + bottom bars only, with dot
-      E = full box, no dot        (same as before)
-      R = left + right bars only, no dot
-      O = left + top + bottom, with dot   (same as before, open right))
+   *** FLAGGED FOR MATT — needs confirmation ***
+   Per the design notes: "Preserve the different tinsel cipher from the
+   original Buddy PDF, which is intended for digit 3." That implies a
+   DISTINCT cipher design already existed for Buddy somewhere (separate
+   from the cat/Grinch cipher), which I don't have access to in this
+   session. What's currently on the insert is my own pigpen-as-tinsel
+   cipher spelling ZERO (new Z/R glyphs, reusing the same E/O shapes as
+   the cat and Grinch cards' ONE cipher). If you have that original
+   Buddy PDF/cipher art, send it over and I'll swap it in — otherwise
+   this placeholder stays.
 
 
-4 · THE SNOWFLAKES                                       [ answer: 5 ]
+4 · LET IT SNOW!                                         [ answer: 5 ]
 
-Then he spent the rest of the night cutting paper snowflakes — red
-ones, blue ones, green ones — and left them scattered across the
-floor. Work out what each color is worth, then solve the equation
-below.
+Buddy has been decorating everything in sight with snowflakes. Count
+the snowflakes of each marked color throughout your card, then use
+those totals to solve your final puzzle.
 
    equation shown on the card (only the colors that are in the math):
    red − blue − green = ?
     10 −  3   −   2    = 5
 
-   (counts to actually draw on the physical card: 10 red snowflakes,
-    3 blue, 2 green — same colors and counts as the star puzzle on the
-    Grinch card, just reskinned as snowflakes)
 
+--- SHARED CLOSING (same wording on all three cards) --------------------
 
---- CLOSING -------------------------------------------------------------
+ONE LAST CHRISTMAS SURPRISE
+
+You didn't think the Lock Quest Monsters would let you go without one
+final surprise, did you?
+
+Put your four digits together in puzzle order and visit
+www.lockquests.com.
+
+Look for the little Christmas tree and enter your code. Follow the
+instructions it reveals before opening your gift.
 
    [ _ ] [ _ ] [ _ ] [ _ ]
 
-Got all four? Don't open the lock yet. Go to lockquests.com, find the
-little tree in the corner of the page, and give it the four digits.
-Then do what it tells you.
+Happy Holidays & Happy Escaping!
+The Lock Quest Monsters
 
-Merry Christmas from the Lock Quest Monsters
+
+--- DESIGNER-ONLY NOTES (do not print with the puzzles) -----------------
+
+Final answer: 1205, a reference to Krampus Day (December 5). Not
+revealed anywhere in the story or clues.

@@ -1,93 +1,109 @@
-OPERATION: CALM THE CATS
+WRECK THE HALLS
 The Lock Quest Monsters — Holiday Card One of Three
 Combination: 1 · 2 · 0 · 5
 Printed insert: holiday-card-cat.html (5.5 x 8.5in, both sides of one sheet)
 
+Source: approved copy from "Lock Quest Monsters Christmas Card Stories" (player-
+facing rewrite PDF), implemented verbatim where possible.
 
-=== SIDE ONE — THE STORY ===============================================
 
-Between the two of us, we have eight cats. Tonight, right in the middle
-of wrapping everyone's presents, they got into an old bag of catnip, and
-the house has not recovered since.
+=== SIDE ONE — OPENING STORY ===========================================
 
-The tree is leaning against the wall where one of them tried to climb it.
-The stockings got pulled off the mantel and dragged halfway down the
-hallway. There is tinsel stuck to the kitchen floor, the laundry, and a
-few places we won't get into.
+We were putting the finishing touches on your Christmas gift when our
+mischievous cats got into their Christmas catnip.
 
-There is exactly one thing that will calm them down: the treat we picked
-out for their Christmas present. We already wrapped it and locked it in
-this envelope, since Christmas felt like it was still weeks away. The
-cats do not see it that way, and they have made that VERY CLEAR.
+Within minutes, cats were climbing the tree, swinging from the wreath,
+diving into stockings, and causing all sorts of Christmas chaos.
 
-So we need your help. While they were tearing around the house, the cats
-scattered the four digits of the combination. One is in the tinsel under
-the tree. One is in our escape room logbook. One is on the back of this
-card. One is in the pile of gift tags they left on the floor.
+Somewhere in the madness, our furry little troublemakers managed to
+scramble the combination to your gift's lock before we had a chance to
+write it down.
 
-   > Four puzzles, one digit each. Find all four, put them in order, and
-   > the cats get their treat.
+Normally, we'd be up for the challenge of cracking a lock, but we've got
+our hands full trying to keep the Christmas tree standing!
+
+Luckily, there are four clues that can help recover the missing
+combination. While we attempt to restore some peace to our household, we
+need your help cracking the code.
+
+   Solve the four puzzles, recover the combination, and rescue your
+   Christmas gift!
+
+So much for a silent night…
 
                                                           TURN OVER →
 
 
-=== SIDE TWO — THE FOUR DIGITS =========================================
+=== SIDE TWO — THE FOUR PUZZLES ========================================
 
-1 · THE TINSEL                                           [ answer: 1 ]
+1 · A TANGLED MESS                                       [ answer: 1 ]
 
-The cats dragged tinsel through the whole house, but the pile under the
-tree did not land like the rest of it. The strands are lying in shapes,
-so we copied them down exactly as we found them. The key for reading
-them is inside the card. The shapes spell a number.
+Among the tangled Christmas decorations is a secret message. Find the
+key inside your card and see if you can untangle it.
 
-   (pigpen cipher spelling ONE — the three glyphs are rendered directly
-    on the insert as tinsel-strand art; the decoding key goes in the
-    physical card)
+   (pigpen cipher drawn as tinsel, spelling ONE — same glyphs reused
+    across all three cards so one hand-drawn key works everywhere)
 
 
-2 · THE LIST                                             [ answer: 2 ]
+2 · A CAT ON THE KEYBOARD                                [ answer: 2 ]
 
-One of the cats has been on the laptop all evening and will not move.
-She has it open to lockquests.com, where we keep a log of every escape
-room we have done, and she is sitting on room #659. It is a Christmas
-room. There is a number hiding in its name.
+One curious kitty left a clue in our escape room log. Visit
+lockquests.com and find room #659. What number is hiding in its name?
 
-   (#659 is "Check It Twice" on lockquests.com — doesn't mention Santa,
-    so the answer can't be guessed without looking it up)
+   (#659 is "Check It Twice" on lockquests.com)
 
 
-3 · THE FINE PRINT                                       [ answer: 0 ]
+3 · CATCH ME IF YOU CAN                                  [ answer: 0 ]
 
-Another cat spent ten minutes batting at the back of this card. We
-ignored her until we turned it over and found a strange warning in the
-small print at the bottom, about eating the card. Take the warning
-seriously. How many of these cards should be eaten?
+One mischievous kitty has been playing hide-and-seek. Begin at the
+warning on the back of your card and follow its trail to recover
+another missing digit.
 
-   (needs the ingestion-hazard line printed on the back of the physical
-    card)
+   (this is a physical battery-safety warning printed on the back of
+    the card — NOT an eating/ingestion joke, that was a wrong assumption
+    in an earlier draft. The puzzle is a hand-drawn trail on the
+    physical card starting at that warning; the insert doesn't attempt
+    to depict the trail itself, just states the clue as given.)
 
 
-4 · THE GIFT TAGS                                        [ answer: 5 ]
+4 · PICKING UP THE PIECES                                [ answer: 5 ]
 
-Last, they pulled the gift tags off every present and left them in a
-pile on the floor. Work out what each symbol is worth, then solve the
-equation below.
+Time to take inventory after all that Christmas chaos! Count the
+matching symbols throughout your card and use your totals to solve the
+equation.
 
    equation shown on the card (only the symbols that are in the math):
    cat − wreath − star = ?
     8  −   2    −  1   = 5
 
 
---- CLOSING -------------------------------------------------------------
+--- SHARED CLOSING (same wording on all three cards) --------------------
+
+ONE LAST CHRISTMAS SURPRISE
+
+You didn't think the Lock Quest Monsters would let you go without one
+final surprise, did you?
+
+Put your four digits together in puzzle order and visit
+www.lockquests.com.
+
+Look for the little Christmas tree and enter your code. Follow the
+instructions it reveals before opening your gift.
 
    [ _ ] [ _ ] [ _ ] [ _ ]
 
-Got all four? Don't open the lock yet. Go to lockquests.com, find the
-little tree in the corner of the page, and give it the four digits.
-Then do what it tells you.
+Happy Holidays & Happy Escaping!
+The Lock Quest Monsters
 
-Merry Christmas from the Lock Quest Monsters
 
-   (the tree on the site gates the Krampus reveal at code 1205; the
-    Krampus card's closing line tells them to go ahead and open the
-    physical lock on the card — same four digits)
+--- DESIGNER-ONLY NOTES (do not print with the puzzles) -----------------
+
+Final answer: 1205, a reference to Krampus Day (December 5). Not
+revealed anywhere in the story or clues.
+
+No specific number of cats stated in the narrative (dropped the "eight
+cats" framing from an earlier draft — not in the approved copy).
+
+Puzzle 3 needs the real battery warning + a hand-drawn trail on the
+physical card; nothing to verify on this end since that part lives on
+the card itself, not the insert.
