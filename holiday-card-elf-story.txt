@@ -1,0 +1,101 @@
+OPERATION: BUDDY'S PRESENT
+The Lock Quest Monsters — Holiday Card Three of Three
+Combination: 1 · 2 · 0 · 5
+Printed insert: holiday-card-elf.html (5.5 x 8.5in, both sides of one sheet)
+
+
+=== SIDE ONE — THE STORY ===============================================
+
+This year we put Buddy the Elf in charge of wrapping the last present,
+which in hindsight was a mistake.
+
+He took it completely seriously. He wrapped it, then wrapped it again,
+then decided wrapping paper was not secure enough and sealed the whole
+thing in this envelope with a four-digit lock, the way they do things
+at the North Pole.
+
+Then he forgot the combination. He does not seem concerned about this.
+He has been singing carols at full volume for twenty minutes and eating
+candy canes straight out of the box, and every time we ask about the
+lock he just says "SMILING'S MY FAVORITE."
+
+So we need your help getting it open before Christmas. Buddy scattered
+the four digits of the combination all over the house without meaning
+to — he gets distracted easily. One is on the back of this card. One is
+on our website. One is in the tinsel he strung up everywhere. One is in
+a pile of paper snowflakes he cut out and left on the floor.
+
+   > Four puzzles, one digit each. Find all four, put them in order,
+   > and the present is yours before Buddy eats the rest of the candy
+   > canes.
+
+                                                          TURN OVER →
+
+
+=== SIDE TWO — THE FOUR DIGITS =========================================
+
+1 · THE BACK OF THE CARD                                 [ answer: 1 ]
+
+Before you do anything else, turn this card over. Buddy stopped there
+too. He says there is only one rose in the whole world that smells as
+good as Christmas morning, and he found it on the back of this card.
+He is talking about a number.
+
+   (needs whatever is actually printed/drawn on the back of the physical
+    elf card — the puzzle text assumes a Buddy-themed line about roses
+    is there; adjust the wording here to match the real back-of-card art
+    once that's finalized)
+
+
+2 · THE LIST                                             [ answer: 2 ]
+
+Buddy also found our laptop and will not stop touching the trackpad. It
+is parked on lockquests.com, open to room #659, one of our Christmas
+rooms. There is a number hiding in its name.
+
+   (#659 is "Check It Twice" on lockquests.com — same room as the other
+    two cards, same mechanic)
+
+
+3 · THE TINSEL                                           [ answer: 0 ]
+
+Buddy strung up more tinsel in one afternoon than this house has seen
+in years, and some of it landed in shapes. We copied them down exactly
+as we found them. The key for reading them is inside the card. The
+shapes spell a number.
+
+   (pigpen cipher spelling ZERO — four glyphs: Z, E, R, O. E and O reuse
+    the exact same shape/dot combos as the cat and Grinch cards' ONE
+    cipher, so one hand-drawn key works for all three cards. Z and R
+    are new shapes, distinct from O/N/E:
+      Z = top + bottom bars only, with dot
+      E = full box, no dot        (same as before)
+      R = left + right bars only, no dot
+      O = left + top + bottom, with dot   (same as before, open right))
+
+
+4 · THE SNOWFLAKES                                       [ answer: 5 ]
+
+Then he spent the rest of the night cutting paper snowflakes — big
+ones, medium ones, tiny ones — and left them scattered across the
+floor. Work out what each size is worth, then solve the equation below.
+
+   equation shown on the card (only the sizes that are in the math):
+   big − medium − small = ?
+    9  −    3    −  1   = 5
+
+   (counts to actually draw on the physical card: 9 big snowflakes,
+    3 medium, 1 tiny — same underlying numbers as the star puzzle on
+    the Grinch card, just reskinned as snowflake sizes instead of star
+    colors)
+
+
+--- CLOSING -------------------------------------------------------------
+
+   [ _ ] [ _ ] [ _ ] [ _ ]
+
+Got all four? Don't open the lock yet. Go to lockquests.com, find the
+little tree in the corner of the page, and give it the four digits.
+Then do what it tells you.
+
+Merry Christmas from the Lock Quest Monsters
