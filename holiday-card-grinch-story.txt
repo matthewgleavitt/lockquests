@@ -21,7 +21,7 @@ Ever since his heart grew three sizes, he's been looking for a new way
 to keep himself entertained during the holidays. When we told him about
 escape rooms, he knew he'd found his next favorite pastime.
 
-After all, he's always been rather good at being sneaky.
+After all, he's had plenty of practice slipping in and out of houses undetected.
 
 With a little help from Max, he's put together a Christmas challenge of
 his very own. He's even locked up your Christmas gift to give you a
@@ -39,8 +39,7 @@ up his tricks!
 
 1 · A GRINCHY LITTLE SECRET                              [ answer: 1 ]
 
-The Grinch has hidden a secret message in the tinsel. Find the key and
-see what he's trying to tell you.
+Find the key in the card.
 
    (pigpen cipher drawn as tinsel, spelling ONE — same glyphs as the
     cat card)
@@ -58,23 +57,27 @@ number hiding in its name.
 
 3 · MAX'S SECRET MESSAGE                                 [ answer: 0 ]
 
-Max has been helping the Grinch organize his Christmas treasures. Each
-picture on the back of your card has been assigned a letter. Use the
-pictures below to uncover a hidden number.
+Match each memory below to a picture on the back of your card, in
+order, and note the letter beside it.
 
-   *** NOT YET BUILT — needs real artwork, flagged for Matt ***
-   Proposed mechanic (per the design notes): lettered sticker/picture
-   images on the physical card's back, spelling ZERO:
-     Cindy Lou  = Z
-     Max        = E
-     Grinch with tree = R
-     Sleigh     = O
-   This is a picture-matching puzzle on the PHYSICAL card, not something
-   this HTML insert can depict (we don't have the actual sticker
-   artwork/photos). The insert currently states the clue text only, with
-   no image aid. Confirm this is the intended mechanic before finalizing,
-   and let me know if you want a simple diagram added once you have (or
-   describe) the actual sticker images.
+   Cindy Lou Who woke to find a stranger outside her house, and asked
+   him, plain and simple, why he was taking Christmas away.                [Z]
+
+   Max stood nearby the whole time, antler slipping, tail low — the
+   only one in on the secret, watching his master's plan unravel.          [E]
+
+   The Grinch peeked out from behind the tree he'd just loaded with
+   stolen presents, checking to see if anyone was watching before he
+   made his getaway.                                                       [R]
+
+   Down the mountain the sleigh went again, carrying every bit of it
+   back — right where it belonged.                                        [O]
+
+   Confirmed mechanic: each paragraph matches a lettered sticker/picture
+   on the physical card's back (Cindy Lou=Z, Max=E, Grinch+tree=R,
+   Sleigh=O), spelling ZERO — the third digit. This insert prints the
+   four story lines in order; the sticker images themselves live only
+   on the physical card.
 
 
 4 · COUNTING CHRISTMAS STARS                             [ answer: 5 ]
