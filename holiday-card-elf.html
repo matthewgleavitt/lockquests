@@ -15,72 +15,72 @@
   body{background:#e7e4dd; color:var(--ink); font-family:'Source Sans 3',system-ui,sans-serif;
        line-height:1.35; padding:20px 14px}
   .sheet{
-    width:5.5in; min-height:8.5in; margin:0 auto 20px; background:var(--paper);
-    padding:0.26in 0.38in 0.22in; position:relative; box-shadow:0 2px 16px rgba(0,0,0,.16);
+    width:8.5in; min-height:11in; margin:0 auto 20px; background:var(--paper);
+    padding:0.3in 0.6in 0.3in; position:relative; box-shadow:0 2px 16px rgba(0,0,0,.16);
     display:flex; flex-direction:column;
   }
-  .sheet::before{content:""; position:absolute; inset:0.15in; border:1px solid var(--rule); pointer-events:none}
+  .sheet::before{content:""; position:absolute; inset:0.18in; border:1px solid var(--rule); pointer-events:none}
   .inner{position:relative; z-index:1; display:flex; flex-direction:column; flex:1}
   .inner > *{flex-shrink:0}
 
   .crest{text-align:center}
-  .crest .mark{font-family:'Bebas Neue',sans-serif; font-size:.6rem; letter-spacing:3px; color:var(--green)}
-  .crest .holly{color:var(--red); letter-spacing:3.6px; font-size:.64rem; margin-top:1px}
-  h1{font-family:'Bebas Neue',sans-serif; font-size:1.5rem; line-height:.95; text-align:center;
-     color:var(--red); letter-spacing:1px; margin-top:4px}
-  .deck{text-align:center; font-size:.64rem; letter-spacing:2px; text-transform:uppercase;
+  .crest .mark{font-family:'Bebas Neue',sans-serif; font-size:.85rem; letter-spacing:4px; color:var(--green)}
+  .crest .holly{color:var(--red); letter-spacing:4.8px; font-size:.9rem; margin-top:1px}
+  h1{font-family:'Bebas Neue',sans-serif; font-size:2.1rem; line-height:.95; text-align:center;
+     color:var(--red); letter-spacing:1.3px; margin-top:5px}
+  .deck{text-align:center; font-size:.9rem; letter-spacing:2.6px; text-transform:uppercase;
         color:var(--soft); margin-top:3px}
 
-  .divider{display:flex; align-items:center; gap:8px; margin:3px 0 3px; color:var(--green)}
+  .divider{display:flex; align-items:center; gap:12px; margin:6px 0; color:var(--green)}
   .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--rule)}
-  .divider span{font-size:.72rem; letter-spacing:1.6px}
+  .divider span{font-size:1rem; letter-spacing:2.2px}
 
-  .story p{font-size:.665rem; line-height:1.24; margin-bottom:2px; text-align:justify; hyphens:auto}
+  .story p{font-size:.92rem; line-height:1.3; margin-bottom:4px; text-align:justify; hyphens:auto}
   .story p:last-child{margin-bottom:0}
-  .story .charge{margin-top:4px; padding:4px 8px; background:#f6f2e8; border-left:3px solid var(--gold);
-     font-size:.685rem; font-weight:700; text-align:left}
-  .story .flourish{text-align:center; font-style:italic; color:var(--soft); font-size:.635rem; margin-top:4px}
+  .story .charge{margin-top:5px; padding:6px 10px; background:#f6f2e8; border-left:4px solid var(--gold);
+     font-size:.94rem; font-weight:700; text-align:left}
+  .story .flourish{text-align:center; font-style:italic; color:var(--soft); font-size:.86rem; margin-top:4px}
 
-  h2.sec{font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:1.1px;
+  h2.sec{font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:1.5px;
      color:var(--red); text-align:center; line-height:1}
 
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px}
-  .pzbox{border:1px solid var(--rule); border-radius:6px; padding:5px 6px; display:flex;
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px}
+  .pzbox{border:1px solid var(--rule); border-radius:8px; padding:7px 9px; display:flex;
      flex-direction:column}
   .pzbox.full{grid-column:1 / -1}
-  .pz-head{display:flex; align-items:center; gap:6px; margin-bottom:2px}
-  .pz-num{flex:0 0 auto; width:17px; height:17px; border-radius:50%; background:var(--green);
-     color:#fff; font-family:'Bebas Neue',sans-serif; font-size:.74rem; display:flex;
+  .pz-head{display:flex; align-items:center; gap:8px; margin-bottom:2px}
+  .pz-num{flex:0 0 auto; width:23px; height:23px; border-radius:50%; background:var(--green);
+     color:#fff; font-family:'Bebas Neue',sans-serif; font-size:1rem; display:flex;
      align-items:center; justify-content:center; padding-top:1px}
-  .pzbox h3{font-family:'Bebas Neue',sans-serif; font-size:.78rem; letter-spacing:.5px; color:var(--ink)}
-  .pzbox .digit{margin-left:auto; font-size:.5rem; letter-spacing:1.1px; color:var(--soft); text-transform:uppercase}
-  .pzbox p{font-size:.6rem; line-height:1.18; margin-bottom:1.5px; text-align:left}
+  .pzbox h3{font-family:'Bebas Neue',sans-serif; font-size:1.02rem; letter-spacing:.5px; color:var(--ink)}
+  .pzbox .digit{margin-left:auto; font-size:.68rem; letter-spacing:1.3px; color:var(--soft); text-transform:uppercase}
+  .pzbox p{font-size:.8rem; line-height:1.22; margin-bottom:1.5px; text-align:left}
   .pzbox p:last-child{margin-bottom:0}
-  svg.pig{display:block; width:100%; max-width:1.4in; height:auto; margin:3px auto 1px}
-  .pzbox.full svg.pig{max-width:2.6in}
+  svg.pig{display:block; width:100%; max-width:1.7in; height:auto; margin:3px auto 1px}
+  .pzbox.full svg.pig{max-width:3.2in}
   .mathblock{margin:3px auto 0; width:fit-content}
-  .eq{display:flex; align-items:center; gap:5px}
-  .eq .lhs{display:flex; align-items:center; gap:4px}
-  svg.ic{width:12px; height:12px; display:block}
-  .eq .op, .eq .eqs{font-family:'Bebas Neue',sans-serif; font-size:.78rem; color:var(--soft); line-height:1}
-  .eq .rhs{font-family:'Bebas Neue',sans-serif; font-size:.9rem; color:var(--ink); line-height:1}
+  .eq{display:flex; align-items:center; gap:8px}
+  .eq .lhs{display:flex; align-items:center; gap:6px}
+  svg.ic{width:17px; height:17px; display:block}
+  .eq .op, .eq .eqs{font-family:'Bebas Neue',sans-serif; font-size:1.08rem; color:var(--soft); line-height:1}
+  .eq .rhs{font-family:'Bebas Neue',sans-serif; font-size:1.25rem; color:var(--ink); line-height:1}
   .eq .ask{color:var(--red)}
 
-  .surprise{margin-top:auto; padding-top:3px; border-top:1px solid var(--rule); text-align:center}
-  .surprise p{font-size:.6rem; line-height:1.18; margin-bottom:1px}
-  .boxes{display:flex; gap:6px; justify-content:center; margin:3px 0 2px}
-  .boxes span{width:22px; height:25px; border:1.3px solid var(--green); border-radius:4px;
+  .surprise{margin-top:auto; padding-top:4px; border-top:1px solid var(--rule); text-align:center}
+  .surprise p{font-size:.82rem; line-height:1.2; margin-bottom:1.5px}
+  .boxes{display:flex; gap:10px; justify-content:center; margin:4px 0 3px}
+  .boxes span{width:32px; height:36px; border:1.6px solid var(--green); border-radius:6px;
      display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif;
-     font-size:.92rem; color:#cfc9bb}
-  .sign{font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:.74rem; color:var(--green)}
+     font-size:1.3rem; color:#cfc9bb}
+  .sign{font-family:'Bebas Neue',sans-serif; letter-spacing:1.3px; font-size:1.02rem; color:var(--green)}
 
-  .note{max-width:5.5in; margin:0 auto 14px; font-size:.82rem; color:#55505e;
+  .note{max-width:8.5in; margin:0 auto 14px; font-size:.82rem; color:#55505e;
      background:#fff8e4; border:1px solid #e4d7a8; padding:9px 12px; border-radius:6px}
   @media print{
     body{background:#fff; padding:0}
     .note{display:none !important}
-    .sheet{box-shadow:none; margin:0; width:5.5in; min-height:0; height:8.4in}
-    @page{size:5.5in 8.5in; margin:0}
+    .sheet{box-shadow:none; margin:0; width:8.5in; min-height:0; height:10.9in}
+    @page{size:8.5in 11in; margin:0}
   }
 </style>
 </head>
