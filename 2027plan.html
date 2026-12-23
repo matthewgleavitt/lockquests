@@ -116,8 +116,18 @@
             padding: 8px 0;
             border-bottom: 1px solid #eee;
             font-size: 0.95rem;
+            overflow: hidden;
         }
         .day-card li:last-child { border-bottom: none; }
+        .room-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e2e2;
+            float: left;
+            margin: 0 10px 4px 0;
+        }
         .rank-tag {
             display: inline-block;
             font-size: 0.68rem;
@@ -175,10 +185,20 @@
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 12px;
+            overflow: hidden;
         }
         .cut-card .name { font-weight: 700; }
         .cut-card .why { color: var(--lockquest-gray); font-size: 0.88rem; margin: 2px 0 0; }
         .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: #f7f0fc; border-radius: 4px; padding: 8px 10px; }
+        .room-thumb-lg {
+            width: 64px;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e2e2;
+            float: left;
+            margin: 0 12px 8px 0;
+        }
     </style>
 </head>
 <body>
@@ -221,8 +241,8 @@
                 <h3>Night of the Meteor &middot; The Hairdressing &middot; Mr. Miyagi's Tea Shop</h3>
                 <p class="transit">All three venues are in Valencia proper &mdash; short taxi hops, no driving.</p>
                 <ul>
-                    <li>Night of the Meteor &mdash; Escape Lab (Mad Mansion), 120 min <span class="rank-tag">TERPECA #50</span></li>
-                    <li>The Hairdressing &mdash; The X-Door, 90 min <span class="rank-tag">TERPECA #83</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/night-of-the-meteor.jpg" alt="Night of the Meteor">Night of the Meteor &mdash; Escape Lab (Mad Mansion), 120 min <span class="rank-tag">TERPECA #50</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/the-hairdressing.jpg" alt="The Hairdressing">The Hairdressing &mdash; The X-Door, 90 min <span class="rank-tag">TERPECA #83</span></li>
                     <li>Mr. Miyagi's Tea Shop &mdash; Don Escape, 90 min <span class="rank-tag">TERPECA #85</span></li>
                 </ul>
             </div>
@@ -232,8 +252,8 @@
                 <h3>Londium &middot; Outline</h3>
                 <p class="transit">~350km / ~3.5&ndash;4hr direct drive, then short hops to each venue that evening.</p>
                 <ul>
-                    <li>Londium &mdash; Saga Escape Rooms, Montcada i Reixac, 80 min <span class="rank-tag">TERPECA #12</span></li>
-                    <li>Outline &mdash; Outline Escape Room, Cornell&agrave; de Llobregat, 120 min <span class="rank-tag">TERPECA #88</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/londium.jpg" alt="Londium">Londium &mdash; Saga Escape Rooms, Montcada i Reixac, 80 min <span class="rank-tag">TERPECA #12</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/outline.jpg" alt="Outline">Outline &mdash; Outline Escape Room, Cornell&agrave; de Llobregat, 120 min <span class="rank-tag">TERPECA #88</span></li>
                 </ul>
             </div>
 
@@ -242,9 +262,9 @@
                 <h3>Abduction 6: Turtles &middot; Intracorpus &middot; NightShift</h3>
                 <p class="transit">Badalona &rarr; Terrassa &rarr; Sabadell, all short hops within the metro area.</p>
                 <ul>
-                    <li>Abduction 6: Turtles &mdash; Abduction, Badalona, 90 min <span class="rank-tag">TERPECA #34</span></li>
-                    <li>Intracorpus &mdash; Vortex Escapes, Terrassa, 120 min <span class="rank-tag">TERPECA #20</span></li>
-                    <li>NightShift &mdash; CruPont Legacy, Sabadell, 120 min <span class="rank-tag">TERPECA #81</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/abduction-6-turtles.jpg" alt="Abduction 6: Turtles">Abduction 6: Turtles &mdash; Abduction, Badalona, 90 min <span class="rank-tag">TERPECA #34</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/intracorpus.jpg" alt="Intracorpus">Intracorpus &mdash; Vortex Escapes, Terrassa, 120 min <span class="rank-tag">TERPECA #20</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/nightshift.jpg" alt="NightShift">NightShift &mdash; CruPont Legacy, Sabadell, 120 min <span class="rank-tag">TERPECA #81</span></li>
                 </ul>
             </div>
 
@@ -253,8 +273,8 @@
                 <h3>Doll's Island &middot; Krugger's Secret (overnight)</h3>
                 <p class="transit">Krugger's Secret is a 6-hour overnight experience with accommodation included &mdash; separate small bag for the overnight.</p>
                 <ul>
-                    <li>Doll's Island &mdash; Cindy Box, 90 min <span class="rank-tag">TERPECA #45</span></li>
-                    <li>Krugger's Secret &mdash; Insomnia Corp, 360 min + overnight, &euro;195pp <span class="rank-tag">TERPECA #6</span> <span class="rank-tag warn">Booking not open yet</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/dolls-island.jpg" alt="Doll's Island">Doll's Island &mdash; Cindy Box, 90 min <span class="rank-tag">TERPECA #45</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/kruggers-secret.jpg" alt="Krugger's Secret">Krugger's Secret &mdash; Insomnia Corp, 360 min + overnight, &euro;195pp <span class="rank-tag">TERPECA #6</span> <span class="rank-tag warn">Booking not open yet</span></li>
                 </ul>
             </div>
 
@@ -268,8 +288,8 @@
                 <div class="daynum">Day 7 &middot; Acharnes</div>
                 <h3>Crystal Lake &middot; Hostel</h3>
                 <ul>
-                    <li>Crystal Lake &mdash; Horror Productions, 130 min <span class="rank-tag">TERPECA #57</span></li>
-                    <li>Hostel &mdash; Neverland, 130 min <span class="rank-tag">TERPECA #70</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/crystal-lake.jpg" alt="Crystal Lake">Crystal Lake &mdash; Horror Productions, 130 min <span class="rank-tag">TERPECA #57</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/hostel.jpg" alt="Hostel">Hostel &mdash; Neverland, 130 min <span class="rank-tag">TERPECA #70</span></li>
                 </ul>
             </div>
 
@@ -277,9 +297,9 @@
                 <div class="daynum">Day 8 &middot; Acharnes &amp; Pefki</div>
                 <h3>Cocaina &middot; Maestro &middot; Evil Inside</h3>
                 <ul>
-                    <li>Cocaina &mdash; Verone, 130 min <span class="rank-tag">TERPECA #71</span></li>
-                    <li>Maestro &mdash; Horror Productions, Pefki, 130 min <span class="rank-tag">TERPECA #11</span></li>
-                    <li>Evil Inside &mdash; Bloodlines Escape Room, 120 min <span class="rank-tag">TERPECA #65</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/cocaina.jpg" alt="Cocaina">Cocaina &mdash; Verone, 130 min <span class="rank-tag">TERPECA #71</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/maestro.jpg" alt="Maestro">Maestro &mdash; Horror Productions, Pefki, 130 min <span class="rank-tag">TERPECA #11</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/evil-inside.jpg" alt="Evil Inside">Evil Inside &mdash; Bloodlines Escape Room, 120 min <span class="rank-tag">TERPECA #65</span></li>
                 </ul>
             </div>
 
@@ -287,8 +307,8 @@
                 <div class="daynum">Day 9 &middot; Acharnes</div>
                 <h3>Evil Dead &middot; Warrens House</h3>
                 <ul>
-                    <li>Evil Dead &mdash; Fortis Fortuna Adiuvat, 120 min <span class="rank-tag">TERPECA #10</span> <span class="rank-tag warn">3-player min</span></li>
-                    <li>Warrens House &mdash; Darkon D&amp;T, 120 min <span class="rank-tag">TERPECA #36</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/evil-dead.jpg" alt="Evil Dead">Evil Dead &mdash; Fortis Fortuna Adiuvat, 120 min <span class="rank-tag">TERPECA #10</span> <span class="rank-tag warn">3-player min</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/warrens-house.jpg" alt="Warrens House">Warrens House &mdash; Darkon D&amp;T, 120 min <span class="rank-tag">TERPECA #36</span></li>
                 </ul>
             </div>
 
@@ -297,10 +317,10 @@
                 <h3>House on the Hill &middot; Obsessed &middot; Trick 'r Treat &middot; Dementia</h3>
                 <p class="transit">The longest day in the plan &mdash; three different neighborhoods, ~330 min of booked gameplay. Dementia shares a stop with Trick 'r Treat, so it costs nothing extra if it comes together.</p>
                 <ul>
-                    <li>House on the Hill &mdash; Lockhill, Nea Ionia, 120 min <span class="rank-tag">TERPECA #3</span></li>
-                    <li>Obsessed &mdash; Dark Riddles, Dafni, 110 min <span class="rank-tag">TERPECA #38</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/house-on-the-hill.jpg" alt="House on the Hill">House on the Hill &mdash; Lockhill, Nea Ionia, 120 min <span class="rank-tag">TERPECA #3</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/obsessed.jpg" alt="Obsessed">Obsessed &mdash; Dark Riddles, Dafni, 110 min <span class="rank-tag">TERPECA #38</span></li>
                     <li>Trick 'r Treat &mdash; Freaky Minds Horror Live Games 2, Akadimia Platonos, 150 min <span class="rank-tag new">Not yet on TERPECA</span></li>
-                    <li>Dementia &mdash; Insane Escape Room, Kolonos, 130 min <span class="rank-tag">TERPECA #61</span> <span class="rank-tag warn">3-player min</span></li>
+                    <li><img class="room-thumb" src="photos/2027plan/dementia.jpg" alt="Dementia">Dementia &mdash; Insane Escape Room, Kolonos, 130 min <span class="rank-tag">TERPECA #61</span> <span class="rank-tag warn">3-player min</span></li>
                 </ul>
             </div>
 
@@ -352,6 +372,7 @@
             <p>Top 100 rooms in range that aren't in the 12 days above, and why.</p>
 
             <div class="cut-card">
+                <img class="room-thumb-lg" src="photos/2027plan/28-days-later.jpg" alt="28 Days Later">
                 <span class="name">28 Days Later</span> <span class="rank-tag">TERPECA #29</span>
                 <p class="why">Vansa Escape Rooms, Athens</p>
                 <p class="status">Isolated in Ano Liosia, away from the rest of the Athens cluster &mdash; would cost its own dedicated day.</p>
@@ -382,6 +403,7 @@
                 <p class="status">3-player minimum, and would cost a new stop (~8km from the Day 10 cluster) on top of that.</p>
             </div>
             <div class="cut-card">
+                <img class="room-thumb-lg" src="photos/2027plan/houdini-the-dark-truth.jpg" alt="Houdini: The Dark Truth">
                 <span class="name">Houdini: The Dark Truth</span> <span class="rank-tag">TERPECA #98</span>
                 <p class="why">No Exit, Ilioupoli, Athens</p>
                 <p class="status">3-player minimum. Otherwise a cheap add &mdash; Ilioupoli is ~4km from the Day 10 cluster.</p>
