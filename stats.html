@@ -333,13 +333,121 @@
             font-size: 0.9em;
         }
 
+        .map-card {
+            background: white;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 35px;
+        }
+
+        .map-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .map-toggle-btn {
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 700;
+            font-size: 0.95em;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #3F3B52;
+            background: white;
+            color: #3F3B52;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .map-toggle-btn:hover {
+            background: #f0eef6;
+        }
+
+        .map-toggle-btn.active {
+            background: #3F3B52;
+            color: white;
+        }
+
+        .map-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        #regions-map {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        #regions-map .region-shape {
+            stroke: white;
+            stroke-width: 1;
+            transition: opacity 0.15s;
+        }
+
+        #regions-map .region-shape:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        .map-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+
+        .map-tooltip .tip-count {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2em;
+            color: #d4ccfd;
+            letter-spacing: 1px;
+        }
+
+        .map-legend {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .map-legend-gradient {
+            flex: 1;
+            max-width: 220px;
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #eeeef4 0%, #D4CCFD 15%, #210E7E 100%);
+        }
+
         @media (max-width: 768px) {
             .stats-hero h1 {
                 font-size: 2.5em;
             }
-            
+
             .stat-number {
                 font-size: 3em;
+            }
+
+            .map-card {
+                padding: 16px;
+            }
+
+            .map-toggle-btn {
+                flex: 1;
+                padding: 10px 8px;
+                font-size: 0.85em;
+                text-align: center;
             }
         }
 
@@ -451,7 +559,27 @@
                 <h2>📍 By Location</h2>
             </div>
             <div class="location-grid" id="location-grid"></div>
-            
+
+            <!-- Regions Section -->
+            <div class="section-header">
+                <h2>🗺️ Regions</h2>
+            </div>
+            <div class="map-card">
+                <div class="map-toggle">
+                    <button class="map-toggle-btn active" data-map="us" type="button">United States</button>
+                    <button class="map-toggle-btn" data-map="world" type="button">World</button>
+                </div>
+                <div class="map-wrap">
+                    <svg id="regions-map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+                <div class="map-legend">
+                    <span>Fewer</span>
+                    <div class="map-legend-gradient"></div>
+                    <span>More</span>
+                </div>
+            </div>
+            <div id="map-tooltip" class="map-tooltip" hidden></div>
+
             <!-- Genres Section -->
             <div class="section-header">
                 <h2>📚 Genres</h2>
@@ -466,6 +594,8 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
     <script>
         const SHEET_ID = '10iKJWSILOwRHidV_YIuMl2b_ovQsZANcRxsUBHpaS0U';
         const API_KEY = 'AIzaSyBVewWmBpnJqLrONPTl3Pjm8Lj0S5M_8jY';
@@ -828,13 +958,146 @@
             // Show content, hide loading
             document.getElementById('loading').style.display = 'none';
             document.getElementById('stats-content').style.display = 'block';
-            
+
             // Animate bars
             setTimeout(() => {
                 document.querySelectorAll('.bar-fill').forEach(bar => {
                     bar.style.width = bar.style.width; // Trigger animation
                 });
             }, 100);
+
+            // Regions map (US / World toggle)
+            renderRegionsMap(stats.states);
+        }
+
+        // ---- Regions map (US / World choropleth) ----
+        const US_ATLAS_URL = 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json';
+        const WORLD_ATLAS_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
+        const US_STATE_NAMES = new Set([
+            'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut',
+            'Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois',
+            'Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts',
+            'Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
+            'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota',
+            'Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina',
+            'South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington',
+            'West Virginia','Wisconsin','Wyoming'
+        ]);
+        // Non-US "State/Region" values in the sheet that are specific sub-regions of a
+        // country rather than the country name itself (so the world map needs a lookup
+        // to find the matching country feature).
+        const WORLD_REGION_ALIASES = {
+            'Quebec': 'Canada',
+            'Attica': 'Greece',
+            'Lazio': 'Italy'
+        };
+        const WORLD_COUNTRY_NAME_FIX = { 'United States': 'United States of America' };
+
+        let usTopologyPromise = null;
+        let worldTopologyPromise = null;
+        let currentMapType = 'us';
+        let lastStateCounts = null;
+
+        function loadTopology(url) {
+            return fetch(url).then(r => r.json());
+        }
+
+        function ensureTopologies() {
+            if (!usTopologyPromise) usTopologyPromise = loadTopology(US_ATLAS_URL);
+            if (!worldTopologyPromise) worldTopologyPromise = loadTopology(WORLD_ATLAS_URL);
+            return Promise.all([usTopologyPromise, worldTopologyPromise]);
+        }
+
+        function computeWorldCounts(stateCounts) {
+            const world = {};
+            Object.entries(stateCounts).forEach(([region, count]) => {
+                let country;
+                if (US_STATE_NAMES.has(region)) {
+                    country = 'United States of America';
+                } else if (WORLD_REGION_ALIASES[region]) {
+                    country = WORLD_REGION_ALIASES[region];
+                } else {
+                    country = WORLD_COUNTRY_NAME_FIX[region] || region;
+                }
+                world[country] = (world[country] || 0) + count;
+            });
+            return world;
+        }
+
+        function buildColorScale(countsObj) {
+            const max = Math.max(1, ...Object.values(countsObj));
+            // Counts are heavily right-skewed (one region can dwarf the rest), so a
+            // sqrt scale keeps smaller-but-real counts visibly distinct from zero
+            // instead of every non-leading region washing out near the light end.
+            const scale = d3.scaleSequentialSqrt(d3.interpolateHsl('#D4CCFD', '#210E7E')).domain([1, max]);
+            return (count) => (count > 0 ? scale(count) : '#eceaf2');
+        }
+
+        function showMapTooltip(evt, name, count) {
+            const tip = document.getElementById('map-tooltip');
+            tip.innerHTML = `<strong>${name}</strong><br><span class="tip-count">${count}</span> room${count === 1 ? '' : 's'}`;
+            tip.style.left = (evt.clientX + 14) + 'px';
+            tip.style.top = (evt.clientY + 14) + 'px';
+            tip.hidden = false;
+        }
+
+        function hideMapTooltip() {
+            document.getElementById('map-tooltip').hidden = true;
+        }
+
+        function drawMap(type, usTopology, worldTopology, stateCounts) {
+            const svg = d3.select('#regions-map');
+            svg.selectAll('*').remove();
+            const width = 960, height = 600;
+
+            let features, counts, nameOf;
+            if (type === 'us') {
+                features = topojson.feature(usTopology, usTopology.objects.states).features;
+                counts = stateCounts;
+                nameOf = (f) => f.properties.name;
+                const projection = d3.geoAlbersUsa().fitSize([width, height], { type: 'FeatureCollection', features });
+                svg.attr('data-projection', 'us');
+                var pathGen = d3.geoPath(projection);
+            } else {
+                features = topojson.feature(worldTopology, worldTopology.objects.countries).features;
+                counts = computeWorldCounts(stateCounts);
+                nameOf = (f) => f.properties.name;
+                const projection = d3.geoNaturalEarth1().fitSize([width, height], { type: 'FeatureCollection', features });
+                var pathGen = d3.geoPath(projection);
+            }
+
+            const colorFor = buildColorScale(counts);
+
+            svg.selectAll('path.region-shape')
+                .data(features)
+                .enter()
+                .append('path')
+                .attr('class', 'region-shape')
+                .attr('d', pathGen)
+                .attr('fill', (d) => colorFor(counts[nameOf(d)] || 0))
+                .on('mousemove', function (evt, d) {
+                    const n = nameOf(d);
+                    showMapTooltip(evt, n, counts[n] || 0);
+                })
+                .on('mouseleave', hideMapTooltip);
+        }
+
+        function renderRegionsMap(stateCounts) {
+            lastStateCounts = stateCounts;
+            ensureTopologies().then(([usTopology, worldTopology]) => {
+                drawMap(currentMapType, usTopology, worldTopology, lastStateCounts);
+            });
+
+            document.querySelectorAll('.map-toggle-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.map-toggle-btn').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentMapType = btn.dataset.map;
+                    ensureTopologies().then(([usTopology, worldTopology]) => {
+                        drawMap(currentMapType, usTopology, worldTopology, lastStateCounts);
+                    });
+                });
+            });
         }
 
         // Load stats on page load
