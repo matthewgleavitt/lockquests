@@ -35,12 +35,12 @@
     <link rel="stylesheet" href="style.css?v=202612050054">
     <style>
         :root {
-            --surface-0: #15131c;
-            --surface-1: #1f1c29;
+            --surface-0: #3F3B52;
+            --surface-1: #332e46;
             --surface-2: #272330;
-            --surface-border: rgba(255,255,255,0.09);
+            --surface-border: rgba(255,255,255,0.12);
             --text-primary: #f0eef7;
-            --text-secondary: #a8a3b8;
+            --text-secondary: #b7b2c9;
             --accent: #9d8fe0;
             --accent-strong: #c9bdfa;
 
@@ -261,18 +261,22 @@
         }
 
         .section-header {
-            background: transparent;
-            padding: 4px 2px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 5px solid var(--accent-on-light);
+            border-radius: 10px;
+            padding: 12px 16px;
             margin-bottom: 14px;
             display: flex;
             align-items: baseline;
             gap: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
         }
 
         .section-header h2 {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 1.5em;
-            color: var(--text-primary);
+            color: var(--card-text);
             margin: 0;
             letter-spacing: 1.2px;
         }
