@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>2027 Spain &amp; Greece Trip - The Lock Quest Monsters</title>
+    <meta name="description" content="Matt and Mike's 2027 escape room trip: 12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+    <meta name="keywords" content="lock quest monsters, Spain escape rooms, Greece escape rooms, TERPECA, Athens escape rooms, Barcelona escape rooms, 2027 trip">
+    <meta name="author" content="The Lock Quest Monsters">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.lockquests.com/2027plan.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.lockquests.com/2027plan.html">
+    <meta property="og:title" content="2027 Spain &amp; Greece Trip - The Lock Quest Monsters">
+    <meta property="og:description" content="12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+    <meta property="og:image" content="https://www.lockquests.com/sitemedia/lock-quest-hero.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2027 Spain &amp; Greece Trip - The Lock Quest Monsters">
+    <meta name="twitter:description" content="12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=202612050054">
+    <style>
+        .plan-hero {
+            background: var(--lockquest-dark);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .plan-hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .plan-hero p {
+            color: #ccc;
+            max-width: 60ch;
+            margin: 0 auto;
+        }
+        .plan-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            max-width: 700px;
+            margin: 28px auto 0;
+        }
+        .plan-stat {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 14px 10px;
+        }
+        .plan-stat .n {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: #fff;
+            display: block;
+        }
+        .plan-stat .l {
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+        .day-card {
+            background: white;
+            border: 1px solid #e2e2e2;
+            border-left: 4px solid var(--lockquest-purple);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+        }
+        .day-card .daynum {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--lockquest-purple);
+            text-transform: uppercase;
+        }
+        .day-card .place {
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--lockquest-gray);
+            margin: 2px 0 8px;
+        }
+        .day-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+        }
+        .day-card .transit {
+            font-size: 0.88rem;
+            color: var(--lockquest-gray);
+            border-left: 2px solid var(--lockquest-purple);
+            padding-left: 10px;
+            margin: 0 0 10px;
+        }
+        .day-card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .day-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        .day-card li:last-child { border-bottom: none; }
+        .rank-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: 6px;
+            background: #eee6f5;
+            color: var(--lockquest-purple);
+            border: 1px solid var(--lockquest-purple);
+        }
+        .rank-tag.warn {
+            background: #fbe9d0;
+            color: #a5620a;
+            border-color: #a5620a;
+        }
+        .rank-tag.new {
+            background: #fbe9d0;
+            color: #a5620a;
+            border-color: #a5620a;
+        }
+        table.route-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            border: 1px solid #e2e2e2;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table.route-table th {
+            text-align: left;
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--lockquest-purple);
+            padding: 10px 12px;
+            background: #f5f0fa;
+            border-bottom: 1px solid #e2e2e2;
+        }
+        table.route-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        table.route-table tr:last-child td { border-bottom: none; }
+        .route-wrap { overflow-x: auto; }
+        .est { color: var(--lockquest-gray); font-size: 0.78rem; }
+        .cut-card {
+            background: white;
+            border: 1px solid #e2e2e2;
+            border-left: 4px solid #a13e3e;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+        }
+        .cut-card .name { font-weight: 700; }
+        .cut-card .why { color: var(--lockquest-gray); font-size: 0.88rem; margin: 2px 0 0; }
+        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: #f7f0fc; border-radius: 4px; padding: 8px 10px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="/" class="logo">The Lock Quest Monsters</a>
+            <div class="header-right">
+                <nav class="nav">
+                    <a href="/">All Escapes</a>
+                    <a href="about.html">About</a>
+                    <a href="stats.html">Stats</a>
+                    <a href="terpeca-2026.html">TERPECA 2026</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="plan-hero">
+        <h1>Spain &amp; Greece, 2027</h1>
+        <p>Valencia &rarr; Barcelona &amp; Catalonia &rarr; Berga (overnight) &rarr; Athens &rarr; Paros. 12 days, built around TERPECA Top 100 rooms we haven't played. Dates not locked in yet, pending flight pricing.</p>
+        <div class="plan-stats">
+            <div class="plan-stat"><span class="n">12</span><span class="l">days</span></div>
+            <div class="plan-stat"><span class="n">18</span><span class="l">rooms in the plan</span></div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="content-section">
+            <h2>Day by Day</h2>
+
+            <div class="day-card">
+                <div class="daynum">Day 1 &middot; Valencia</div>
+                <h3>Arrive, rest</h3>
+                <p class="transit">Long-haul flight in. No rooms &mdash; jet lag buffer.</p>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 2 &middot; Valencia</div>
+                <h3>Night of the Meteor &middot; The Hairdressing &middot; Mr. Miyagi's Tea Shop</h3>
+                <p class="transit">All three venues are in Valencia proper &mdash; short taxi hops, no driving.</p>
+                <ul>
+                    <li>Night of the Meteor &mdash; Escape Lab (Mad Mansion), 120 min <span class="rank-tag">TERPECA #50</span></li>
+                    <li>The Hairdressing &mdash; The X-Door, 90 min <span class="rank-tag">TERPECA #83</span></li>
+                    <li>Mr. Miyagi's Tea Shop &mdash; Don Escape, 90 min <span class="rank-tag">TERPECA #85</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 3 &middot; Valencia &rarr; Barcelona area</div>
+                <h3>Londium &middot; Outline</h3>
+                <p class="transit">~350km / ~3.5&ndash;4hr direct drive, then short hops to each venue that evening.</p>
+                <ul>
+                    <li>Londium &mdash; Saga Escape Rooms, Montcada i Reixac, 80 min <span class="rank-tag">TERPECA #12</span></li>
+                    <li>Outline &mdash; Outline Escape Room, Cornell&agrave; de Llobregat, 120 min <span class="rank-tag">TERPECA #88</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 4 &middot; Barcelona area</div>
+                <h3>Abduction 6: Turtles &middot; Intracorpus &middot; NightShift</h3>
+                <p class="transit">Badalona &rarr; Terrassa &rarr; Sabadell, all short hops within the metro area.</p>
+                <ul>
+                    <li>Abduction 6: Turtles &mdash; Abduction, Badalona, 90 min <span class="rank-tag">TERPECA #34</span></li>
+                    <li>Intracorpus &mdash; Vortex Escapes, Terrassa, 120 min <span class="rank-tag">TERPECA #20</span></li>
+                    <li>NightShift &mdash; CruPont Legacy, Sabadell, 120 min <span class="rank-tag">TERPECA #81</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 5 &middot; Sant Fruit&oacute;s de Bages &rarr; Berga</div>
+                <h3>Doll's Island &middot; Krugger's Secret (overnight)</h3>
+                <p class="transit">Krugger's Secret is a 6-hour overnight experience with accommodation included &mdash; separate small bag for the overnight.</p>
+                <ul>
+                    <li>Doll's Island &mdash; Cindy Box, 90 min <span class="rank-tag">TERPECA #45</span></li>
+                    <li>Krugger's Secret &mdash; Insomnia Corp, 360 min + overnight, &euro;195pp <span class="rank-tag">TERPECA #6</span> <span class="rank-tag warn">Booking not open yet</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 6 &middot; Berga &rarr; Barcelona &rarr; Athens</div>
+                <h3>Travel day</h3>
+                <p class="transit">Checkout from Berga, drive ~84km to Barcelona, drop the rental car, fly to Athens.</p>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 7 &middot; Acharnes</div>
+                <h3>Crystal Lake &middot; Hostel</h3>
+                <ul>
+                    <li>Crystal Lake &mdash; Horror Productions, 130 min <span class="rank-tag">TERPECA #57</span></li>
+                    <li>Hostel &mdash; Neverland, 130 min <span class="rank-tag">TERPECA #70</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 8 &middot; Acharnes &amp; Pefki</div>
+                <h3>Cocaina &middot; Maestro &middot; Evil Inside</h3>
+                <ul>
+                    <li>Cocaina &mdash; Verone, 130 min <span class="rank-tag">TERPECA #71</span></li>
+                    <li>Maestro &mdash; Horror Productions, Pefki, 130 min <span class="rank-tag">TERPECA #11</span></li>
+                    <li>Evil Inside &mdash; Bloodlines Escape Room, 120 min <span class="rank-tag">TERPECA #65</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 9 &middot; Acharnes</div>
+                <h3>Evil Dead &middot; Warrens House</h3>
+                <ul>
+                    <li>Evil Dead &mdash; Fortis Fortuna Adiuvat, 120 min <span class="rank-tag">TERPECA #10</span> <span class="rank-tag warn">3-player min</span></li>
+                    <li>Warrens House &mdash; Darkon D&amp;T, 120 min <span class="rank-tag">TERPECA #36</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 10 &middot; Nea Ionia, Dafni &amp; Akadimia Platonos</div>
+                <h3>House on the Hill &middot; Obsessed &middot; Trick 'r Treat &middot; Dementia</h3>
+                <p class="transit">The longest day in the plan &mdash; three different neighborhoods, ~330 min of booked gameplay. Dementia shares a stop with Trick 'r Treat, so it costs nothing extra if it comes together.</p>
+                <ul>
+                    <li>House on the Hill &mdash; Lockhill, Nea Ionia, 120 min <span class="rank-tag">TERPECA #3</span></li>
+                    <li>Obsessed &mdash; Dark Riddles, Dafni, 110 min <span class="rank-tag">TERPECA #38</span></li>
+                    <li>Trick 'r Treat &mdash; Freaky Minds Horror Live Games 2, Akadimia Platonos, 150 min <span class="rank-tag new">Not yet on TERPECA</span></li>
+                    <li>Dementia &mdash; Insane Escape Room, Kolonos, 130 min <span class="rank-tag">TERPECA #61</span> <span class="rank-tag warn">3-player min</span></li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 11 &middot; Paros</div>
+                <h3>Day trip</h3>
+                <p class="transit">Fly Athens &harr; Paros, ~40&ndash;50 min each way.</p>
+            </div>
+
+            <div class="day-card">
+                <div class="daynum">Day 12</div>
+                <h3>Fly home</h3>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Route, in Order</h2>
+            <div class="route-wrap">
+            <table class="route-table">
+                <thead>
+                    <tr><th>Leg</th><th>Rooms there</th><th>Distance</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Home &rarr; Valencia</td><td>&mdash;</td><td>Flight</td></tr>
+                    <tr><td>Valencia (in-city)</td><td>Night of the Meteor, The Hairdressing, Mr. Miyagi's Tea Shop</td><td class="est">Taxi hops</td></tr>
+                    <tr><td>Valencia &rarr; Montc&agrave;da i Reixac</td><td>Londium</td><td>~350km / 3.5&ndash;4hr</td></tr>
+                    <tr><td>Montc&agrave;da &rarr; Cornell&agrave; de Llobregat</td><td>Outline</td><td class="est">~20km (est.)</td></tr>
+                    <tr><td>Barcelona &rarr; Badalona</td><td>Abduction 6: Turtles</td><td class="est">~15km (est.)</td></tr>
+                    <tr><td>Badalona &rarr; Terrassa</td><td>Intracorpus</td><td class="est">~35km (est.)</td></tr>
+                    <tr><td>Terrassa &rarr; Sabadell</td><td>NightShift</td><td class="est">~15km (est.)</td></tr>
+                    <tr><td>Sabadell &rarr; Sant Fruit&oacute;s de Bages</td><td>Doll's Island</td><td class="est">~40km (est.)</td></tr>
+                    <tr><td>Sant Fruit&oacute;s &rarr; Berga</td><td>Krugger's Secret</td><td class="est">~30km (est.)</td></tr>
+                    <tr><td>Berga &rarr; Barcelona</td><td>&mdash;</td><td>~84km</td></tr>
+                    <tr><td>Barcelona &rarr; Athens</td><td>&mdash;</td><td>~1,900km (flight)</td></tr>
+                    <tr><td>Athens &rarr; Acharnes</td><td>Crystal Lake, Hostel, Cocaina, Evil Dead, Warrens House</td><td class="est">~15km (est.)</td></tr>
+                    <tr><td>Acharnes &rarr; Pefki</td><td>Maestro, Evil Inside</td><td class="est">~10km (est.)</td></tr>
+                    <tr><td>Athens &rarr; Nea Ionia</td><td>House on the Hill</td><td class="est">~10km (est.)</td></tr>
+                    <tr><td>Nea Ionia &rarr; Dafni</td><td>Obsessed</td><td class="est">~13km (est.)</td></tr>
+                    <tr><td>Dafni &rarr; Akadimia Platonos</td><td>Trick 'r Treat, Dementia</td><td class="est">~12km (est.)</td></tr>
+                    <tr><td>Athens &rarr; Paros</td><td>&mdash;</td><td>~146km (flight)</td></tr>
+                    <tr><td>Athens &rarr; Home</td><td>&mdash;</td><td>Flight</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Didn't Make the Cut</h2>
+            <p>Top 100 rooms in range that aren't in the 12 days above, and why.</p>
+
+            <div class="cut-card">
+                <span class="name">28 Days Later</span> <span class="rank-tag">TERPECA #29</span>
+                <p class="why">Vansa Escape Rooms, Athens</p>
+                <p class="status">Isolated in Ano Liosia, away from the rest of the Athens cluster &mdash; would cost its own dedicated day.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">The Possession</span> <span class="rank-tag">TERPECA #95</span>
+                <p class="why">Fear Factory Experience, Sant Sadurn&iacute; d'Anoia, Spain</p>
+                <p class="status">Cutting this is what let two Barcelona-area days merge into one.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">Exorcist</span> <span class="rank-tag">Finalist #131</span>
+                <p class="why">Terror Stories</p>
+                <p class="status">Technically free to add, but would make one evening a three-room, three-direction night.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">Sinister</span> <span class="rank-tag">Finalist #266</span>
+                <p class="why">Lockholic</p>
+                <p class="status">Lowest-ranked room in range; cut first.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">Secret of Jaipur</span> <span class="rank-tag">TERPECA #90</span>
+                <p class="why">Kadabra Escape, Matar&oacute;, Spain</p>
+                <p class="status">3-player minimum, no 2-player booking option.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">The Nun</span> <span class="rank-tag">TERPECA #74</span>
+                <p class="why">Vansa Escape Rooms, Peristeri, Athens</p>
+                <p class="status">3-player minimum, and would cost a new stop (~8km from the Day 10 cluster) on top of that.</p>
+            </div>
+            <div class="cut-card">
+                <span class="name">Houdini: The Dark Truth</span> <span class="rank-tag">TERPECA #98</span>
+                <p class="why">No Exit, Ilioupoli, Athens</p>
+                <p class="status">3-player minimum. Otherwise a cheap add &mdash; Ilioupoli is ~4km from the Day 10 cluster.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="/" class="mobile-nav-item">
+            <div class="mobile-nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                </svg>
+            </div>
+            <div class="mobile-nav-label">Escapes</div>
+        </a>
+        <a href="about.html" class="mobile-nav-item">
+            <div class="mobile-nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <div class="mobile-nav-label">About</div>
+        </a>
+        <a href="stats.html" class="mobile-nav-item">
+            <div class="mobile-nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+            </div>
+            <div class="mobile-nav-label">Stats</div>
+        </a>
+        <a href="terpeca-2026.html" class="mobile-nav-item">
+            <div class="mobile-nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>
+                    <path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>
+                </svg>
+            </div>
+            <div class="mobile-nav-label">TERPECA</div>
+        </a>
+    </nav>
+    <script src="ptr.js?v=202612050054"></script>
+</body>
+</html>
