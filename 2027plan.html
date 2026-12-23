@@ -56,14 +56,17 @@
         .plan-hero {
             padding: 50px 20px 36px;
             text-align: center;
+            background: var(--lockquest-dark-purple);
             border-bottom: 2px solid rgba(255,255,255,0.18);
         }
         .plan-hero h1 {
             font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
             font-size: clamp(2.4rem, 6vw, 4.2rem);
             letter-spacing: 1px;
-            margin-bottom: 10px;
+            margin-bottom: 18px;
             color: var(--plan-page-text);
+            text-shadow: 4px 4px 0 var(--lockquest-purple), 8px 8px 0 var(--lockquest-purple), 12px 12px 0 var(--lockquest-dark-purple);
         }
         .plan-hero p {
             color: var(--plan-page-text-dim);
@@ -103,11 +106,10 @@
         .day-card {
             background: var(--plan-surface);
             border: 1px solid var(--plan-line);
-            border-left: 4px solid var(--lockquest-purple);
             border-radius: 8px;
             padding: 18px 22px;
             margin-bottom: 14px;
-            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
+            box-shadow: inset 4px 0 0 var(--lockquest-purple), 0 1px 3px rgba(28,26,34,0.08);
         }
         .day-card .daynum {
             font-family: 'Bebas Neue', sans-serif;
@@ -212,12 +214,11 @@
         .cut-card {
             background: var(--plan-surface);
             border: 1px solid var(--plan-line);
-            border-left: 4px solid var(--plan-cut);
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 12px;
             overflow: hidden;
-            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
+            box-shadow: inset 4px 0 0 var(--plan-cut), 0 1px 3px rgba(28,26,34,0.08);
         }
         .cut-card .name { font-weight: 700; color: var(--plan-text); }
         .cut-card .why { color: var(--plan-text-dim); font-size: 0.88rem; margin: 2px 0 0; }
@@ -257,7 +258,7 @@
 
     <div class="plan-hero">
         <h1>Spain &amp; Greece, 2027</h1>
-        <p>Valencia &rarr; Barcelona &amp; Catalonia &rarr; Berga (overnight) &rarr; Athens &rarr; Paros. 12 days, built around TERPECA Top 100 rooms we haven't played. Dates not locked in yet, pending flight pricing.</p>
+        <p>Valencia &rarr; Barcelona &amp; Catalonia &rarr; Berga (overnight) &rarr; Athens &rarr; Paros. 12 days, built around TERPECA Top 100 rooms we haven't played.</p>
         <div class="plan-stats">
             <div class="plan-stat"><span class="n">12</span><span class="l">days</span></div>
             <div class="plan-stat"><span class="n">19</span><span class="l">rooms in the plan</span></div>
@@ -354,7 +355,7 @@
             <div class="day-card">
                 <div class="daynum">Day 10 &middot; Nea Ionia, Dafni, Ilioupoli &amp; Akadimia Platonos</div>
                 <h3>House on the Hill &middot; Obsessed &middot; Trick 'r Treat &middot; Dementia &middot; Houdini: The Dark Truth</h3>
-                <p class="transit">The longest day in the plan &mdash; four different neighborhoods, ~330 min of booked gameplay. Dementia shares a stop with Trick 'r Treat, so it costs nothing extra if it comes together. Houdini is a ~4km add from the Dafni stop.</p>
+                <p class="transit">Four different neighborhoods, ~330 min of booked gameplay. Dementia shares a stop with Trick 'r Treat, no added travel. Houdini is a ~4km add from the Dafni stop.</p>
                 <ul>
                     <li><img class="room-thumb" src="photos/2027plan/house-on-the-hill.jpg" alt="House on the Hill"><a class="rlink" href="https://www.lockhill.gr/the-house-on-the-hill.html" target="_blank" rel="noopener">House on the Hill</a> &mdash; Lockhill, Nea Ionia, 120 min <span class="rank-tag">TERPECA #3</span></li>
                     <li><img class="room-thumb" src="photos/2027plan/obsessed.jpg" alt="Obsessed"><a class="rlink" href="https://www.escapeall.gr/en/EscapeRoom/Details/obsessed" target="_blank" rel="noopener">Obsessed</a> &mdash; Dark Riddles, Dafni, 110 min <span class="rank-tag">TERPECA #38</span></li>
