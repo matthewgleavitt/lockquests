@@ -43,6 +43,13 @@
             --text-secondary: #a8a3b8;
             --accent: #9d8fe0;
             --accent-strong: #c9bdfa;
+
+            --card-bg: #ffffff;
+            --card-bg-alt: #f2eefb;
+            --card-border: #ddd4ef;
+            --card-text: #201c2e;
+            --card-text-secondary: #5c5570;
+            --accent-on-light: #4b3b8c;
         }
 
         body {
@@ -124,8 +131,8 @@
         }
 
         .stat-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 12px;
             padding: 18px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.35);
@@ -136,14 +143,14 @@
         }
 
         .stat-card:hover {
-            border-color: var(--accent);
+            border-color: var(--accent-on-light);
             box-shadow: 0 6px 22px rgba(0,0,0,0.45);
         }
 
         .stat-card h3 {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 1.3em;
-            color: var(--text-primary);
+            color: var(--card-text);
             margin: 0 0 10px;
             letter-spacing: 1px;
         }
@@ -151,13 +158,13 @@
         .stat-number {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 3em;
-            color: var(--accent-strong);
+            color: var(--accent-on-light);
             line-height: 1;
             margin: 8px 0;
         }
 
         .stat-label {
-            color: var(--text-secondary);
+            color: var(--card-text-secondary);
             font-size: 0.85em;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -170,7 +177,7 @@
 
         .stat-detail summary {
             cursor: pointer;
-            color: var(--accent);
+            color: var(--accent-on-light);
             font-size: 0.8em;
             font-weight: 700;
             text-transform: uppercase;
@@ -199,9 +206,9 @@
         }
 
         .milestone-badge {
-            background: var(--surface-2);
-            border: 1px solid var(--surface-border);
-            color: var(--text-primary);
+            background: var(--card-bg-alt);
+            border: 1px solid var(--card-border);
+            color: var(--card-text);
             padding: 12px 15px;
             border-radius: 10px;
             font-family: 'Source Sans 3', sans-serif;
@@ -210,27 +217,27 @@
             align-items: center;
             gap: 15px;
         }
-        
+
         .milestone-number {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 1.8em;
             letter-spacing: 1px;
             min-width: 60px;
-            color: var(--accent-strong);
+            color: var(--accent-on-light);
         }
 
         .milestone-details {
             font-size: 0.85em;
-            color: var(--text-secondary);
+            color: var(--card-text-secondary);
             line-height: 1.3;
             font-weight: 400;
         }
 
         .five-star-item {
             display: block;
-            background: var(--surface-2);
-            border: 1px solid var(--surface-border);
-            color: var(--text-primary);
+            background: var(--card-bg-alt);
+            border: 1px solid var(--card-border);
+            color: var(--card-text);
             padding: 10px 12px;
             margin: 5px 0;
             border-radius: 8px;
@@ -241,15 +248,15 @@
         }
 
         .five-star-item:hover {
-            border-color: var(--accent);
+            border-color: var(--accent-on-light);
         }
 
         .five-star-item strong {
-            color: var(--text-primary);
+            color: var(--card-text);
         }
 
         .five-star-item span {
-            color: var(--text-secondary);
+            color: var(--card-text-secondary);
             font-size: 0.95em;
         }
 
@@ -289,8 +296,8 @@
         }
 
         .theme-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             padding: 18px;
             border-radius: 12px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.3);
@@ -301,7 +308,7 @@
         }
 
         .theme-card:hover {
-            border-color: var(--accent);
+            border-color: var(--accent-on-light);
             box-shadow: 0 6px 18px rgba(0,0,0,0.4);
         }
 
@@ -312,7 +319,7 @@
 
         .theme-name {
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--card-text);
             font-size: 1em;
             margin-bottom: 5px;
         }
@@ -320,13 +327,13 @@
         .theme-count {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 1.7em;
-            color: var(--accent-strong);
+            color: var(--accent-on-light);
             letter-spacing: 1px;
         }
 
         .location-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             padding: 16px 18px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
@@ -339,25 +346,25 @@
         }
 
         .location-card:hover {
-            border-color: var(--accent);
+            border-color: var(--accent-on-light);
         }
 
         .location-name {
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--card-text);
             font-size: 1.05em;
         }
 
         .location-count {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 1.8em;
-            color: var(--accent-strong);
+            color: var(--accent-on-light);
             letter-spacing: 1px;
         }
 
         .chart-container {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.35);
@@ -373,13 +380,13 @@
             justify-content: space-between;
             margin-bottom: 8px;
             font-weight: 600;
-            color: var(--text-primary);
+            color: var(--card-text);
         }
 
         .bar-container {
             height: 30px;
-            background: var(--surface-0);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg-alt);
+            border: 1px solid var(--card-border);
             border-radius: 15px;
             overflow: hidden;
             position: relative;
@@ -400,8 +407,8 @@
         }
 
         .map-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 15px;
             padding: 24px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.35);
@@ -420,20 +427,20 @@
             font-size: 0.95em;
             padding: 10px 20px;
             border-radius: 30px;
-            border: 2px solid var(--accent);
+            border: 2px solid var(--accent-on-light);
             background: transparent;
-            color: var(--accent-strong);
+            color: var(--accent-on-light);
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .map-toggle-btn:hover {
-            background: var(--surface-2);
+            background: var(--card-bg-alt);
         }
 
         .map-toggle-btn.active {
-            background: var(--accent);
-            color: #15131c;
+            background: var(--accent-on-light);
+            color: #ffffff;
         }
 
         .map-wrap {
@@ -448,8 +455,9 @@
         }
 
         #regions-map .region-shape {
-            stroke: white;
+            stroke: #4b3b8c;
             stroke-width: 1;
+            stroke-opacity: 0.55;
             transition: opacity 0.15s;
         }
 
@@ -485,7 +493,7 @@
             gap: 10px;
             margin-top: 16px;
             font-size: 0.85em;
-            color: var(--text-secondary);
+            color: var(--card-text-secondary);
             font-weight: 600;
         }
 
@@ -986,9 +994,10 @@
                 'Sci-Fi': '🚀',
                 'Spy': '🕵️',
                 'Historical': '📜',
-                'Western': '🌵'
+                'Western': '🌵',
+                'Holiday': '🎄'
             };
-            
+
             // Theme emoji mapping
             const themeEmojis = {
                 'Heist': '💰',
@@ -1006,7 +1015,19 @@
                 'Video Store': '📼',
                 'Cryptids': '👣',
                 'Speakeasy': '🥃',
-                'Casino': '🎰'
+                'Casino': '🎰',
+                'Pirate': '🏴‍☠️',
+                'Detective': '🕵️',
+                'Circus': '🎪',
+                'Mine': '⛏️',
+                'Castle': '🏰',
+                'Dinosaur': '🦖',
+                'Jungle': '🌴',
+                'Motel': '🛏️',
+                'Cemetery': '⚰️',
+                'Steam Punk': '⚙️',
+                'Asylum': '🏥',
+                'Holiday': '🎄'
             };
             
             // Genres with clickable links (sorted by count)
