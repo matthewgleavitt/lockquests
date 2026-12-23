@@ -34,34 +34,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=202612050054">
     <style>
-        /* Reuses the dark theme already established on terpeca-2026.html --
-           same variables, same conventions -- rather than inventing a new one. */
+        /* Matches the Claude-artifact planning doc's own look: the site's
+           brand purple (--lockquest-purple, same hex as the artifact's own
+           purple) as the page background, white "surface" cards floating
+           on it -- colors and values pulled directly from the artifact's
+           own stylesheet, not approximated. */
         :root {
-            --tp-black: #0B0B0D;
-            --tp-ink: #EDEBE6;
-            --tp-muted: #A9A5BB;
-            --tp-soft: #D6D3E0;
-            --tp-purple: #3F3B52;
-            --tp-deep: #2D2A3A;
-            --tp-gold: #F2C230;
+            --plan-surface: #ffffff;
+            --plan-line: #b7adc9;
+            --plan-text: #1c1a22;
+            --plan-text-dim: #4a4557;
+            --plan-page-text: #f3f1f7;
+            --plan-page-text-dim: #cac2de;
+            --plan-purple-dim: #e7e2f3;
+            --plan-warn: #a56a2e;
+            --plan-warn-bg: #f7e9d8;
+            --plan-cut: #a13e3e;
         }
-        body.tp-page { background: var(--tp-black); color: var(--tp-ink); }
+        body.plan-page { background: var(--lockquest-purple); color: var(--plan-text); }
+
         .plan-hero {
-            background: var(--tp-black);
-            color: var(--tp-ink);
-            padding: 50px 20px;
+            padding: 50px 20px 36px;
             text-align: center;
-            border-bottom: 2px solid var(--tp-purple);
+            border-bottom: 2px solid rgba(255,255,255,0.18);
         }
         .plan-hero h1 {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(2.4rem, 6vw, 4.2rem);
             letter-spacing: 1px;
             margin-bottom: 10px;
-            text-shadow: 3px 3px 0 var(--tp-purple), 6px 6px 0 var(--tp-deep);
+            color: var(--plan-page-text);
         }
         .plan-hero p {
-            color: var(--tp-soft);
+            color: var(--plan-page-text-dim);
             max-width: 60ch;
             margin: 0 auto;
         }
@@ -73,52 +78,60 @@
             margin: 28px auto 0;
         }
         .plan-stat {
-            background: #16151B;
-            border: 2px solid var(--tp-purple);
-            border-radius: 16px;
+            background: var(--plan-surface);
+            border: 1px solid var(--plan-line);
+            border-radius: 10px;
             padding: 14px 10px;
+            box-shadow: 0 1px 2px rgba(28,26,34,0.08);
         }
         .plan-stat .n {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 2rem;
-            color: var(--tp-ink);
+            color: var(--lockquest-purple);
             display: block;
         }
         .plan-stat .l {
             font-size: 0.8rem;
-            color: var(--tp-soft);
+            color: var(--plan-text-dim);
+        }
+        .content-section h2 {
+            color: var(--plan-page-text);
+        }
+        .content-section > p {
+            color: var(--plan-page-text-dim);
         }
         .day-card {
-            background: #16151B;
-            border: 1px solid var(--tp-purple);
-            border-left: 4px solid var(--tp-gold);
+            background: var(--plan-surface);
+            border: 1px solid var(--plan-line);
+            border-left: 4px solid var(--lockquest-purple);
             border-radius: 8px;
             padding: 18px 22px;
             margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
         }
         .day-card .daynum {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 0.95rem;
             letter-spacing: 2px;
-            color: var(--tp-gold);
+            color: var(--lockquest-purple);
             text-transform: uppercase;
         }
         .day-card .place {
             font-size: 0.8rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: var(--tp-muted);
+            color: var(--plan-text-dim);
             margin: 2px 0 8px;
         }
         .day-card h3 {
             margin: 0 0 8px;
             font-size: 1.1rem;
-            color: var(--tp-ink);
+            color: var(--plan-text);
         }
         .day-card .transit {
             font-size: 0.88rem;
-            color: var(--tp-muted);
-            border-left: 2px solid var(--tp-purple);
+            color: var(--plan-text-dim);
+            border-left: 2px solid var(--lockquest-purple);
             padding-left: 10px;
             margin: 0 0 10px;
         }
@@ -129,10 +142,10 @@
         }
         .day-card li {
             padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid var(--plan-line);
             font-size: 0.95rem;
             overflow: hidden;
-            color: var(--tp-ink);
+            color: var(--plan-text);
         }
         .day-card li:last-child { border-bottom: none; }
         .room-thumb {
@@ -140,7 +153,7 @@
             height: 44px;
             object-fit: cover;
             border-radius: 6px;
-            border: 1px solid var(--tp-purple);
+            border: 1px solid var(--plan-line);
             float: left;
             margin: 0 10px 4px 0;
         }
@@ -153,72 +166,74 @@
             padding: 2px 8px;
             border-radius: 999px;
             margin-left: 6px;
-            background: var(--tp-purple);
-            color: var(--tp-soft);
-            border: 1px solid var(--tp-purple);
+            background: var(--plan-purple-dim);
+            color: var(--lockquest-purple);
+            border: 1px solid var(--lockquest-purple);
         }
         .rank-tag.warn {
-            background: rgba(242,194,48,0.12);
-            color: var(--tp-gold);
-            border-color: var(--tp-gold);
+            background: var(--plan-warn-bg);
+            color: var(--plan-warn);
+            border-color: var(--plan-warn);
         }
         .rank-tag.new {
-            background: rgba(242,194,48,0.12);
-            color: var(--tp-gold);
-            border-color: var(--tp-gold);
+            background: var(--plan-warn-bg);
+            color: var(--plan-warn);
+            border-color: var(--plan-warn);
         }
         table.route-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
-            background: #16151B;
-            border: 1px solid var(--tp-purple);
+            background: var(--plan-surface);
+            border: 1px solid var(--plan-line);
             border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
         }
         table.route-table th {
             text-align: left;
             font-size: 0.72rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: var(--tp-gold);
+            color: var(--lockquest-purple);
             padding: 10px 12px;
-            background: var(--tp-deep);
-            border-bottom: 1px solid var(--tp-purple);
+            background: var(--plan-purple-dim);
+            border-bottom: 1px solid var(--plan-line);
         }
         table.route-table td {
             padding: 10px 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid var(--plan-line);
             vertical-align: top;
-            color: var(--tp-ink);
+            color: var(--plan-text);
         }
         table.route-table tr:last-child td { border-bottom: none; }
         .route-wrap { overflow-x: auto; }
-        .est { color: var(--tp-muted); font-size: 0.78rem; }
+        .est { color: var(--plan-text-dim); font-size: 0.78rem; }
         .cut-card {
-            background: #16151B;
-            border: 1px solid var(--tp-purple);
-            border-left: 4px solid var(--tp-gold);
+            background: var(--plan-surface);
+            border: 1px solid var(--plan-line);
+            border-left: 4px solid var(--plan-cut);
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 12px;
             overflow: hidden;
+            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
         }
-        .cut-card .name { font-weight: 700; color: var(--tp-ink); }
-        .cut-card .why { color: var(--tp-muted); font-size: 0.88rem; margin: 2px 0 0; }
-        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: var(--tp-deep); color: var(--tp-soft); border-radius: 4px; padding: 8px 10px; }
+        .cut-card .name { font-weight: 700; color: var(--plan-text); }
+        .cut-card .why { color: var(--plan-text-dim); font-size: 0.88rem; margin: 2px 0 0; }
+        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: var(--plan-purple-dim); color: var(--plan-text); border-radius: 4px; padding: 8px 10px; }
         .room-thumb-lg {
             width: 64px;
             height: 82px;
             object-fit: cover;
             border-radius: 6px;
-            border: 1px solid var(--tp-purple);
+            border: 1px solid var(--plan-line);
             float: left;
             margin: 0 12px 8px 0;
         }
     </style>
 </head>
-<body class="tp-page">
+<body class="plan-page">
     <header class="site-header">
         <div class="header-content">
             <a href="/" class="logo">The Lock Quest Monsters</a>
