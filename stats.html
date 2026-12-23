@@ -289,19 +289,22 @@
         }
 
         .theme-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 35px;
         }
 
         .theme-card {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            padding: 18px;
-            border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-            text-align: center;
+            padding: 9px 14px 9px 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
             transition: border-color 0.2s, box-shadow 0.2s;
             text-decoration: none;
             color: inherit;
@@ -309,26 +312,30 @@
 
         .theme-card:hover {
             border-color: var(--accent-on-light);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
         }
 
         .theme-emoji {
-            font-size: 1.6em;
-            margin-bottom: 8px;
+            font-size: 1.25em;
+            line-height: 1;
         }
 
         .theme-name {
             font-weight: 700;
             color: var(--card-text);
-            font-size: 1em;
-            margin-bottom: 5px;
+            font-size: 0.92em;
+            white-space: nowrap;
         }
 
         .theme-count {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.7em;
-            color: var(--accent-on-light);
-            letter-spacing: 1px;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            background: var(--accent-on-light);
+            padding: 1px 8px;
+            border-radius: 20px;
+            line-height: 1.5;
         }
 
         .location-card {
@@ -1023,7 +1030,7 @@
                 'Castle': '🏰',
                 'Dinosaur': '🦖',
                 'Jungle': '🌴',
-                'Motel': '🛏️',
+                'Hotel': '🛏️',
                 'Cemetery': '⚰️',
                 'Steam Punk': '⚙️',
                 'Asylum': '🏥',
