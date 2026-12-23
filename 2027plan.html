@@ -34,20 +34,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=202612050054">
     <style>
+        /* Reuses the dark theme already established on terpeca-2026.html --
+           same variables, same conventions -- rather than inventing a new one. */
+        :root {
+            --tp-black: #0B0B0D;
+            --tp-ink: #EDEBE6;
+            --tp-muted: #A9A5BB;
+            --tp-soft: #D6D3E0;
+            --tp-purple: #3F3B52;
+            --tp-deep: #2D2A3A;
+            --tp-gold: #F2C230;
+        }
+        body.tp-page { background: var(--tp-black); color: var(--tp-ink); }
         .plan-hero {
-            background: var(--lockquest-dark);
-            color: white;
+            background: var(--tp-black);
+            color: var(--tp-ink);
             padding: 50px 20px;
             text-align: center;
+            border-bottom: 2px solid var(--tp-purple);
         }
         .plan-hero h1 {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(2.4rem, 6vw, 4.2rem);
             letter-spacing: 1px;
             margin-bottom: 10px;
+            text-shadow: 3px 3px 0 var(--tp-purple), 6px 6px 0 var(--tp-deep);
         }
         .plan-hero p {
-            color: #ccc;
+            color: var(--tp-soft);
             max-width: 60ch;
             margin: 0 auto;
         }
@@ -59,25 +73,25 @@
             margin: 28px auto 0;
         }
         .plan-stat {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 10px;
+            background: #16151B;
+            border: 2px solid var(--tp-purple);
+            border-radius: 16px;
             padding: 14px 10px;
         }
         .plan-stat .n {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 2rem;
-            color: #fff;
+            color: var(--tp-ink);
             display: block;
         }
         .plan-stat .l {
             font-size: 0.8rem;
-            color: #ccc;
+            color: var(--tp-soft);
         }
         .day-card {
-            background: white;
-            border: 1px solid #e2e2e2;
-            border-left: 4px solid var(--lockquest-purple);
+            background: #16151B;
+            border: 1px solid var(--tp-purple);
+            border-left: 4px solid var(--tp-gold);
             border-radius: 8px;
             padding: 18px 22px;
             margin-bottom: 14px;
@@ -86,24 +100,25 @@
             font-family: 'Bebas Neue', sans-serif;
             font-size: 0.95rem;
             letter-spacing: 2px;
-            color: var(--lockquest-purple);
+            color: var(--tp-gold);
             text-transform: uppercase;
         }
         .day-card .place {
             font-size: 0.8rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: var(--lockquest-gray);
+            color: var(--tp-muted);
             margin: 2px 0 8px;
         }
         .day-card h3 {
             margin: 0 0 8px;
             font-size: 1.1rem;
+            color: var(--tp-ink);
         }
         .day-card .transit {
             font-size: 0.88rem;
-            color: var(--lockquest-gray);
-            border-left: 2px solid var(--lockquest-purple);
+            color: var(--tp-muted);
+            border-left: 2px solid var(--tp-purple);
             padding-left: 10px;
             margin: 0 0 10px;
         }
@@ -114,9 +129,10 @@
         }
         .day-card li {
             padding: 8px 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             font-size: 0.95rem;
             overflow: hidden;
+            color: var(--tp-ink);
         }
         .day-card li:last-child { border-bottom: none; }
         .room-thumb {
@@ -124,7 +140,7 @@
             height: 44px;
             object-fit: cover;
             border-radius: 6px;
-            border: 1px solid #e2e2e2;
+            border: 1px solid var(--tp-purple);
             float: left;
             margin: 0 10px 4px 0;
         }
@@ -137,26 +153,26 @@
             padding: 2px 8px;
             border-radius: 999px;
             margin-left: 6px;
-            background: #eee6f5;
-            color: var(--lockquest-purple);
-            border: 1px solid var(--lockquest-purple);
+            background: var(--tp-purple);
+            color: var(--tp-soft);
+            border: 1px solid var(--tp-purple);
         }
         .rank-tag.warn {
-            background: #fbe9d0;
-            color: #a5620a;
-            border-color: #a5620a;
+            background: rgba(242,194,48,0.12);
+            color: var(--tp-gold);
+            border-color: var(--tp-gold);
         }
         .rank-tag.new {
-            background: #fbe9d0;
-            color: #a5620a;
-            border-color: #a5620a;
+            background: rgba(242,194,48,0.12);
+            color: var(--tp-gold);
+            border-color: var(--tp-gold);
         }
         table.route-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
-            background: white;
-            border: 1px solid #e2e2e2;
+            background: #16151B;
+            border: 1px solid var(--tp-purple);
             border-radius: 8px;
             overflow: hidden;
         }
@@ -165,43 +181,44 @@
             font-size: 0.72rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: var(--lockquest-purple);
+            color: var(--tp-gold);
             padding: 10px 12px;
-            background: #f5f0fa;
-            border-bottom: 1px solid #e2e2e2;
+            background: var(--tp-deep);
+            border-bottom: 1px solid var(--tp-purple);
         }
         table.route-table td {
             padding: 10px 12px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             vertical-align: top;
+            color: var(--tp-ink);
         }
         table.route-table tr:last-child td { border-bottom: none; }
         .route-wrap { overflow-x: auto; }
-        .est { color: var(--lockquest-gray); font-size: 0.78rem; }
+        .est { color: var(--tp-muted); font-size: 0.78rem; }
         .cut-card {
-            background: white;
-            border: 1px solid #e2e2e2;
-            border-left: 4px solid #a13e3e;
+            background: #16151B;
+            border: 1px solid var(--tp-purple);
+            border-left: 4px solid var(--tp-gold);
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 12px;
             overflow: hidden;
         }
-        .cut-card .name { font-weight: 700; }
-        .cut-card .why { color: var(--lockquest-gray); font-size: 0.88rem; margin: 2px 0 0; }
-        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: #f7f0fc; border-radius: 4px; padding: 8px 10px; }
+        .cut-card .name { font-weight: 700; color: var(--tp-ink); }
+        .cut-card .why { color: var(--tp-muted); font-size: 0.88rem; margin: 2px 0 0; }
+        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: var(--tp-deep); color: var(--tp-soft); border-radius: 4px; padding: 8px 10px; }
         .room-thumb-lg {
             width: 64px;
             height: 82px;
             object-fit: cover;
             border-radius: 6px;
-            border: 1px solid #e2e2e2;
+            border: 1px solid var(--tp-purple);
             float: left;
             margin: 0 12px 8px 0;
         }
     </style>
 </head>
-<body>
+<body class="tp-page">
     <header class="site-header">
         <div class="header-content">
             <a href="/" class="logo">The Lock Quest Monsters</a>
