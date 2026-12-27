@@ -193,6 +193,13 @@
   .room .name a:hover{color:var(--ideal);}
   .book{display:inline-block;margin-top:10px;padding:6px 18px;border-radius:8px;background:var(--ideal);color:#0f1c29;font-weight:700;font-size:.88rem;text-decoration:none;}
   .book:hover,.book:focus-visible{background:#a9cdee;}
+  .route{margin:0 0 12px;padding:14px;border-radius:10px;background:var(--surface-2);}
+  .overnight + .route,.timeline + .route{margin:14px 0 0;}
+  .route iframe{display:block;width:100%;height:340px;border:0;border-radius:8px;margin-bottom:12px;}
+  .route ol{margin:0;padding-left:22px;color:var(--text);font-size:.92rem;line-height:1.6;}
+  .route li::marker{color:var(--accent);font-weight:700;}
+  .route li span{color:var(--text);margin-left:6px;}
+  @media (max-width:480px){ .route iframe{height:280px;} .route li span{display:block;margin-left:0;} }
   .pencil{border:1px dashed var(--ideal);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;color:var(--text-dim);}
   .pencil b{color:var(--text);font-size:1.02rem;}
   .pencil span{color:var(--ideal);font-weight:700;margin-left:6px;}
@@ -523,88 +530,113 @@ const dur = (mins) => mins>=60 ? `${Math.floor(mins/60)}h${mins%60?(' '+mins%60+
 // Shared room facts, reused by both plans so a confirmed slot list or a flag never has to be re-typed.
 const ROOMS = {
   meteor:      { name:'Night of the Meteor', venue:'Escape Lab (Mad Mansion)', rank:'TERPECA #50', duration:120,
-                 slots:[600,780,960,1140], img:'photos/2027plan/night-of-the-meteor.png', url:'https://www.escapelabvalencia.es/reservas' },
+                 slots:[600,780,960,1140], img:'photos/2027plan/night-of-the-meteor.png', url:'https://www.escapelabvalencia.es/reservas', addr:'Carrer del Reverend Josep Noguera 37, 46017 Valencia, Spain' },
   hairdressing:{ name:'The Hairdressing', venue:'The X-Door, Valencia', rank:'TERPECA #83', duration:90,
                  slots:[615,750,885,1020,1155,1295], img:'photos/2027plan/the-hairdressing.jpg',
-                 note:'Back in — it was only cut to keep Day 1 light right after the old Friday flight, which no longer applies. Live English-game calendar checked for Wed Mar 31, 2027: all six slots shown above are open. 2–6 players, €60pp for two.', url:'https://thexdoor.com/en/' },
+                 note:'Back in — it was only cut to keep Day 1 light right after the old Friday flight, which no longer applies. Live English-game calendar checked for Wed Mar 31, 2027: all six slots shown above are open. 2–6 players, €60pp for two.', url:'https://thexdoor.com/en/', addr:'Carrer del Literat Gabriel Miró 25, 46008 Valencia, Spain' },
   essay2:      { name:'Essay 2: Psychophony', venue:'Terror Stories (Experiencity), Riba-roja de Túria', rank:'TERPECA #105 · Oded #17', duration:100,
                  slots:[1020,1140,1260,1380], img:'photos/2027plan/essay-2-psychophony.webp',
-                 note:'Same company as Barcelona’s Exorcist/Exorcista. Live-checked Wed Mar 31 and Thu Apr 1, 2027 — evening/night only (17:00–23:00) both days, no morning slots exist at all. 2–7 players, 16+.', url:'https://terrorstories.com/valencia/en/reservar?room=psicofonia' },
+                 note:'Same company as Barcelona’s Exorcist/Exorcista. Live-checked Wed Mar 31 and Thu Apr 1, 2027 — evening/night only (17:00–23:00) both days, no morning slots exist at all. 2–7 players, 16+.', url:'https://terrorstories.com/valencia/en/reservar?room=psicofonia', addr:'Carrer Sèquia del Quint 124, 46190 Riba-roja de Túria, Spain' },
   essay1:      { name:'Essay 1: Paranoia', venue:'Terror Stories (Experiencity), Riba-roja de Túria', rank:'TERPECA #152 · Oded #37', duration:90,
                  slots:[1035,1155,1275,1395], img:'photos/2027plan/essay-1-paranoia.jpg',
-                 note:'Same venue as Essay 2 — no travel between them. Live-checked the same way: evening/night only (17:15–23:15), no morning slots. 2–7 players, 16+.', url:'https://terrorstories.com/valencia/en/reservar?room=paranoia' },
+                 note:'Same venue as Essay 2 — no travel between them. Live-checked the same way: evening/night only (17:15–23:15), no morning slots. 2–7 players, 16+.', url:'https://terrorstories.com/valencia/en/reservar?room=paranoia', addr:'Carrer Sèquia del Quint 124, 46190 Riba-roja de Túria, Spain' },
   charon:      { name:'Charon [Caronte]', venue:'Evil House Escape Room (Terror Stories), Valencia', rank:'Oded #31', duration:90,
                  slots:[900,1020,1140], img:'photos/2027plan/charon-caronte.jpg',
-                 note:'Recommended by Oded. Terror Stories again, at a third address (Calle Ingeniero José Sirera) rather than the Essay rooms’ Riba-roja de Túria venue. Open at 15:00, 17:00 and 19:00 on both Wed Mar 31 and Thu Apr 1, 2027. 2–6 players.', url:'https://terrorstories.com/valencia/en/reservar?room=caronte' },
+                 note:'Recommended by Oded. Terror Stories again, at a third address (Calle Ingeniero José Sirera) rather than the Essay rooms’ Riba-roja de Túria venue. Open at 15:00, 17:00 and 19:00 on both Wed Mar 31 and Thu Apr 1, 2027. 2–6 players.', url:'https://terrorstories.com/valencia/en/reservar?room=caronte', addr:'Carrer de l’Enginyer José Sirera 37, 46017 Valencia, Spain' },
   miyagiSat:   { name:"Mr. Miyagi's Tea Shop", venue:'Don Escape', rank:'TERPECA #85', duration:90,
                  slots:[600,735,870,1005,1140,1275], img:'photos/2027plan/mr-miyagis-tea-shop.jpg',
-                 note:'English game only runs Sat/Sun/Mon on the calendar — Saturday qualifies.', url:'https://donescape.es/en/home/' },
+                 note:'English game only runs Sat/Sun/Mon on the calendar — Saturday qualifies.', url:'https://donescape.es/en/home/', addr:'Polo y Peyrolón 13, 46022 Valencia, Spain' },
   miyagiThu:   { name:"Mr. Miyagi's Tea Shop", venue:'Don Escape', rank:'TERPECA #85', duration:90,
                  slots:[600,735,870,1005,1140,1275], defaultSlot:960, img:'photos/2027plan/mr-miyagis-tea-shop.jpg',
-                 note:'Their own site invites this: "If you’d like a different day or time, please contact us to check the game master’s availability." Treating it as flexible — pick any time below, then confirm it by message before locking the day in.', url:'https://donescape.es/en/home/' },
+                 note:'Their own site invites this: "If you’d like a different day or time, please contact us to check the game master’s availability." Treating it as flexible — pick any time below, then confirm it by message before locking the day in.', url:'https://donescape.es/en/home/', addr:'Polo y Peyrolón 13, 46022 Valencia, Spain' },
   londium:     { name:'Londium', venue:'Saga Escape Rooms, Montcada i Reixac', rank:'TERPECA #12', duration:80,
-                 slots:[600,840,960,1080,1200,1320,1439], img:'photos/2027plan/londium.jpg', note:'7 of 8 slots open.', url:'https://londiumescaperoom.com/' },
+                 slots:[600,840,960,1080,1200,1320,1439], img:'photos/2027plan/londium.jpg', note:'7 of 8 slots open.', url:'https://londiumescaperoom.com/', addr:'Carrer Verdi 12, 08110 Montcada i Reixac, Spain' },
   abduction:   { name:'Abduction 6: Turtles', venue:'Abduction, Badalona', rank:'TERPECA #34', duration:90,
-                 slots:[600,720,840,960,1080,1200,1320], defaultSlot:600, img:'photos/2027plan/abduction-6-turtles.png', url:'https://www.abduction.es/badalona/abduction6.html' },
+                 slots:[600,720,840,960,1080,1200,1320], defaultSlot:600, img:'photos/2027plan/abduction-6-turtles.png', url:'https://www.abduction.es/badalona/abduction6.html', addr:'Carrer Isidre Nonell 7, Badalona, Spain' },
   intracorpus: { name:'Intracorpus', venue:'Vortex Escapes, Terrassa', rank:'TERPECA #20', duration:120,
-                 slots:[600,750,900,1050,1200,1350], defaultSlot:750, img:'photos/2027plan/intracorpus.png', url:'https://vortexescape.com/reservar-ahora' },
+                 slots:[600,750,900,1050,1200,1350], defaultSlot:750, img:'photos/2027plan/intracorpus.png', url:'https://vortexescape.com/reservar-ahora', addr:'Carrer Alexander Bell 72, Terrassa, Spain' },
   nightshift:  { name:'NightShift', venue:'CruPont Legacy, Sabadell', rank:'TERPECA #81', duration:120,
-                 slots:[600,760,930,1090,1250,1410], img:'photos/2027plan/nightshift.jpg', note:'Last slot (23:30) adds a €25/group surcharge.', url:'https://www.crupontlegacy.com/' },
+                 slots:[600,760,930,1090,1250,1410], img:'photos/2027plan/nightshift.jpg', note:'Last slot (23:30) adds a €25/group surcharge.', url:'https://www.crupontlegacy.com/', addr:'Carrer del Bruc 125, 08203 Sabadell, Spain' },
   dolls:       { name:"Doll's Island", venue:'Cindy Escape Box', rank:'TERPECA #45', duration:90,
-                 slots:null, hint:960, img:'photos/2027plan/dolls-island.png', note:'No confirmed slot list — Tuesday/Wednesday are both normal operating days, so this should just need a call.', url:'https://cindyescapebox.com/reservar_la_isla_de_las_munecas' },
+                 slots:null, hint:960, img:'photos/2027plan/dolls-island.png', note:'No confirmed slot list — Tuesday/Wednesday are both normal operating days, so this should just need a call.', url:'https://cindyescapebox.com/reservar_la_isla_de_las_munecas', addr:'Carrer Tarragona 5, Sant Fruitós de Bages, Spain' },
   krugger:     { name:"Krugger's Secret", venue:'Insomnia Corp', rank:'TERPECA #6', duration:390, img:'photos/2027plan/kruggers-secret.jpg',
                  checkin:'18:00', checkout:'11:30 (next day)', price:'€195pp',
-                 note:'Confirmed open by email for this date. 6-hour overnight experience with accommodation — pack a separate small bag.', url:'https://www.insomniacorp.com/reserves' },
+                 note:'Confirmed open by email for this date. 6-hour overnight experience with accommodation — pack a separate small bag.', url:'https://www.insomniacorp.com/reserves', addr:'Insomnia Corporation Hotel & Escape Rooms, Berga, Spain' },
   hill:        { name:'House on the Hill', venue:'Lockhill, Nea Ionia', rank:'TERPECA #3', duration:120,
-                 slots:null, hint:960, img:'photos/2027plan/house-on-the-hill.png', note:'Books out almost as soon as dates open. The calendar runs about 90 days ahead, so Thursday, April 8 should open around January 8. Of nine dates checked between Feb 24 and Mar 27, eight were full and one had a single 4:00 PM slot. Closed Monday and Tuesday, which leaves April 4, 7, 9 and 10 as fallbacks. Sequel to Chapel &amp; Catacombs. 1–5 players.', url:'https://lockhill.gr/booking' },
+                 slots:null, hint:960, img:'photos/2027plan/house-on-the-hill.png', note:'Books out almost as soon as dates open. The calendar runs about 90 days ahead, so Thursday, April 8 should open around January 8. Of nine dates checked between Feb 24 and Mar 27, eight were full and one had a single 4:00 PM slot. Closed Monday and Tuesday, which leaves April 4, 7, 9 and 10 as fallbacks. Sequel to Chapel &amp; Catacombs. 1–5 players.', url:'https://lockhill.gr/booking', addr:'Averof 30, Nea Ionia 142 32, Greece' },
   crystallake: { name:'Crystal Lake', venue:'Horror Productions, Acharnes', rank:'TERPECA #57', duration:130,
-                 slots:[1020,1170,1320,1470], img:'photos/2027plan/crystal-lake.png', url:'https://horrorproductions.gr/rooms/crystal-lake-en/' },
+                 slots:[1020,1170,1320,1470], img:'photos/2027plan/crystal-lake.png', url:'https://horrorproductions.gr/rooms/crystal-lake-en/', addr:'Parnithos 6, Acharnes 136 73, Greece' },
   hostel:      { name:'Hostel', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #70', duration:130,
-                 slots:[1150,1310,1470], img:'photos/2027plan/hostel.jpg', note:'3–6 players: €126 for three, €152 for four.', min:'3+ players', url:'https://neverland-escape.gr/en/escape-room/hostel-eng/' },
+                 slots:[1150,1310,1470], img:'photos/2027plan/hostel.jpg', note:'3–6 players: €126 for three, €152 for four.', min:'3+ players', url:'https://neverland-escape.gr/en/escape-room/hostel-eng/', addr:'Leof. Dimokratias 329, Acharnes 136 75, Greece' },
   cocaina:     { name:'Cocaina', venue:'Verone, Acharnes', rank:'TERPECA #71', duration:130,
-                 slots:null, hint:1080, img:'photos/2027plan/cocaina.png', note:'2–6 players, €70pp for two. Ten dates checked from late December through March had one opening between them, at 6:00 PM. The rest are either sold out or not released yet.', url:'https://verone.gr/en/cocaina-escape-room' },
+                 slots:null, hint:1080, img:'photos/2027plan/cocaina.png', note:'2–6 players, €70pp for two. Ten dates checked from late December through March had one opening between them, at 6:00 PM. The rest are either sold out or not released yet.', url:'https://verone.gr/en/cocaina-escape-room', addr:'Dimosthenous 11, Acharnes 136 73, Greece' },
   maestro:     { name:'Maestro', venue:'Horror Productions, Pefki', rank:'TERPECA #11', duration:130,
-                 slots:[1020,1170,1320,1470], img:'photos/2027plan/maestro.png', url:'https://horrorproductions.gr/rooms/maestro-en/' },
+                 slots:[1020,1170,1320,1470], img:'photos/2027plan/maestro.png', url:'https://horrorproductions.gr/rooms/maestro-en/', addr:'Leof. Eirinis 20, Pefki 151 21, Greece' },
   evilinside:  { name:'Evil Inside', venue:'Bloodlines, Agios Dimitrios', rank:'TERPECA #65', duration:120,
-                 slots:[1110,1260,1410], img:'photos/2027plan/evil-inside.jpg', min:'3+ players', url:'https://www.escapeall.gr/en/EscapeRoom/Details/evil-inside' },
+                 slots:[1110,1260,1410], img:'photos/2027plan/evil-inside.jpg', min:'3+ players', url:'https://www.escapeall.gr/en/EscapeRoom/Details/evil-inside', addr:'Leof. Agiou Dimitriou 112, Agios Dimitrios 173 41, Greece' },
   evildead:    { name:'Evil Dead', venue:'Fortis Fortuna Adiuvat, Acharnes', rank:'TERPECA #10', duration:120,
-                 slots:[1020,1180,1340], img:'photos/2027plan/evil-dead.jpg', note:'3–5 players.', min:'3+ players', url:'https://fortisfortunaadiuvat.gr/en/evil-dead-eng/' },
+                 slots:[1020,1180,1340], img:'photos/2027plan/evil-dead.jpg', note:'3–5 players.', min:'3+ players', url:'https://fortisfortunaadiuvat.gr/en/evil-dead-eng/', addr:'Athanasiou Mposda 6, Acharnes 136 71, Greece' },
   warrens:     { name:'Warrens House', venue:'Darkon D&amp;T, Leof. Dimokratias 307, Acharnes', rank:'TERPECA #36', duration:120,
-                 slots:null, hint:900, img:'photos/2027plan/warrens-house.png', note:'Same street as Hostel. 2–5 players. No open dates in late December or the week of January 11, so the start time needs a call.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/warrens-house' },
+                 slots:null, hint:900, img:'photos/2027plan/warrens-house.png', note:'Same street as Hostel. 2–5 players. No open dates in late December or the week of January 11, so the start time needs a call.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/warrens-house', addr:'Leof. Dimokratias 307, Acharnes 136 75, Greece' },
   obsessed:    { name:'Obsessed', venue:'Dark Riddles, Dafni', rank:'TERPECA #38', duration:110,
-                 slots:[1140,1275,1410], img:'photos/2027plan/obsessed.jpg', note:'2–6 players. Friday to Sunday add a 4:15 PM start. Nothing was open on the Tuesday or Thursday checked.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/obsessed' },
+                 slots:[1140,1275,1410], img:'photos/2027plan/obsessed.jpg', note:'2–6 players. Friday to Sunday add a 4:15 PM start. Nothing was open on the Tuesday or Thursday checked.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/obsessed', addr:'Gymnastiriou 17, Dafni 172 35, Greece' },
   trick:       { name:"Trick 'r Treat", venue:'Freaky Minds Horror Live Games 2, Akadimia Platonos', rank:'Not yet on TERPECA', duration:150,
-                 slots:null, hint:1185, img:'photos/2027plan/trick-r-treat.jpg', note:'150 minutes and 2–4 players per one listing. No open dates on its January calendar, so the start time needs a call.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/trick-or-treat' },
+                 slots:null, hint:1185, img:'photos/2027plan/trick-r-treat.jpg', note:'150 minutes and 2–4 players per one listing. No open dates on its January calendar, so the start time needs a call.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/trick-or-treat', addr:'Triteas 2, Athens 104 41, Greece' },
   dementia:    { name:'Dementia', venue:'Insane Escape Room, Kolonos', rank:'TERPECA #61', duration:130,
-                 slots:[1070,1220,1370], img:'photos/2027plan/dementia.png', note:'Two listings give a 3-player minimum. The venue has not confirmed it.', min:'3+ players, to confirm', url:'https://www.escapeall.gr/en/EscapeRoom/Details/dementia' },
+                 slots:[1070,1220,1370], img:'photos/2027plan/dementia.png', note:'Two listings give a 3-player minimum. The venue has not confirmed it.', min:'3+ players, to confirm', url:'https://www.escapeall.gr/en/EscapeRoom/Details/dementia', addr:'Kreontos 99, Athens 104 43, Greece' },
   antique:     { name:'Antique', venue:'Horror Bros, Peristeri', rank:'TERPECA #133', duration:105,
-                 slots:[1110,1245,1380], note:'2–5 players.', img:'photos/2027plan/antique.jpg', url:'https://www.escapeall.gr/en/EscapeRoom/Details/antique' },
+                 slots:[1110,1245,1380], note:'2–5 players.', img:'photos/2027plan/antique.jpg', url:'https://www.escapeall.gr/en/EscapeRoom/Details/antique', addr:'Artemisiou 72, Peristeri 121 35, Greece' },
   grithingifford: { name:'Grithin Gifford', venue:'Coven Escape Rooms, Kallithea', rank:'TERPECA #116 · Oded #22', img:'photos/2027plan/grithin-gifford.jpg', duration:130,
-                 slots:[960,1140,1320], note:'2–5 players. A puzzle room with a spooky atmosphere rather than a horror room.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/grithin-gifford' },
+                 slots:[960,1140,1320], note:'2–5 players. A puzzle room with a spooky atmosphere rather than a horror room.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/grithin-gifford', addr:'Sapfous 143, Kallithea 176 75, Greece' },
   hellholemonastery: { name:'Hell Hole Monastery', venue:'Shadows Horror Live Games, central Athens', rank:'TERPECA #107 · Oded #14', img:'photos/2027plan/hell-hole-monastery.jpg', duration:110,
-                 slots:[1035,1155,1275], note:'2–6 players, Expert difficulty, very scary.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/hell-hole-monastery' },
+                 slots:[1035,1155,1275], note:'2–6 players, Expert difficulty, very scary.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/hell-hole-monastery', addr:'Avlonos 6, Athens 104 43, Greece' },
   musicacademy:{ name:'Paradox Project 3: The Music Academy', venue:'Paradox Project, Ag. Panton 92, Kallithea', rank:'TERPECA #155 · Oded #7', duration:180,
                  slots:null, hint:660, img:'photos/2027plan/paradox-project-3-the-music-academy.jpg',
-                 note:'2–7 players. A separate story from the other two Paradox games. Morning start by email with the owner: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking' },
+                 note:'2–7 players. A separate story from the other two Paradox games. Morning start by email with the owner: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking', addr:'Agion Panton 92, Kallithea, Greece' },
   mansion:     { name:'Paradox Project 1: The Mansion', venue:'Paradox Project, Charokopou 93, Kallithea', rank:'TERPECA #397', duration:180, min:'3+ players',
                  slots:null, hint:660, img:'photos/2027plan/paradox-project-1-the-mansion.jpg',
-                 note:'3–7 players. Has to be played before The Bookstore, which is its direct sequel. Morning start by email with the owner: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking' },
+                 note:'3–7 players. Has to be played before The Bookstore, which is its direct sequel. Morning start by email with the owner: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking', addr:'Charokopou 93, Kallithea 176 76, Greece' },
   bookstore:   { name:'Paradox Project 2: The Bookstore', venue:'Paradox Project, Charokopou 93, Kallithea', rank:'TERPECA #121 · Oded #30', duration:200, min:'4+ players',
                  slots:null, hint:660, img:'photos/2027plan/paradox-project-2-the-bookstore.png',
-                 note:'Listed for 4–7 players. The venue asks smaller groups to get in touch about options, so three needs an OK in the same email as the morning start: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking' },
+                 note:'Listed for 4–7 players. The venue asks smaller groups to get in touch about options, so three needs an OK in the same email as the morning start: info@paradoxproject.gr.', url:'https://paradoxproject.gr/home-en/#booking', addr:'Charokopou 93, Kallithea 176 76, Greece' },
   nosferatu:   { name:'Nosferatu', venue:'Terror Trap, Ag. Nektariou 63, Iraklio', rank:'TERPECA #164', duration:105, min:'3+ players',
                  slots:[1110,1245,1380], defaultSlot:1380, img:'photos/2027plan/nosferatu.jpg',
-                 note:'3–6 players, €42pp for three. Adults only. Six minutes’ drive from House on the Hill.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/nosferatu' },
+                 note:'3–6 players, €42pp for three. Adults only. Six minutes’ drive from House on the Hill.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/nosferatu', addr:'Agiou Nektariou 63, Iraklio, Attica, Greece' },
   sanatorium:  { name:'The Sanatorium (Midnight Mode)', venue:'Lockhill, Deligiorgi 55–59, Metaxourgeio', rank:'TERPECA #140 · Oded #6', duration:150,
                  slots:[960,1080,1200,1320], defaultSlot:960, img:'photos/2027plan/the-sanatorium-midnight-mode.png',
-                 note:'1–5 players. Midnight Mode is 2.5 hours with all the horror and all the puzzles; Night Mode is 90 minutes with more horror and easier puzzles. Closed Monday and Tuesday. Starts seen in January: 4:00, 6:00, 8:00 and 10:00 PM. Which starts allow Midnight Mode needs confirming.', url:'https://lockhill.gr/booking' },
+                 note:'1–5 players. Midnight Mode is 2.5 hours with all the horror and all the puzzles; Night Mode is 90 minutes with more horror and easier puzzles. Closed Monday and Tuesday. Starts seen in January: 4:00, 6:00, 8:00 and 10:00 PM. Which starts allow Midnight Mode needs confirming.', url:'https://lockhill.gr/booking', addr:'Deligiorgi 55, Athens 104 37, Greece' },
   agnes:       { name:'Agnes', venue:'Nocturne, Sofokleous 250, Kallithea', rank:'TERPECA #264 · Oded #15', duration:120, min:'3+ players',
                  slots:[1140,1290,1440], img:'photos/2027plan/agnes.jpg',
-                 note:'3–5 players. Friday to Sunday add a 4:30 PM start.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/agnes' },
+                 note:'3–5 players. Friday to Sunday add a 4:30 PM start.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/agnes', addr:'Sofokleous 250, Kallithea 176 74, Greece' },
   dahmer:      { name:'Jeffrey Dahmer', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #102', duration:110, min:'3+ players',
                  slots:[1125,1290,1455], img:'photos/2027plan/jeffrey-dahmer.jpg',
-                 note:'3–5 players. Same building as Hostel, and on Oded’s want-to-play list.', url:'https://neverland-escape.gr/en/escape-room/jeffrey-dahmer-eng/' },
+                 note:'3–5 players. Same building as Hostel, and on Oded’s want-to-play list.', url:'https://neverland-escape.gr/en/escape-room/jeffrey-dahmer-eng/', addr:'Leof. Dimokratias 329, Acharnes 136 75, Greece' },
 };
+
+const LIVE_MAPS = true;
+
+function dayStops(day){
+  const list = day.route || (day.kind==='overnight' ? [day.room] : (day.rooms||[]).concat(day.overnightRoom||[]));
+  return list.reduce((out,x)=>{
+    const last = out[out.length-1];
+    if(last && last.addr===x.addr) last.name += ' and ' + x.name; else out.push({name:x.name + (x.flex?' (optional)':''), addr:x.addr});
+    return out;
+  }, []);
+}
+function routeMap(day){
+  const stops = dayStops(day);
+  if(!stops.length) return '';
+  const q = stops.map(x=>encodeURIComponent(x.addr)), many = q.length>1;
+  const src = 'https://www.google.com/maps?hl=en&output=embed&' + (many ? `dirflg=d&saddr=${q[0]}&daddr=${q.slice(1).join('+to:')}` : `q=${q[0]}`);
+  const href = many
+    ? `https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${q[0]}&destination=${q[q.length-1]}` + (q.length>2 ? `&waypoints=${q.slice(1,-1).join('%7C')}` : '')
+    : `https://www.google.com/maps/search/?api=1&query=${q[0]}`;
+  return `<div class="route">
+    ${LIVE_MAPS ? `<iframe src="${src}" title="Map for Day ${day.n}, ${day.place}" loading="lazy" allowfullscreen></iframe>` : ''}
+    <ol>${stops.map(x=>`<li><b>${x.name}</b> <span>${x.addr.replace(/, (Greece|Spain)$/,'')}</span></li>`).join('')}</ol>
+    <a class="book" href="${href}" target="_blank" rel="noopener">${many?'Route':'Location'} in Google Maps</a>
+  </div>`;
+}
 
 function r(key, overrides){ return Object.assign({}, ROOMS[key], overrides||{}); }
 
@@ -665,40 +697,41 @@ const IDEAL_PLAN = {
       ] },
     { n:2, date:'Wed, Mar 31, 2027', wd:'Wednesday', place:'Valencia', kind:'rooms',
       transit:'The Essay rooms (Riba-roja de Túria) only run evening/night — live-checked, no morning slots exist on any day. That pins them to tonight, since tomorrow evening is already the Barcelona drive. Night of the Meteor fits first, in the afternoon.',
-      rooms:[ r('meteor', {defaultSlot:780, note:'1:00pm default — ~2.5hr after landing, comfortable with customs and a rental car.'}), r('essay1', {defaultSlot:1035, note:'5:15pm default — ~35–40min drive from Meteor’s venue to Riba-roja de Túria. Playing Stage 1 first, in saga order.'}), r('essay2', {defaultSlot:1140, note:'7:00pm default — same venue as Essay 1, straight into Stage 2 right after.'}) ], travel:[35,0] },
+      rooms:[ r('meteor', {defaultSlot:780, note:'1:00pm default — ~2.5hr after landing, comfortable with customs and a rental car.'}), r('essay1', {defaultSlot:1035, note:'5:15pm default — about 20 minutes’ drive from Night of the Meteor to Riba-roja de Túria. Playing Stage 1 first, in saga order.'}), r('essay2', {defaultSlot:1140, note:'7:00pm default — same venue as Essay 1, straight into Stage 2 right after.'}) ], travel:[25,0] },
     { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
       transit:'The Hairdressing moved here from Wednesday to make room for both Essay games — it has morning/midday slots, unlike them, so it fits around Mr. Miyagi’s before the drive to Barcelona. Charon follows, on Oded’s recommendation.',
       transitLabel:'Drive to Barcelona (~350km)',
-      rooms:[ r('miyagiThu', {defaultSlot:600, note:'10:00am default. Still flexible per Don Escape’s own policy.'}), r('hairdressing', {defaultSlot:750, note:'12:30pm default — live-checked slot, an hour after Miyagi’s finishes.'}), r('charon', {defaultSlot:900, note:'3:00pm default — live-checked slot, an hour after Hairdressing finishes.'}), r('londium', {defaultSlot:1320, note:'10:00pm default — pushed later than before to clear the drive after Charon. 7 of 8 slots open, no day restriction.'}) ], travel:[20,25,225] },
+      rooms:[ r('miyagiThu', {defaultSlot:600, note:'10:00am default. Still flexible per Don Escape’s own policy.'}), r('hairdressing', {defaultSlot:750, note:'12:30pm default — live-checked slot, an hour after Miyagi’s finishes.'}), r('charon', {defaultSlot:900, note:'3:00pm default — live-checked slot, an hour after Hairdressing finishes.'}), r('londium', {defaultSlot:1320, note:'10:00pm default — pushed later than before to clear the drive after Charon. 7 of 8 slots open, no day restriction.'}) ], travel:[20,25,230] },
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
       transit:'Abduction at 10:00, Intracorpus at 12:30. NightShift is the flex item — skip it here, or it may fit Saturday evening in Barcelona before the Athens flight instead.',
-      rooms:[ r('abduction'), r('intracorpus'), r('nightshift', {flex:true, note:'Optional — the day already has two rooms plus the drive to Berga for Krugger’s 18:00 check-in. Dropping this is fine, or try it Saturday evening in Barcelona instead.'}) ], travel:[20,15],
+      rooms:[ r('abduction'), r('intracorpus'), r('nightshift', {flex:true, note:'Optional, and it doesn’t fit well here. The first start after Intracorpus is 3:30 PM, and Berga is an hour’s drive from Sabadell, so arrival would be about 6:30 PM, after Krugger’s 6:00 check-in. Saturday evening in Barcelona works better if the Athens flight allows it.'}) ], travel:[35,20],
       overnightRoom:r('krugger') },
     { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Barcelona → Athens', kind:'travel',
+      route:[ { name:'Krugger’s Secret', addr:ROOMS.krugger.addr }, { name:'Barcelona airport', addr:'Barcelona–El Prat Airport, Spain' } ],
       text:'Checkout 11:30, drive ~84km/1.5hr to Barcelona. If NightShift got skipped Friday, an evening slot here is the other option before dropping the car and flying to Athens.',
       segments:[
         { time:'11:30 AM', label:'Check out — Krugger’s Secret (Berga)' },
-        { time:'', label:'Drive to Barcelona', note:'~84km / 1.5hr, drop the rental car', sub:true },
-        { time:'~1:00 PM', label:'Arrive Barcelona, drop rental car', note:'NightShift evening slot possible here if skipped Friday' },
+        { time:'', label:'Drive to Barcelona', note:'111 km, about 1 hr 15 min to the airport, then drop the rental car', sub:true },
+        { time:'~12:45 PM', label:'Arrive Barcelona, drop rental car', note:'NightShift evening slot possible here if skipped Friday' },
         { time:'—', label:'Fly Barcelona → Athens', note:'Exact flight not yet booked/researched' },
       ] },
     { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Acharnes', kind:'rooms',
       transit:'Everything is in Acharnes, a few minutes apart. Evil Dead only opens at 2:20 PM on weekends, which is why Acharnes gets the Sunday.',
       rooms:[ r('evildead', {slots:[860,1020,1180,1340], defaultSlot:860}), r('crystallake', {defaultSlot:1020}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
     { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea & Dafni', kind:'rooms',
-      transit:'Southern Athens all day. The first two rooms are about 2 minutes apart, then 7 minutes’ drive to Dafni. Evening free from 8:50 PM.',
+      transit:'Southern Athens all day. The first two rooms are about 4 minutes apart, then 10 minutes’ drive to Dafni. Evening free from 8:50 PM.',
       rooms:[ r('mansion'), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}) ], travel:[10,15] },
     { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Kallithea & Kolonos', kind:'rooms',
-      transit:'Kallithea to Hell Hole Monastery is about 9 minutes’ drive, and Dementia is 2 minutes from there.',
+      transit:'Kallithea to Hell Hole Monastery is about 13 minutes’ drive, and Dementia is 4 minutes from there.',
       rooms:[ r('bookstore'), r('hellholemonastery', {defaultSlot:1035}), r('dementia', {defaultSlot:1220}) ], travel:[20,10] },
     { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
       transit:'Southern Athens again, with a long afternoon break before Evil Inside.',
       rooms:[ r('musicacademy'), r('evilinside', {defaultSlot:1110}), r('agnes', {defaultSlot:1290}) ], travel:[20,15] },
     { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
-      transit:'Three neighboring suburbs, about 10 minutes’ drive apart at most. The Possession is five minutes away if House on the Hill can’t be booked.',
-      rooms:[ r('hill'), r('maestro', {defaultSlot:1170}), r('nosferatu', {defaultSlot:1380}) ], travel:[15,10] },
+      transit:'Three neighboring suburbs, about 15 minutes’ drive apart at most. The Possession is five minutes away if House on the Hill can’t be booked.',
+      rooms:[ r('hill'), r('maestro', {defaultSlot:1170}), r('nosferatu', {defaultSlot:1380}) ], travel:[20,10] },
     { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Metaxourgeio, Akadimia Platonos & Peristeri', kind:'rooms',
-      transit:'About 4 minutes’ drive to Trick ’r Treat, then 8 to Antique.',
+      transit:'About 5 minutes’ drive to Trick ’r Treat, then 11 to Antique.',
       rooms:[ r('sanatorium'), r('trick'), r('antique', {defaultSlot:1380}) ], travel:[10,15],
       pencil:{ name:'Wax Museum', text:'Freaky Minds, Akadimia Platonos. Replacing The Sculptor, with no opening date yet. If it is running by April, it fits on this day, near Trick ’r Treat.' } },
     { n:12, date:'Sat, Apr 10, 2027', wd:'Saturday', place:'Acharnes', kind:'rooms',
@@ -800,7 +833,7 @@ function renderDay(planLabel, day){
   let inner = '';
   if(day.kind==='travel'){
     inner = day.segments
-      ? `<div class="body">${renderTimeline(day.segments)}</div>`
+      ? `<div class="body">${renderTimeline(day.segments)}${routeMap(day)}</div>`
       : `<div class="body">${day.text}</div>`;
   } else if(day.kind==='open'){
     inner = `<div class="body">${day.text}</div>`;
@@ -811,9 +844,10 @@ function renderDay(planLabel, day){
       <div class="meta">${r.venue} · check-in ${r.checkin} · check-out ${r.checkout} · ${r.price}</div>
       ${r.note?`<div class="note">${r.note}</div>`:''}
       ${bookLink(r)}
-    </div></div>`;
+    </div>${routeMap(day)}</div>`;
   } else if(day.kind==='rooms'){
     let body = day.transit ? `<div class="note" style="margin:0 0 12px;">${day.transit}</div>` : '';
+    body += routeMap(day);
     day.rooms.forEach((r,i)=>{
       body += roomBlock(planLabel, day, r, i);
       if(i < day.rooms.length-1) body += gapBlock(planLabel, day, i);
