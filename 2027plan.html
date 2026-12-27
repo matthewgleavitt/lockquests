@@ -6,7 +6,7 @@
 
     <!-- SEO Meta Tags -->
     <title>2027 Spain &amp; Greece Trip - The Lock Quest Monsters</title>
-    <meta name="description" content="Matt and Mike's 2027 escape room trip: 12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+    <meta name="description" content="Matt and Mike's 2027 escape room trip, day by day: 13 days through Valencia, Barcelona, Berga and Athens, built around unplayed TERPECA rooms.">
     <meta name="keywords" content="lock quest monsters, Spain escape rooms, Greece escape rooms, TERPECA, Athens escape rooms, Barcelona escape rooms, 2027 trip">
     <meta name="author" content="The Lock Quest Monsters">
     <meta name="robots" content="index, follow">
@@ -16,13 +16,13 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.lockquests.com/2027plan.html">
     <meta property="og:title" content="2027 Spain &amp; Greece Trip - The Lock Quest Monsters">
-    <meta property="og:description" content="12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+    <meta property="og:description" content="Matt and Mike's 2027 escape room trip, day by day: 13 days through Valencia, Barcelona, Berga and Athens, built around unplayed TERPECA rooms.">
     <meta property="og:image" content="https://www.lockquests.com/sitemedia/lock-quest-hero.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="2027 Spain &amp; Greece Trip - The Lock Quest Monsters">
-    <meta name="twitter:description" content="12 days through Valencia, Barcelona and Catalonia, and Athens, built around unplayed TERPECA Top 100 rooms.">
+    <meta name="twitter:description" content="Matt and Mike's 2027 escape room trip, day by day: 13 days through Valencia, Barcelona, Berga and Athens, built around unplayed TERPECA rooms.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -34,214 +34,309 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=202612050054">
     <style>
-        /* Matches the Claude-artifact planning doc's own look: the site's
-           brand purple (--lockquest-purple, same hex as the artifact's own
-           purple) as the page background, white "surface" cards floating
-           on it -- colors and values pulled directly from the artifact's
-           own stylesheet, not approximated. */
-        :root {
-            --plan-surface: #ffffff;
-            --plan-line: #b7adc9;
-            --plan-text: #1c1a22;
-            --plan-text-dim: #4a4557;
-            --plan-page-text: #f3f1f7;
-            --plan-page-text-dim: #cac2de;
-            --plan-purple-dim: #e7e2f3;
-            --plan-warn: #a56a2e;
-            --plan-warn-bg: #f7e9d8;
-            --plan-cut: #a13e3e;
-        }
-        body.plan-page { background: var(--lockquest-purple); color: var(--plan-text); }
+  :root{
+    /* layout idea: a plan switcher up top, then stacked day cards, each a mini-timeline of slot-pickable room blocks joined by travel-gap connectors */
+    --bg: #15171c;
+    --surface: #1e212b;
+    --surface-2: #262a37;
+    --line: #363c4d;
+    --text: #f1f2f6;
+    --text-dim: #b7bccc;
+    --accent: #e8a33d;
+    --accent-text: #241a05;
+    --ok: #4fb286;
+    --warn: #e2574c;
+    --ideal: #7fb3e0;
+    --transit: #6b93c7;
+    --transit-bg: rgba(107,147,199,.10);
+    --transit-text: #cfe0f5;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.5;
+    padding:0 0 64px;
+  }
+  a{color:var(--accent);}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.02em;text-wrap:balance;margin:0;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px;}
 
-        .plan-hero {
-            padding: 50px 20px 36px;
-            text-align: center;
-            background: var(--lockquest-dark-purple);
-            border-bottom: 2px solid rgba(255,255,255,0.18);
-        }
-        .plan-hero h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-weight: 400;
-            font-size: clamp(2.4rem, 6vw, 4.2rem);
-            letter-spacing: 1px;
-            margin-bottom: 18px;
-            color: var(--plan-page-text);
-            text-shadow: 4px 4px 0 var(--lockquest-purple), 8px 8px 0 var(--lockquest-purple), 12px 12px 0 var(--lockquest-dark-purple);
-        }
-        .plan-hero p {
-            color: var(--plan-page-text-dim);
-            max-width: 60ch;
-            margin: 0 auto;
-        }
-        .plan-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 14px;
-            max-width: 700px;
-            margin: 28px auto 0;
-        }
-        .plan-stat {
-            background: var(--plan-surface);
-            border: 1px solid var(--plan-line);
-            border-radius: 10px;
-            padding: 14px 10px;
-            box-shadow: 0 1px 2px rgba(28,26,34,0.08);
-        }
-        .plan-stat .n {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            color: var(--lockquest-purple);
-            display: block;
-        }
-        .plan-stat .l {
-            font-size: 0.8rem;
-            color: var(--plan-text-dim);
-        }
-        .content-section h2 {
-            color: var(--plan-page-text);
-        }
-        .content-section > p {
-            color: var(--plan-page-text-dim);
-        }
-        .day-card {
-            background: var(--plan-surface);
-            border: 1px solid var(--plan-line);
-            border-radius: 8px;
-            padding: 18px 22px;
-            margin-bottom: 14px;
-            box-shadow: inset 4px 0 0 var(--lockquest-purple), 0 1px 3px rgba(28,26,34,0.08);
-        }
-        .day-card .daynum {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            color: var(--lockquest-purple);
-            text-transform: uppercase;
-        }
-        .day-card .place {
-            font-size: 0.8rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--plan-text-dim);
-            margin: 2px 0 8px;
-        }
-        .day-card h3 {
-            margin: 0 0 8px;
-            font-size: 1.1rem;
-            color: var(--plan-text);
-        }
-        .day-card .transit {
-            font-size: 0.88rem;
-            color: var(--plan-text-dim);
-            border-left: 2px solid var(--lockquest-purple);
-            padding-left: 10px;
-            margin: 0 0 10px;
-        }
-        .day-card ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        .day-card li {
-            padding: 8px 0;
-            border-bottom: 1px solid var(--plan-line);
-            font-size: 0.95rem;
-            overflow: hidden;
-            color: var(--plan-text);
-        }
-        .day-card li:last-child { border-bottom: none; }
-        .room-thumb {
-            width: 72px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid var(--plan-line);
-            float: left;
-            margin: 0 14px 6px 0;
-        }
-        .rank-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            padding: 2px 8px;
-            border-radius: 999px;
-            margin-left: 6px;
-            background: var(--plan-purple-dim);
-            color: var(--lockquest-purple);
-            border: 1px solid var(--lockquest-purple);
-        }
-        .rank-tag.warn {
-            background: var(--plan-warn-bg);
-            color: var(--plan-warn);
-            border-color: var(--plan-warn);
-        }
-        .rank-tag.new {
-            background: var(--plan-warn-bg);
-            color: var(--plan-warn);
-            border-color: var(--plan-warn);
-        }
-        table.route-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-            background: var(--plan-surface);
-            border: 1px solid var(--plan-line);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(28,26,34,0.08);
-        }
-        table.route-table th {
-            text-align: left;
-            font-size: 0.72rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--lockquest-purple);
-            padding: 10px 12px;
-            background: var(--plan-purple-dim);
-            border-bottom: 1px solid var(--plan-line);
-        }
-        table.route-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--plan-line);
-            vertical-align: top;
-            color: var(--plan-text);
-        }
-        table.route-table tr:last-child td { border-bottom: none; }
-        .route-wrap { overflow-x: auto; }
-        .est { color: var(--plan-text-dim); font-size: 0.78rem; }
-        .cut-card {
-            background: var(--plan-surface);
-            border: 1px solid var(--plan-line);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            box-shadow: inset 4px 0 0 var(--plan-cut), 0 1px 3px rgba(28,26,34,0.08);
-        }
-        .cut-card .name { font-weight: 700; color: var(--plan-text); }
-        .cut-card .why { color: var(--plan-text-dim); font-size: 0.88rem; margin: 2px 0 0; }
-        .cut-card .status { margin: 8px 0 0; font-size: 0.85rem; background: var(--plan-purple-dim); color: var(--plan-text); border-radius: 4px; padding: 8px 10px; }
-        .room-thumb-lg {
-            width: 100px;
-            height: 128px;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid var(--plan-line);
-            float: left;
-            margin: 0 16px 10px 0;
-        }
-        a.rlink {
-            color: inherit;
-            text-decoration: underline;
-            text-decoration-color: var(--lockquest-purple);
-            text-underline-offset: 2px;
-        }
-        a.rlink:hover { color: var(--lockquest-purple); }
-    </style>
+  header.top{
+    background:linear-gradient(180deg,#0e1014,var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:40px 20px 28px;
+    text-align:center;
+  }
+  header.top h1{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--text);}
+  header.top p{color:var(--text-dim);max-width:56ch;margin:10px auto 0;}
+
+  .planswitch{
+    max-width:720px;margin:24px auto 0;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+  .planopt{position:relative;}
+  .planopt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;}
+  .planopt label{
+    display:block;text-align:left;padding:14px 16px;border-radius:12px;
+    border:1px solid var(--line);background:var(--surface);cursor:pointer;
+  }
+  .planopt .t{display:block;font-family:var(--font-display);font-size:1.1rem;letter-spacing:.02em;color:var(--text);}
+  .planopt .d{display:block;font-size:.78rem;color:var(--text-dim);margin-top:3px;}
+  .planopt input:checked + label{border-color:var(--accent);background:linear-gradient(180deg,rgba(232,163,61,.12),var(--surface));}
+  .planopt:nth-child(2) input:checked + label{border-color:var(--ideal);background:linear-gradient(180deg,rgba(127,179,224,.12),var(--surface));}
+  .planopt input:checked + label .t{color:var(--accent);}
+  .planopt:nth-child(2) input:checked + label .t{color:var(--ideal);}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+    gap:10px;
+    max-width:620px;
+    margin:18px auto 0;
+  }
+  .stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 8px;
+  }
+  .stat .n{display:block;font-family:var(--font-display);font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .stat .l{font-size:.72rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+    margin:18px auto 0;max-width:620px;font-size:.8rem;color:var(--text-dim);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .dot.ok{background:var(--ok);}
+  .dot.warn{background:var(--warn);}
+  .dot.accent{background:var(--accent);}
+  .dot.ideal{background:var(--ideal);}
+  .dot.transit{background:var(--transit);}
+
+  main{padding:28px 0;}
+  #main{padding-top:28px;padding-bottom:28px;} /* .wrap's padding shorthand (same specificity tier) otherwise wins and zeroes this out */
+
+  .day{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    margin:0 0 16px;
+    overflow:hidden;
+  }
+  .day > .head{
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .day .daynum{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.06em;color:var(--accent);}
+  .day .date{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
+  .day .weekday{color:var(--text-dim);font-size:.85rem;}
+  .day .place{margin-left:auto;font-size:.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;}
+
+  .day .body{padding:16px 18px;}
+  .day.travel{border-color:var(--transit);}
+  .day.travel > .head{background:var(--transit-bg);border-bottom-color:var(--transit);}
+  .day.travel .daynum{color:var(--transit-text);}
+  .day.travel .body, .day.open .body{color:var(--text-dim);font-size:.95rem;}
+  .day.travel .body{background:var(--transit-bg);}
+
+  .timeline{display:flex;flex-direction:column;}
+  .tlseg{display:grid;grid-template-columns:92px 20px 1fr;gap:0 12px;align-items:start;}
+  .tlseg .tltime{font-variant-numeric:tabular-nums;font-weight:700;color:var(--transit-text);font-size:.92rem;text-align:right;padding-top:1px;}
+  .tlseg .tlrail{display:flex;flex-direction:column;align-items:center;align-self:stretch;}
+  .tlseg .tldot{width:10px;height:10px;border-radius:50%;background:var(--transit);border:2px solid var(--transit-bg);flex:none;margin-top:3px;}
+  .tlseg .tlline{width:2px;flex:1;background:var(--transit);opacity:.45;min-height:18px;margin:2px 0;}
+  .tlseg:last-child .tlline{display:none;}
+  .tlseg .tlbody{padding-bottom:16px;}
+  .tlseg:last-child .tlbody{padding-bottom:0;}
+  .tlseg .tllabel{font-weight:600;color:var(--text);font-size:.95rem;}
+  .tlseg .tlnote{color:var(--text-dim);font-size:.82rem;margin-top:2px;}
+  .tlseg.sub .tltime{color:var(--text-dim);font-weight:400;font-size:.8rem;}
+  .tlseg.sub .tldot{width:7px;height:7px;background:var(--text-dim);}
+  .tlseg.sub .tllabel{font-weight:400;color:var(--text-dim);font-style:italic;}
+
+  .room{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    background:var(--bg);
+    display:flex;gap:12px;
+  }
+  .room:last-child{margin-bottom:0;}
+  .room.flex{border-style:dashed;}
+  .room .thumb{
+    width:64px;height:88px;object-fit:cover;border-radius:7px;
+    border:1px solid var(--line);flex:none;background:var(--surface-2);
+  }
+  .room .roombody{flex:1;min-width:0;}
+  .room .rowtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;}
+  .room .name{font-weight:700;font-size:1.02rem;}
+  .room .venue{color:var(--text-dim);font-size:.85rem;}
+  .room .rank{
+    font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);
+    margin-left:auto;white-space:nowrap;
+  }
+  .room .meta{color:var(--text-dim);font-size:.82rem;margin-top:2px;}
+  .room .venue .min{color:var(--accent);font-weight:700;white-space:nowrap;}
+  .pencil{border:1px dashed var(--ideal);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;color:var(--text-dim);}
+  .pencil b{color:var(--text);font-size:1.02rem;}
+  .pencil span{color:var(--ideal);font-weight:700;margin-left:6px;}
+  .room .evidence{color:var(--ideal);font-size:.8rem;margin-top:6px;font-style:italic;}
+
+  .slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .slot{position:relative;}
+  .slot input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
+  .slot label{
+    display:inline-block;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--text-dim);font-size:.85rem;font-variant-numeric:tabular-nums;
+    cursor:pointer;user-select:none;
+  }
+  .slot input:checked + label{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;}
+  .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .tbd{
+    display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;
+    border:1px dashed var(--line);color:var(--text-dim);font-size:.82rem;
+  }
+  .hint{
+    display:inline-flex;align-items:center;gap:6px;margin-top:8px;margin-left:8px;
+    padding:6px 10px;border-radius:999px;border:1px dashed var(--ideal);color:var(--ideal);font-size:.82rem;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .result{font-size:.85rem;color:var(--text-dim);margin-top:8px;font-variant-numeric:tabular-nums;}
+  .result b{color:var(--text);}
+  .result.ishint b{color:var(--ideal);}
+
+  .gap{
+    display:flex;align-items:center;gap:8px;
+    margin:0 0 10px;padding:8px 14px;
+    font-size:.8rem;color:var(--transit-text);
+    background:var(--transit-bg);border-left:3px solid var(--transit);border-radius:6px;
+  }
+  .gap .time{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
+  .gap.warn{border-left-color:var(--warn);}
+  .gap.warn b, .gap.warn .time{color:var(--warn);}
+  .gap.ok b{color:var(--ok);}
+  .gap.unknown{color:var(--text-dim);font-style:italic;background:transparent;border-left-color:var(--line);}
+
+  .gap.major{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;border-left:none;border:1px dashed var(--transit);border-radius:10px;
+  }
+  .gap.major .tlicon{font-size:1.3rem;flex:none;}
+  .gap.major .tlmain{flex:1;min-width:0;}
+  .gap.major .tltimerange{font-variant-numeric:tabular-nums;font-weight:700;color:var(--transit-text);font-size:.95rem;}
+  .gap.major .tldesc{color:var(--text-dim);font-size:.85rem;margin-top:2px;}
+  .gap.major.warn{border-color:var(--warn);}
+  .gap.major.warn .tltimerange{color:var(--warn);}
+  .gap.major.unknown .tltimerange{color:var(--text-dim);font-style:italic;font-weight:400;}
+
+  .overnight{
+    border:1px solid var(--accent);
+    border-radius:10px;
+    padding:14px 16px;
+    background:linear-gradient(180deg,rgba(232,163,61,.08),transparent);
+  }
+  .overnight .name{font-weight:700;font-size:1.05rem;}
+  .overnight .meta{color:var(--text-dim);font-size:.85rem;margin-top:4px;}
+
+  .note{
+    font-size:.85rem;color:var(--text-dim);
+    border-left:2px solid var(--accent);padding-left:10px;margin-top:10px;
+  }
+
+  .daytotal{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 18px;border-top:1px solid var(--line);
+    font-size:.82rem;color:var(--text-dim);background:var(--surface-2);
+  }
+  .daytotal b{color:var(--text);}
+
+  @media (max-width:480px){
+    .planswitch{grid-template-columns:1fr;}
+    .room .rank{margin-left:0;}
+    .day .place{margin-left:0;width:100%;}
+  }
+
+  .daytabs{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;overflow-x:auto;
+    justify-content:center;
+    padding:10px 24px;background:var(--bg);
+    border-bottom:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  @media (max-width:700px){
+    .daytabs{justify-content:flex-start;} /* centering a scrollable row that overflows hides its own start on narrow screens */
+  }
+  .daytab{
+    flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:6px 12px;border-radius:9px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text-dim);cursor:pointer;
+    font-family:var(--font-body);font-size:.78rem;line-height:1.25;
+    white-space:nowrap;user-select:none;
+  }
+  .daytab .tn{font-family:var(--font-display);font-size:.95rem;letter-spacing:.04em;color:var(--text);}
+  .daytab .tw{font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;}
+  .daytab.travel{border-color:var(--transit);}
+  .daytab.travel .tn{color:var(--transit-text);}
+  .daytab.open{opacity:.75;}
+  .daytab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text);}
+  .daytab.active .tn, .daytab.active .tw{color:var(--accent-text);}
+  .daytab:hover{border-color:var(--accent);}
+  .day{scroll-margin-top:62px;}
+
+  .reftabs{
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+    padding:8px 24px 16px;background:var(--bg);
+  }
+  .reftab{
+    flex:none;padding:7px 14px;border-radius:9px;border:1px solid var(--accent);
+    background:#3a4157;color:var(--text);cursor:pointer;
+    font-family:var(--font-body);font-size:.85rem;font-weight:600;letter-spacing:.02em;
+  }
+  .reftab:hover{background:var(--accent);color:var(--accent-text);}
+
+  .optsection{scroll-margin-top:88px;margin:0 auto 32px;}
+  .optsection .opthead h2{font-family:var(--font-display);letter-spacing:.04em;font-size:1.6rem;margin:0 0 6px;color:var(--text);}
+  .optsection .optintro{color:var(--text-dim);font-size:.85rem;max-width:64ch;margin:0 0 16px;}
+  .optarea{font-size:1.15rem;letter-spacing:.03em;color:var(--text);margin:24px 0 8px;}
+  .optarea span{font-family:var(--font-body);font-size:.82rem;letter-spacing:0;color:var(--text-dim);margin-left:8px;}
+  .optrow{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding:10px 14px;border:1px solid var(--line);border-radius:9px;
+    background:var(--surface);margin-bottom:8px;
+  }
+  .optrow .optname{font-weight:700;}
+  .optrow .ital{font-style:italic;font-weight:400;color:var(--text-dim);}
+  .optrow .optvenue{color:var(--text-dim);font-size:.85rem;flex-basis:100%;}
+  .optrow .optnote{color:var(--ideal);font-size:.8rem;font-style:italic;flex-basis:100%;}
+  .opttag{
+    font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);
+    margin-left:auto;white-space:nowrap;
+  }
+  .opttags{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+  .opttags .opttag{margin-left:0;}
+  .opttag.need{background:var(--accent);color:var(--accent-text);}
+  @media (max-width:480px){ .opttags{margin-left:0;flex-basis:100%;justify-content:flex-start;} }
+  /* room for the site's fixed phone menu */
+  @media (max-width:768px){ body{padding-bottom:96px;} }
+</style>
 </head>
-<body class="plan-page">
+<body>
     <header class="site-header">
         <div class="header-content">
             <a href="/" class="logo">The Lock Quest Monsters</a>
@@ -256,200 +351,610 @@
         </div>
     </header>
 
-    <div class="plan-hero">
-        <h1>Spain &amp; Greece, 2027</h1>
-        <p>Valencia &rarr; Barcelona &amp; Catalonia &rarr; Berga (overnight) &rarr; Athens &rarr; Paros. 12 days, built around TERPECA Top 100 rooms we haven't played.</p>
-        <div class="plan-stats">
-            <div class="plan-stat"><span class="n">12</span><span class="l">days</span></div>
-            <div class="plan-stat"><span class="n">19</span><span class="l">rooms in the plan</span></div>
-        </div>
+<header class="top">
+  <div class="wrap">
+    <h1>Spain &amp; Greece 2027 — Day Scheduler</h1>
+    <p>Two schedules built around different flights. Pick a time for each room and the page works out finish times and flags any gap too tight for the drive to the next venue.</p>
+    <div class="planswitch" role="radiogroup" aria-label="Which schedule">
+      <span class="planopt">
+        <input type="radio" name="planChoice" id="plan_ideal" value="ideal" checked>
+        <label for="plan_ideal"><span class="t">Tuesday night out (the plan)</span><span class="d">Tue 3/30 night flight, $375, not yet booked. Miyagi's moves to Thursday morning, pending that message to Don Escape. 13 days.</span></label>
+      </span>
+      <span class="planopt">
+        <input type="radio" name="planChoice" id="plan_current" value="current">
+        <label for="plan_current"><span class="t">Friday out (the old option)</span><span class="d">Fri 3/26 flight, $429, not booked either — kept here for comparison only. Miyagi's stays on its calendar Saturday. 15 days.</span></label>
+      </span>
     </div>
-
-    <div class="container">
-
-        <div class="content-section">
-            <h2>Day by Day</h2>
-
-            <div class="day-card">
-                <div class="daynum">Day 1 &middot; Valencia</div>
-                <h3>Arrive, rest</h3>
-                <p class="transit">Long-haul flight in. No rooms &mdash; jet lag buffer.</p>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 2 &middot; Valencia</div>
-                <h3>Night of the Meteor &middot; The Hairdressing &middot; Mr. Miyagi's Tea Shop</h3>
-                <p class="transit">All three venues are in Valencia proper &mdash; short taxi hops, no driving.</p>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/night-of-the-meteor.jpg" alt="Night of the Meteor"><a class="rlink" href="https://morty.app/location/escapelab-valencia/valencia" target="_blank" rel="noopener">Night of the Meteor</a> &mdash; Escape Lab (Mad Mansion), 120 min <span class="rank-tag">TERPECA #50</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/the-hairdressing.jpg" alt="The Hairdressing"><a class="rlink" href="https://morty.app/attraction/36988" target="_blank" rel="noopener">The Hairdressing</a> &mdash; The X-Door, 90 min <span class="rank-tag">TERPECA #83</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/mr-miyagis-tea-shop.jpg" alt="Mr. Miyagi's Tea Shop">Mr. Miyagi's Tea Shop &mdash; Don Escape, 90 min <span class="rank-tag">TERPECA #85</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 3 &middot; Valencia &rarr; Barcelona area</div>
-                <h3>Londium &middot; Outline</h3>
-                <p class="transit">~350km / ~3.5&ndash;4hr direct drive, then short hops to each venue that evening.</p>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/londium.jpg" alt="Londium">Londium &mdash; Saga Escape Rooms, Montcada i Reixac, 80 min <span class="rank-tag">TERPECA #12</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/outline.jpg" alt="Outline">Outline &mdash; Outline Escape Room, Cornell&agrave; de Llobregat, 120 min <span class="rank-tag">TERPECA #88</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 4 &middot; Barcelona area</div>
-                <h3>Abduction 6: Turtles &middot; Intracorpus &middot; NightShift</h3>
-                <p class="transit">Badalona &rarr; Terrassa &rarr; Sabadell, all short hops within the metro area.</p>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/abduction-6-turtles.jpg" alt="Abduction 6: Turtles">Abduction 6: Turtles &mdash; Abduction, Badalona, 90 min <span class="rank-tag">TERPECA #34</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/intracorpus.jpg" alt="Intracorpus">Intracorpus &mdash; Vortex Escapes, Terrassa, 120 min <span class="rank-tag">TERPECA #20</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/nightshift.jpg" alt="NightShift">NightShift &mdash; CruPont Legacy, Sabadell, 120 min <span class="rank-tag">TERPECA #81</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 5 &middot; Sant Fruit&oacute;s de Bages &rarr; Berga</div>
-                <h3>Doll's Island &middot; Krugger's Secret (overnight)</h3>
-                <p class="transit">Krugger's Secret is a 6-hour overnight experience with accommodation included &mdash; separate small bag for the overnight.</p>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/dolls-island.jpg" alt="Doll's Island">Doll's Island &mdash; Cindy Box, 90 min <span class="rank-tag">TERPECA #45</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/kruggers-secret.jpg" alt="Krugger's Secret"><a class="rlink" href="https://www.insomniacorp.com/reserves" target="_blank" rel="noopener">Krugger's Secret</a> &mdash; Insomnia Corp, 360 min + overnight, &euro;195pp <span class="rank-tag">TERPECA #6</span> <span class="rank-tag warn">Booking not open yet</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 6 &middot; Berga &rarr; Barcelona &rarr; Athens</div>
-                <h3>Travel day</h3>
-                <p class="transit">Checkout from Berga, drive ~84km to Barcelona, drop the rental car, fly to Athens.</p>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 7 &middot; Acharnes</div>
-                <h3>Crystal Lake &middot; Hostel</h3>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/crystal-lake.jpg" alt="Crystal Lake">Crystal Lake &mdash; Horror Productions, 130 min <span class="rank-tag">TERPECA #57</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/hostel.jpg" alt="Hostel"><a class="rlink" href="https://neverland-escape.gr/en/escape-room/hostel-eng/" target="_blank" rel="noopener">Hostel</a> &mdash; Neverland, 130 min <span class="rank-tag">TERPECA #70</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 8 &middot; Acharnes &amp; Pefki</div>
-                <h3>Cocaina &middot; Maestro &middot; Evil Inside</h3>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/cocaina.jpg" alt="Cocaina"><a class="rlink" href="https://verone.gr/en/cocaina-escape-room" target="_blank" rel="noopener">Cocaina</a> &mdash; Verone, 130 min <span class="rank-tag">TERPECA #71</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/maestro.jpg" alt="Maestro"><a class="rlink" href="https://www.horrorproductions.gr/en/maestro" target="_blank" rel="noopener">Maestro</a> &mdash; Horror Productions, Pefki, 130 min <span class="rank-tag">TERPECA #11</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/evil-inside.jpg" alt="Evil Inside"><a class="rlink" href="https://morty.app/attraction/51551/evil-inside" target="_blank" rel="noopener">Evil Inside</a> &mdash; Bloodlines Escape Room, 120 min <span class="rank-tag">TERPECA #65</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 9 &middot; Acharnes</div>
-                <h3>Evil Dead &middot; Warrens House</h3>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/evil-dead.jpg" alt="Evil Dead"><a class="rlink" href="https://fortisfortunaadiuvat.gr/en/evil-dead-eng/" target="_blank" rel="noopener">Evil Dead</a> &mdash; Fortis Fortuna Adiuvat, 120 min <span class="rank-tag">TERPECA #10</span> <span class="rank-tag warn">3-player min</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/warrens-house.jpg" alt="Warrens House"><a class="rlink" href="https://www.escapeall.gr/en/EscapeRoom/Details/warrens-house" target="_blank" rel="noopener">Warrens House</a> &mdash; Darkon D&amp;T, 120 min <span class="rank-tag">TERPECA #36</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 10 &middot; Nea Ionia, Dafni, Ilioupoli &amp; Akadimia Platonos</div>
-                <h3>House on the Hill &middot; Obsessed &middot; Trick 'r Treat &middot; Dementia &middot; Houdini: The Dark Truth</h3>
-                <p class="transit">Four different neighborhoods, ~330 min of booked gameplay. Dementia shares a stop with Trick 'r Treat, no added travel. Houdini is a ~4km add from the Dafni stop.</p>
-                <ul>
-                    <li><img class="room-thumb" src="photos/2027plan/house-on-the-hill.jpg" alt="House on the Hill"><a class="rlink" href="https://www.lockhill.gr/the-house-on-the-hill.html" target="_blank" rel="noopener">House on the Hill</a> &mdash; Lockhill, Nea Ionia, 120 min <span class="rank-tag">TERPECA #3</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/obsessed.jpg" alt="Obsessed"><a class="rlink" href="https://www.escapeall.gr/en/EscapeRoom/Details/obsessed" target="_blank" rel="noopener">Obsessed</a> &mdash; Dark Riddles, Dafni, 110 min <span class="rank-tag">TERPECA #38</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/houdini-the-dark-truth.jpg" alt="Houdini: The Dark Truth">Houdini: The Dark Truth &mdash; No Exit, Ilioupoli, 90 min <span class="rank-tag">TERPECA #98</span> <span class="rank-tag warn">3-player min</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/trick-r-treat.jpg" alt="Trick 'r Treat"><a class="rlink" href="https://www.escapeall.gr/en/EscapeRoom/Details/trick-or-treat" target="_blank" rel="noopener">Trick 'r Treat</a> &mdash; Freaky Minds Horror Live Games 2, Akadimia Platonos, 150 min <span class="rank-tag new">Not yet on TERPECA</span></li>
-                    <li><img class="room-thumb" src="photos/2027plan/dementia.jpg" alt="Dementia"><a class="rlink" href="https://www.escapeall.gr/en/EscapeRoom/Details/dementia" target="_blank" rel="noopener">Dementia</a> &mdash; Insane Escape Room, Kolonos, 130 min <span class="rank-tag">TERPECA #61</span> <span class="rank-tag warn">3-player min</span></li>
-                </ul>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 11 &middot; Paros</div>
-                <h3>Day trip</h3>
-                <p class="transit">Fly Athens &harr; Paros, ~40&ndash;50 min each way.</p>
-            </div>
-
-            <div class="day-card">
-                <div class="daynum">Day 12</div>
-                <h3>Fly home</h3>
-            </div>
-        </div>
-
-        <div class="content-section">
-            <h2>Route, in Order</h2>
-            <div class="route-wrap">
-            <table class="route-table">
-                <thead>
-                    <tr><th>Leg</th><th>Rooms there</th><th>Distance</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Home &rarr; Valencia</td><td>&mdash;</td><td>Flight</td></tr>
-                    <tr><td>Valencia (in-city)</td><td>Night of the Meteor, The Hairdressing, Mr. Miyagi's Tea Shop</td><td class="est">Taxi hops</td></tr>
-                    <tr><td>Valencia &rarr; Montc&agrave;da i Reixac</td><td>Londium</td><td>~350km / 3.5&ndash;4hr</td></tr>
-                    <tr><td>Montc&agrave;da &rarr; Cornell&agrave; de Llobregat</td><td>Outline</td><td class="est">~20km (est.)</td></tr>
-                    <tr><td>Barcelona &rarr; Badalona</td><td>Abduction 6: Turtles</td><td class="est">~15km (est.)</td></tr>
-                    <tr><td>Badalona &rarr; Terrassa</td><td>Intracorpus</td><td class="est">~35km (est.)</td></tr>
-                    <tr><td>Terrassa &rarr; Sabadell</td><td>NightShift</td><td class="est">~15km (est.)</td></tr>
-                    <tr><td>Sabadell &rarr; Sant Fruit&oacute;s de Bages</td><td>Doll's Island</td><td class="est">~40km (est.)</td></tr>
-                    <tr><td>Sant Fruit&oacute;s &rarr; Berga</td><td>Krugger's Secret</td><td class="est">~30km (est.)</td></tr>
-                    <tr><td>Berga &rarr; Barcelona</td><td>&mdash;</td><td>~84km</td></tr>
-                    <tr><td>Barcelona &rarr; Athens</td><td>&mdash;</td><td>~1,900km (flight)</td></tr>
-                    <tr><td>Athens &rarr; Acharnes</td><td>Crystal Lake, Hostel, Cocaina, Evil Dead, Warrens House</td><td class="est">~15km (est.)</td></tr>
-                    <tr><td>Acharnes &rarr; Pefki</td><td>Maestro, Evil Inside</td><td class="est">~10km (est.)</td></tr>
-                    <tr><td>Athens &rarr; Nea Ionia</td><td>House on the Hill</td><td class="est">~10km (est.)</td></tr>
-                    <tr><td>Nea Ionia &rarr; Dafni</td><td>Obsessed</td><td class="est">~13km (est.)</td></tr>
-                    <tr><td>Dafni &rarr; Ilioupoli</td><td>Houdini: The Dark Truth</td><td class="est">~4km (est.)</td></tr>
-                    <tr><td>Ilioupoli &rarr; Akadimia Platonos</td><td>Trick 'r Treat, Dementia</td><td class="est">~12km (est.)</td></tr>
-                    <tr><td>Athens &rarr; Paros</td><td>&mdash;</td><td>~146km (flight)</td></tr>
-                    <tr><td>Athens &rarr; Home</td><td>&mdash;</td><td>Flight</td></tr>
-                </tbody>
-            </table>
-            </div>
-        </div>
-
-        <div class="content-section">
-            <h2>Didn't Make the Cut</h2>
-            <p>Top 100 rooms in range that aren't in the 12 days above, and why.</p>
-
-            <div class="cut-card">
-                <img class="room-thumb-lg" src="photos/2027plan/28-days-later.jpg" alt="28 Days Later">
-                <span class="name"><a class="rlink" href="https://vansa-escape.gr/en/28-days-later/" target="_blank" rel="noopener">28 Days Later</a></span> <span class="rank-tag">TERPECA #29</span>
-                <p class="why">Vansa Escape Rooms, Athens</p>
-                <p class="status">Isolated in Ano Liosia, away from the rest of the Athens cluster &mdash; would cost its own dedicated day.</p>
-            </div>
-            <div class="cut-card">
-                <span class="name"><a class="rlink" href="https://www.the-escapers.com/escape-game/barcelone/arcanum/la-posesion" target="_blank" rel="noopener">The Possession</a></span> <span class="rank-tag">TERPECA #95</span>
-                <p class="why">Fear Factory Experience, Sant Sadurn&iacute; d'Anoia, Spain</p>
-                <p class="status">Cutting this is what let two Barcelona-area days merge into one.</p>
-            </div>
-            <div class="cut-card">
-                <span class="name"><a class="rlink" href="https://morty.app/attraction/62833/seccion-esoterica-el-exocirsta-the-exorcist" target="_blank" rel="noopener">Exorcist</a></span> <span class="rank-tag">Finalist #131</span>
-                <p class="why">Terror Stories</p>
-                <p class="status">Technically free to add, but would make one evening a three-room, three-direction night.</p>
-            </div>
-            <div class="cut-card">
-                <span class="name"><a class="rlink" href="https://lockholic.gr/en/?p=275" target="_blank" rel="noopener">Sinister</a></span> <span class="rank-tag">Finalist #266</span>
-                <p class="why">Lockholic</p>
-                <p class="status">Lowest-ranked room in range; cut first.</p>
-            </div>
-            <div class="cut-card">
-                <span class="name">Secret of Jaipur</span> <span class="rank-tag">TERPECA #90</span>
-                <p class="why">Kadabra Escape, Matar&oacute;, Spain</p>
-                <p class="status">3-player minimum, no 2-player booking option.</p>
-            </div>
-            <div class="cut-card">
-                <span class="name">The Nun</span> <span class="rank-tag">TERPECA #74</span>
-                <p class="why">Vansa Escape Rooms, Peristeri, Athens</p>
-                <p class="status">3-player minimum, and would cost a new stop (~8km from the Day 10 cluster) on top of that.</p>
-            </div>
-        </div>
-
+    <div class="stats" id="stats"></div>
+    <div class="legend">
+      <span><i class="dot ok"></i> comfortable gap</span>
+      <span><i class="dot warn"></i> tight / check it</span>
+      <span><i class="dot accent"></i> confirmed time</span>
+      <span><i class="dot ideal"></i> needs a call first</span>
+      <span><i class="dot transit"></i> blue-bordered tab = travel day</span>
     </div>
+  </div>
+</header>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="mobile-nav">
+<nav class="daytabs" id="daytabs" aria-label="Jump to day"></nav>
+<nav class="reftabs" id="reftabs" aria-label="Browse more options">
+  <button class="reftab" data-target="spain-options" type="button">+ Spain options</button>
+  <button class="reftab" data-target="athens-options" type="button">+ Athens options</button>
+</nav>
+<main class="wrap" id="main"></main>
+
+<section class="wrap optsection" id="spain-options">
+  <div class="opthead"><h2>Spain: rooms to swap in</h2></div>
+  <p class="optintro">Unplayed rooms around Valencia and Barcelona from the 2026 TERPECA rankings and nominees, plus Oded’s list, grouped by area. Hours and prices still need checking for each one.</p>
+  <h3 class="optarea">On the way to Berga <span>Between Day 4’s rooms and Krugger’s Secret</span></h3>
+  <div class="optrow"><span class="optname">Doll’s Island</span><span class="opttags"><span class="opttag">TERPECA #45</span></span><div class="optvenue">Cindy Box, Sant Fruitós de Bages</div><div class="optnote">About 30 minutes from Intracorpus and 33 from Berga, so it could take NightShift’s place on Friday, April 2. 90 min.</div></div>
+  <div class="optrow"><span class="optname">The House [La Casa]</span><span class="opttags"><span class="opttag">TERPECA #162</span></span><div class="optvenue">Insomnia Corporation, Berga</div><div class="optnote">Same company and town as Krugger’s Secret.</div></div>
+  <div class="optrow"><span class="optname">Josep Fontcalda House Museum</span><span class="opttags"><span class="opttag">TERPECA #163</span></span><div class="optvenue">1801, Tona</div></div>
+  <div class="optrow"><span class="optname">Inmortum 2</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Hostal 83, Gironella</div></div>
+  <h3 class="optarea">Terrassa &amp; Sabadell <span>Same area as Intracorpus and NightShift</span></h3>
+  <div class="optrow"><span class="optname">Gaya</span><span class="opttags"><span class="opttag">TERPECA #218</span></span><div class="optvenue">Mindblow, Sabadell</div></div>
+  <div class="optrow"><span class="optname">Project Omega</span><span class="opttags"><span class="opttag">TERPECA #308</span></span><div class="optvenue">Proyecto Omega, Terrassa</div></div>
+  <div class="optrow"><span class="optname">One-eyed Willy</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Saga, Sabadell</div><div class="optnote">Same company as Londium.</div></div>
+  <h3 class="optarea">Badalona &amp; Mataró <span>Coast north of Barcelona, same side as Abduction 6</span></h3>
+  <div class="optrow"><span class="optname">The Secret of Jaipur</span><span class="opttags"><span class="opttag">TERPECA #90</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Kadabra, Mataró</div></div>
+  <div class="optrow"><span class="optname">Poison</span><span class="opttags"><span class="opttag">TERPECA #172</span><span class="opttag">Oded #32</span></span><div class="optvenue">Kadabra, Mataró</div><div class="optnote">Same venue as The Secret of Jaipur.</div></div>
+  <div class="optrow"><span class="optname">High School</span><span class="opttags"><span class="opttag">TERPECA #261</span><span class="opttag">Oded #38</span></span><div class="optvenue">Unreal, Mataró</div></div>
+  <div class="optrow"><span class="optname">Abduction 4: Enterprises</span><span class="opttags"><span class="opttag">TERPECA #404</span><span class="opttag">Oded #25</span></span><div class="optvenue">Abduction, Badalona</div><div class="optnote">Same company as Abduction 6.</div></div>
+  <h3 class="optarea">Barcelona and next door</h3>
+  <div class="optrow"><span class="optname">Outline</span><span class="opttags"><span class="opttag">TERPECA #88</span></span><div class="optvenue">Cornellà de Llobregat</div><div class="optnote">In an earlier version of the plan, then taken out.</div></div>
+  <div class="optrow"><span class="optname">Dark City</span><span class="opttags"><span class="opttag">TERPECA #122</span><span class="opttag">Oded #15</span></span><div class="optvenue">Obscura Experiences</div></div>
+  <div class="optrow"><span class="optname">Exorcist</span><span class="opttags"><span class="opttag">TERPECA #131</span><span class="opttag">Oded #19</span></span><div class="optvenue">Terror Stories</div><div class="optnote">Same company as the two Essay rooms.</div></div>
+  <div class="optrow"><span class="optname">Sweeney Todd</span><span class="opttags"><span class="opttag">TERPECA #184</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div>
+  <div class="optrow"><span class="optname">Exodus</span><span class="opttags"><span class="opttag">TERPECA #186</span><span class="opttag">Oded #22</span></span><div class="optvenue">Elements</div><div class="optnote">Same company as Katrina.</div></div>
+  <div class="optrow"><span class="optname">District 111</span><span class="opttags"><span class="opttag">TERPECA #206</span><span class="opttag">Oded #27</span></span><div class="optvenue">Unreal</div></div>
+  <div class="optrow"><span class="optname">The Brewery</span><span class="opttags"><span class="opttag">TERPECA #230</span></span><div class="optvenue">Enigmik</div></div>
+  <div class="optrow"><span class="optname">Whitechapel: Charlotte’s History</span><span class="opttags"><span class="opttag">TERPECA #234</span></span><div class="optvenue">Whitechapel</div></div>
+  <div class="optrow"><span class="optname">Malum</span><span class="opttags"><span class="opttag">TERPECA #247</span></span><div class="optvenue">L’Hospitalet de Llobregat</div></div>
+  <div class="optrow"><span class="optname">11S</span><span class="opttags"><span class="opttag">TERPECA #250</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div>
+  <div class="optrow"><span class="optname">Achijira</span><span class="opttags"><span class="opttag">TERPECA #342</span></span><div class="optvenue">Red Dopamine</div></div>
+  <div class="optrow"><span class="optname">The Bar</span><span class="opttags"><span class="opttag">TERPECA #394</span></span><div class="optvenue">Unreal</div></div>
+  <div class="optrow"><span class="optname">Nakatomi Plaza</span><span class="opttags"><span class="opttag">TERPECA #409</span></span><div class="optvenue">Unreal</div></div>
+  <div class="optrow"><span class="optname">Tomb Hunter: Akasha’s Legend</span><span class="opttags"><span class="opttag">TERPECA #423</span></span><div class="optvenue">Escape Barcelona, Santa Coloma de Gramenet</div></div>
+  <div class="optrow"><span class="optname">Catacombs</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #29</span></span><div class="optvenue">Golden Pop</div></div>
+  <div class="optrow"><span class="optname">Mysteries of Kemet</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Elements, Esplugues de Llobregat</div></div>
+  <div class="optrow"><span class="optname">The Mine</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Unreal, L’Hospitalet de Llobregat</div></div>
+  <div class="optrow"><span class="optname">Slasher Party</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Open Mind</div></div>
+  <div class="optrow"><span class="optname">The Wonders of Agrabah</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Unreal</div></div>
+  <div class="optrow"><span class="optname">Ulysses Spaceship</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Maximum Escape</div></div>
+  <h3 class="optarea">Wine country west of Barcelona</h3>
+  <div class="optrow"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #95</span></span><div class="optvenue">Fear Factory Experience, Sant Sadurní d’Anoia</div><div class="optnote">Not related to the Athens room with the same name.</div></div>
+  <div class="optrow"><span class="optname">Cellular Odyssey</span><span class="opttags"><span class="opttag">TERPECA #352</span></span><div class="optvenue">Can Bruna, Vilafranca del Penedès</div></div>
+  <h3 class="optarea">Valencia &amp; Castellón</h3>
+  <div class="optrow"><span class="optname">The House Without Eyes</span><span class="opttags"><span class="opttag">TERPECA #191</span></span><div class="optvenue">Mr Wolley, Castellón</div><div class="optnote">About an hour north of Valencia.</div></div>
+  <div class="optrow"><span class="optname">Perfect Shot in Buddha’s Garden</span><span class="opttags"><span class="opttag">TERPECA #306</span></span><div class="optvenue">Factoría, Valencia</div></div>
+  <h3 class="optarea">Neighborhood still to be checked</h3>
+  <div class="optrow"><span class="optname">Tao Room Escape: Japanese Massage Center</span><span class="opttags"><span class="opttag">Oded #18</span></span></div>
+  <div class="optrow"><span class="optname">Texas Massacre</span><span class="opttags"><span class="opttag">Oded #23</span></span></div>
+  <div class="optrow"><span class="optname">Remigio VS Trump</span><span class="opttags"><span class="opttag">Oded #24</span></span></div>
+  <div class="optrow"><span class="optname">Chapter 2: Diamond of Souls</span><span class="opttags"><span class="opttag">Oded #26</span></span></div>
+  <div class="optrow"><span class="optname">Cursed Expedition</span><span class="opttags"><span class="opttag">Oded #28</span></span></div>
+  <div class="optrow"><span class="optname">Roomions</span><span class="opttags"><span class="opttag">Oded #30</span></span></div>
+  <div class="optrow"><span class="optname">Cryogenic</span><span class="opttags"><span class="opttag">Oded #33</span></span></div>
+  <div class="optrow"><span class="optname">Velatoria Escape Experience</span><span class="opttags"><span class="opttag">Oded #36</span></span></div>
+</section>
+
+<section class="wrap optsection" id="athens-options">
+  <div class="opthead"><h2>Athens: rooms to swap in</h2></div>
+  <p class="optintro">Unplayed rooms from the 2026 TERPECA rankings and nominees, plus Oded’s lists, grouped by neighborhood. Closed rooms are left out. Hours and prices still need checking for each one.</p>
+  <h3 class="optarea">Nea Ionia &amp; Iraklio <span>Same area as Day 6</span></h3>
+  <div class="optrow"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #177</span><span class="opttag">Oded #46</span></span><div class="optvenue">Stay Alive</div><div class="optnote">Five minutes from House on the Hill. First backup if that one can’t be booked. Works for two. 100 min.</div></div>
+  <div class="optrow"><span class="optname">The Mine Box</span><span class="opttags"><span class="opttag">Oded #23</span></span><div class="optvenue">The Box</div></div>
+  <div class="optrow"><span class="optname">The School of the Burning Souls</span><span class="opttags"><span class="opttag">TERPECA #365</span><span class="opttag">Oded #43</span></span><div class="optvenue">LockDown</div></div>
+  <div class="optrow"><span class="optname">Anneliese</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Panic Button</div></div>
+  <h3 class="optarea">Acharnes &amp; Ano Liosia <span>Same area as Days 7 and 8</span></h3>
+  <div class="optrow"><span class="optname">28 Days Later</span><span class="opttags"><span class="opttag">TERPECA #29</span><span class="opttag">Oded #13</span></span><div class="optvenue">Vansa 4, Ano Liosia</div><div class="optnote">Far from central and southern Athens, but 5 to 9 minutes’ drive from the Acharnes rooms. It would have to replace a Monday or Tuesday room. 130 min.</div></div>
+  <div class="optrow"><span class="optname">Amnesia 2</span><span class="opttags"><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Same building as Hostel and Jeffrey Dahmer. 130 min.</div></div>
+  <div class="optrow"><span class="optname">Metanoia</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Same building as Hostel and Jeffrey Dahmer. 110 min.</div></div>
+  <div class="optrow"><span class="optname">Amnesia</span><span class="opttags"><span class="opttag">TERPECA #233</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Not on Neverland’s current room list, which shows only Amnesia 2.</div></div>
+  <div class="optrow"><span class="optname">Amen</span><span class="opttags"><span class="opttag">TERPECA #192</span><span class="opttag">Oded #44</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland, Agioi Anargyroi</div><div class="optnote">A different Neverland address from Hostel. 110 min.</div></div>
+  <h3 class="optarea">Peristeri &amp; Egaleo <span>Same area as Antique on Day 10</span></h3>
+  <div class="optrow"><span class="optname">The Nun</span><span class="opttags"><span class="opttag">TERPECA #74</span><span class="opttag">Oded #32</span><span class="opttag need">3+ players</span></span><div class="optvenue">Vansa, Peristeri</div><div class="optnote">Highest-ranked room left in Athens after 28 Days Later.</div></div>
+  <div class="optrow"><span class="optname">The Grudge</span><span class="opttags"><span class="opttag">TERPECA #211</span><span class="opttag">Oded #26</span></span><div class="optvenue">1Way, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Stigmata</span><span class="opttags"><span class="opttag">TERPECA #226</span><span class="opttag">Oded #25</span></span><div class="optvenue">Dark Maze, Egaleo</div></div>
+  <div class="optrow"><span class="optname">Lunacy</span><span class="opttags"><span class="opttag">TERPECA #227</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Horrorville, Egaleo</div></div>
+  <div class="optrow"><span class="optname">03:15</span><span class="opttags"><span class="opttag">TERPECA #252</span></span><div class="optvenue">Insanity, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Lethal Decision 2: Hell Awaits</span><span class="opttags"><span class="opttag">TERPECA #265</span></span><div class="optvenue">EscapeClue, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Lethal Decision</span><span class="opttags"><span class="opttag">TERPECA #319</span></span><div class="optvenue">EscapeClue, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Sherlock Maze 2</span><span class="opttags"><span class="opttag">TERPECA #345</span><span class="opttag">Oded #42</span></span><div class="optvenue">Sherlocked Homes, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Cryogenesis: The Experiment Phase 1</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Run Productions, Peristeri</div></div>
+  <div class="optrow"><span class="optname">Ninja Turtles</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Mastermind, Peristeri</div></div>
+  <h3 class="optarea">Central Athens <span>Same area as Day 11</span></h3>
+  <div class="optrow"><span class="optname">Sinister</span><span class="opttags"><span class="opttag">TERPECA #266</span></span><div class="optvenue">Lockholic</div></div>
+  <div class="optrow"><span class="optname">Deadlock: The Brother’s Redemption</span><span class="opttags"><span class="opttag">Oded #27</span></span></div>
+  <div class="optrow"><span class="optname">A Cheap Ticket</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
+  <div class="optrow"><span class="optname">Sociopath</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #48</span></span><div class="optvenue">Blind Alley</div></div>
+  <div class="optrow"><span class="optname">Cosmos 05: Death in Space</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Escapepolis Gazi</div></div>
+  <h3 class="optarea">Kallithea &amp; Moschato <span>Same area as Days 9, 10 and 12</span></h3>
+  <div class="optrow"><span class="optname">Woman in Black</span><span class="opttags"><span class="opttag">TERPECA #273</span><span class="opttag">Oded #11</span><span class="opttag need">3+ players</span></span><div class="optvenue">Coven</div><div class="optnote">Same building as Grithin Gifford. 100 min.</div></div>
+  <div class="optrow"><span class="optname">Black Phone</span><span class="opttags"><span class="opttag">TERPECA #157</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Idrigo</div></div>
+  <div class="optrow"><span class="optname">Whistleblower</span><span class="opttags"><span class="opttag">TERPECA #224</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Brain On</div></div>
+  <div class="optrow"><span class="optname">The Sacrifice</span><span class="opttags"><span class="opttag">TERPECA #197</span><span class="opttag">Oded #24</span></span><div class="optvenue">Disappear, Moschato</div></div>
+  <div class="optrow"><span class="optname">Monika’s Diary</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Ban Bang Theory</div></div>
+  <h3 class="optarea">Agios Dimitrios <span>Same area as Evil Inside on Day 9</span></h3>
+  <div class="optrow"><span class="optname">The Last of Us</span><span class="opttags"><span class="opttag">TERPECA #176</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Mystic Corporation</div></div>
+  <div class="optrow"><span class="optname">The Litchver Woodland</span><span class="opttags"><span class="opttag">TERPECA #385</span></span><div class="optvenue">Ban Bang Theory</div></div>
+  <h3 class="optarea">Chalandri &amp; Galatsi <span>Northeast, away from the planned days</span></h3>
+  <div class="optrow"><span class="optname">The Crypt: Fallen Sky</span><span class="opttags"><span class="opttag">TERPECA #129</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Escapepolis Spectroom, Chalandri</div></div>
+  <div class="optrow"><span class="optname">The Butcher</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #38</span></span><div class="optvenue">Escapepolis Galatsi</div></div>
+  <h3 class="optarea">Neighborhood still to be checked</h3>
+  <div class="optrow"><span class="optname">Houdini: The Dark Truth</span><span class="opttags"><span class="opttag">TERPECA #98</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">No Exit, in Ilioupoli or Neos Kosmos</div><div class="optnote">Cut earlier to bring a five-game day down to three.</div></div>
+  <div class="optrow"><span class="optname">The Maid</span><span class="opttags"><span class="opttag">TERPECA #120</span><span class="opttag">Oded #39</span></span><div class="optvenue">Vansa</div></div>
+  <div class="optrow"><span class="optname">Der Solist</span><span class="opttags"><span class="opttag">TERPECA #123</span></span><div class="optvenue">Paranoid Guys</div></div>
+  <div class="optrow"><span class="optname">Soviet Sleep Experiment</span><span class="opttags"><span class="opttag">TERPECA #139</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Secret Code Company</div></div>
+  <div class="optrow"><span class="optname">Zoe: Luna’s Revenge</span><span class="opttags"><span class="opttag">TERPECA #182</span><span class="opttag">Oded #19</span></span><div class="optvenue">XII Divisions</div></div>
+  <div class="optrow"><span class="optname">Secret Novel</span><span class="opttags"><span class="opttag">TERPECA #194</span></span><div class="optvenue">No Hope</div></div>
+  <div class="optrow"><span class="optname">Wrong Turn</span><span class="opttags"><span class="opttag">TERPECA #236</span></span><div class="optvenue">Fear Factor</div></div>
+  <div class="optrow"><span class="optname">Mystic Project</span><span class="opttags"><span class="opttag">TERPECA #284</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Mystic Corporation</div></div>
+  <div class="optrow"><span class="optname">Death Row</span><span class="opttags"><span class="opttag">TERPECA #300</span><span class="opttag">Oded #36</span></span><div class="optvenue">No Exit, in Ilioupoli or Neos Kosmos</div></div>
+  <div class="optrow"><span class="optname">Manifesto</span><span class="opttags"><span class="opttag">TERPECA #331</span></span><div class="optvenue">Dark Vision Project</div></div>
+  <div class="optrow"><span class="optname">Truth or Dare</span><span class="opttags"><span class="opttag">TERPECA #370</span></span><div class="optvenue">Clock</div></div>
+  <div class="optrow"><span class="optname">Experimentum X</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #29</span></span><div class="optvenue">Trapped</div></div>
+  <div class="optrow"><span class="optname">The Curse of La Llorona</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Vansa</div></div>
+  <div class="optrow"><span class="optname">Omerta</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Last Wish</div></div>
+  <div class="optrow"><span class="optname">Día de los Muertos</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Mystery Lab &amp; Paradox Project</div></div>
+  <div class="optrow"><span class="optname">The Painting</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Dark Sense</div></div>
+  <div class="optrow"><span class="optname">Dark Mirror</span><span class="opttags"><span class="opttag">Oded #28</span></span></div>
+  <div class="optrow"><span class="optname">Frankenstein’s Legacy</span><span class="opttags"><span class="opttag">Oded #31</span></span></div>
+  <div class="optrow"><span class="optname">Age of Dawn</span><span class="opttags"><span class="opttag">Oded #35</span></span></div>
+  <div class="optrow"><span class="optname">Escape the Car (Killer Edition)</span><span class="opttags"><span class="opttag">Oded #37</span></span></div>
+  <div class="optrow"><span class="optname">The E.N.D. Project</span><span class="opttags"><span class="opttag">Oded #41</span></span></div>
+  <div class="optrow"><span class="optname">H-Ice-T Tiki</span><span class="opttags"><span class="opttag">Oded #45</span></span></div>
+  <div class="optrow"><span class="optname">Pandemonium</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
+  <div class="optrow"><span class="optname">You Are Next</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
+</section>
+
+<script type="module">
+const fmt = m => {
+  m = ((m % 1440) + 1440) % 1440;
+  let h = Math.floor(m/60), mm = m%60, ap = h>=12?'PM':'AM', h12 = h%12===0?12:h%12;
+  return `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
+};
+const dur = (mins) => mins>=60 ? `${Math.floor(mins/60)}h${mins%60?(' '+mins%60+'m'):''}` : `${mins}m`;
+
+// Shared room facts, reused by both plans so a confirmed slot list or a flag never has to be re-typed.
+const ROOMS = {
+  meteor:      { name:'Night of the Meteor', venue:'Escape Lab (Mad Mansion)', rank:'TERPECA #50', duration:120,
+                 slots:[600,780,960,1140], img:'photos/2027plan/night-of-the-meteor.png' },
+  hairdressing:{ name:'The Hairdressing', venue:'The X-Door, Valencia', rank:'TERPECA #83', duration:90,
+                 slots:[615,750,885,1020,1155,1295], img:'photos/2027plan/the-hairdressing.jpg',
+                 note:'Back in — it was only cut to keep Day 1 light right after the old Friday flight, which no longer applies. Live English-game calendar checked for Wed Mar 31, 2027: all six slots shown above are open. 2–6 players, €60pp for two.' },
+  essay2:      { name:'Essay 2: Psychophony', venue:'Terror Stories (Experiencity), Riba-roja de Túria', rank:'TERPECA #105 · Oded #17', duration:100,
+                 slots:[1020,1140,1260,1380], img:'photos/2027plan/essay-2-psychophony.webp',
+                 note:'Same company as Barcelona’s Exorcist/Exorcista. Live-checked Wed Mar 31 and Thu Apr 1, 2027 — evening/night only (17:00–23:00) both days, no morning slots exist at all. 2–7 players, 16+.' },
+  essay1:      { name:'Essay 1: Paranoia', venue:'Terror Stories (Experiencity), Riba-roja de Túria', rank:'TERPECA #152 · Oded #37', duration:90,
+                 slots:[1035,1155,1275,1395], img:'photos/2027plan/essay-1-paranoia.jpg',
+                 note:'Same venue as Essay 2 — no travel between them. Live-checked the same way: evening/night only (17:15–23:15), no morning slots. 2–7 players, 16+.' },
+  charon:      { name:'Charon [Caronte]', venue:'Evil House Escape Room (Terror Stories), Valencia', rank:'Oded #31', duration:90,
+                 slots:[900,1020,1140], img:'photos/2027plan/charon-caronte.jpg',
+                 note:'Recommended by Oded. Terror Stories again, at a third address (Calle Ingeniero José Sirera) rather than the Essay rooms’ Riba-roja de Túria venue. Open at 15:00, 17:00 and 19:00 on both Wed Mar 31 and Thu Apr 1, 2027. 2–6 players.' },
+  miyagiSat:   { name:"Mr. Miyagi's Tea Shop", venue:'Don Escape', rank:'TERPECA #85', duration:90,
+                 slots:[600,735,870,1005,1140,1275], img:'photos/2027plan/mr-miyagis-tea-shop.jpg',
+                 note:'English game only runs Sat/Sun/Mon on the calendar — Saturday qualifies.' },
+  miyagiThu:   { name:"Mr. Miyagi's Tea Shop", venue:'Don Escape', rank:'TERPECA #85', duration:90,
+                 slots:[600,735,870,1005,1140,1275], defaultSlot:960, img:'photos/2027plan/mr-miyagis-tea-shop.jpg',
+                 note:'Their own site invites this: "If you’d like a different day or time, please contact us to check the game master’s availability." Treating it as flexible — pick any time below, then confirm it by message before locking the day in.' },
+  londium:     { name:'Londium', venue:'Saga Escape Rooms, Montcada i Reixac', rank:'TERPECA #12', duration:80,
+                 slots:[600,840,960,1080,1200,1320,1439], img:'photos/2027plan/londium.jpg', note:'7 of 8 slots open.' },
+  abduction:   { name:'Abduction 6: Turtles', venue:'Abduction, Badalona', rank:'TERPECA #34', duration:90,
+                 slots:[600,720,840,960,1080,1200,1320], defaultSlot:600, img:'photos/2027plan/abduction-6-turtles.png' },
+  intracorpus: { name:'Intracorpus', venue:'Vortex Escapes, Terrassa', rank:'TERPECA #20', duration:120,
+                 slots:[600,750,900,1050,1200,1350], defaultSlot:750, img:'photos/2027plan/intracorpus.png' },
+  nightshift:  { name:'NightShift', venue:'CruPont Legacy, Sabadell', rank:'TERPECA #81', duration:120,
+                 slots:[600,760,930,1090,1250,1410], img:'photos/2027plan/nightshift.jpg', note:'Last slot (23:30) adds a €25/group surcharge.' },
+  dolls:       { name:"Doll's Island", venue:'Cindy Escape Box', rank:'TERPECA #45', duration:90,
+                 slots:null, hint:960, img:'photos/2027plan/dolls-island.png', note:'No confirmed slot list — Tuesday/Wednesday are both normal operating days, so this should just need a call.' },
+  krugger:     { name:"Krugger's Secret", venue:'Insomnia Corp', rank:'TERPECA #6', duration:390, img:'photos/2027plan/kruggers-secret.jpg',
+                 checkin:'18:00', checkout:'11:30 (next day)', price:'€195pp',
+                 note:'Confirmed open by email for this date. 6-hour overnight experience with accommodation — pack a separate small bag.' },
+  hill:        { name:'House on the Hill', venue:'Lockhill, Nea Ionia', rank:'TERPECA #3', duration:120,
+                 slots:null, hint:960, img:'photos/2027plan/house-on-the-hill.png', note:'Books out almost as soon as dates open. The calendar runs about 90 days ahead, so Sunday, April 4 should open around January 4. Of nine dates checked between Feb 24 and Mar 27, eight were full and one had a single 4:00 PM slot. Closed Monday and Tuesday. Sequel to Chapel &amp; Catacombs. 1–5 players.' },
+  crystallake: { name:'Crystal Lake', venue:'Horror Productions, Acharnes', rank:'TERPECA #57', duration:130,
+                 slots:[1020,1170,1320,1470], img:'photos/2027plan/crystal-lake.png' },
+  hostel:      { name:'Hostel', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #70', duration:130,
+                 slots:null, hint:1230, img:'photos/2027plan/hostel.jpg', note:'3–6 players: €126 for three, €152 for four. Books through the venue’s own site.', min:'3+ players' },
+  cocaina:     { name:'Cocaina', venue:'Verone, Acharnes', rank:'TERPECA #71', duration:130,
+                 slots:null, hint:1380, img:'photos/2027plan/cocaina.png', note:'2–6 players, €70pp for two. Start times still to be confirmed with the venue.' },
+  maestro:     { name:'Maestro', venue:'Horror Productions, Pefki', rank:'TERPECA #11', duration:130,
+                 slots:[1020,1170,1320,1470], img:'photos/2027plan/maestro.png' },
+  evilinside:  { name:'Evil Inside', venue:'Bloodlines, Agios Dimitrios', rank:'TERPECA #65', duration:120,
+                 slots:null, hint:1230, img:'photos/2027plan/evil-inside.jpg', note:'Within about 5 minutes’ drive of Obsessed, so the two share an evening.', min:'3+ players' },
+  evildead:    { name:'Evil Dead', venue:'Fortis Fortuna Adiuvat, Acharnes', rank:'TERPECA #10', duration:120,
+                 slots:[1020,1180,1340], img:'photos/2027plan/evil-dead.jpg', note:'3–5 players.', min:'3+ players' },
+  warrens:     { name:'Warrens House', venue:'Darkon D&amp;T, Leof. Dimokratias 307, Acharnes', rank:'TERPECA #36', duration:120,
+                 slots:null, hint:1400, img:'photos/2027plan/warrens-house.png', note:'Same street as Hostel. 2–5 players in reviews, with evening starts running to at least 11:20 PM.' },
+  obsessed:    { name:'Obsessed', venue:'Dark Riddles, Dafni', rank:'TERPECA #38', duration:110,
+                 slots:null, hint:1020, img:'photos/2027plan/obsessed.jpg', note:'2–6 players.' },
+  trick:       { name:"Trick 'r Treat", venue:'Freaky Minds Horror Live Games 2, Akadimia Platonos', rank:'Not yet on TERPECA', duration:150,
+                 slots:null, hint:1200, img:'photos/2027plan/trick-r-treat.jpg', note:'150 minutes and 2–4 players per one listing. Both need confirming with the venue.' },
+  dementia:    { name:'Dementia', venue:'Insane Escape Room, Kolonos', rank:'TERPECA #61', duration:130,
+                 slots:null, hint:1020, img:'photos/2027plan/dementia.png', note:'Two listings give a 3-player minimum. The venue has not confirmed it.', min:'3+ players, to confirm' },
+  antique:     { name:'Antique', venue:'Horror Bros, Peristeri', rank:'TERPECA #133', duration:105,
+                 slots:null, hint:1230, note:'2–5 players.', img:'photos/2027plan/antique.jpg' },
+  grithingifford: { name:'Grithin Gifford', venue:'Coven Escape Rooms, Kallithea', rank:'TERPECA #116 · Oded #22', img:'photos/2027plan/grithin-gifford.jpg', duration:130,
+                 slots:null, hint:1230, note:'2–5 players. A puzzle room with a spooky atmosphere rather than a horror room.' },
+  hellholemonastery: { name:'Hell Hole Monastery', venue:'Shadows Horror Live Games, central Athens', rank:'TERPECA #107 · Oded #14', img:'photos/2027plan/hell-hole-monastery.jpg', duration:110,
+                 slots:null, hint:1395, note:'2–6 players, Expert difficulty, very scary.' },
+  musicacademy:{ name:'Paradox Project 3: The Music Academy', venue:'Paradox Project, Ag. Panton 92, Kallithea', rank:'TERPECA #155 · Oded #7', duration:180,
+                 slots:null, hint:660, img:'photos/2027plan/paradox-project-3-the-music-academy.jpg',
+                 note:'2–7 players. A separate story from the other two Paradox games. Morning start by email with the owner: info@paradoxproject.gr.' },
+  mansion:     { name:'Paradox Project 1: The Mansion', venue:'Paradox Project, Charokopou 93, Kallithea', rank:'TERPECA #397', duration:180, min:'3+ players',
+                 slots:null, hint:660, img:'photos/2027plan/paradox-project-1-the-mansion.jpg',
+                 note:'3–7 players. Has to be played before The Bookstore, which is its direct sequel. Morning start by email with the owner: info@paradoxproject.gr.' },
+  bookstore:   { name:'Paradox Project 2: The Bookstore', venue:'Paradox Project, Charokopou 93, Kallithea', rank:'TERPECA #121 · Oded #30', duration:200, min:'4+ players',
+                 slots:null, hint:660, img:'photos/2027plan/paradox-project-2-the-bookstore.png',
+                 note:'Listed for 4–7 players. The venue asks smaller groups to get in touch about options, so three needs an OK in the same email as the morning start: info@paradoxproject.gr.' },
+  nosferatu:   { name:'Nosferatu', venue:'Terror Trap, Ag. Nektariou 63, Iraklio', rank:'TERPECA #164', duration:105, min:'3+ players',
+                 slots:[1110,1245,1380], defaultSlot:1380, img:'photos/2027plan/nosferatu.jpg',
+                 note:'3–6 players, €42pp for three. Adults only. Sunday starts are 6:30, 8:45 and 11:00 PM; Monday to Wednesday drops to 7:00 and 9:15 PM. Six minutes’ drive from House on the Hill.' },
+  sanatorium:  { name:'The Sanatorium (Midnight Mode)', venue:'Lockhill, Deligiorgi 55–59, Metaxourgeio', rank:'TERPECA #140 · Oded #6', duration:150,
+                 slots:[960,1080,1200,1320], defaultSlot:960, img:'photos/2027plan/the-sanatorium-midnight-mode.png',
+                 note:'1–5 players. Midnight Mode is 2.5 hours with all the horror and all the puzzles; Night Mode is 90 minutes with more horror and easier puzzles. Closed Monday and Tuesday. Starts seen in January: 4:00, 6:00, 8:00 and 10:00 PM. Which starts allow Midnight Mode needs confirming.' },
+  agnes:       { name:'Agnes', venue:'Nocturne, Sofokleous 250, Kallithea', rank:'TERPECA #264 · Oded #15', duration:120, min:'3+ players',
+                 slots:null, hint:1020, img:'photos/2027plan/agnes.jpg',
+                 note:'3–5 players.' },
+  dahmer:      { name:'Jeffrey Dahmer', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #102', duration:110, min:'3+ players',
+                 slots:null, hint:1230, img:'photos/2027plan/jeffrey-dahmer.jpg',
+                 note:'3–5 players. Same building as Hostel, and on Oded’s want-to-play list.' },
+};
+
+function r(key, overrides){ return Object.assign({}, ROOMS[key], overrides||{}); }
+
+const CURRENT_PLAN = {
+  label: 'current',
+  flight: 'Outbound: TAP Air Portugal, Fri Mar 26, $429 (1 stop Lisbon) — the earlier option, not booked. Return: nonstop Delta/Virgin Atlantic/KLM/Air France, Fri Apr 9, ~$552.',
+  days: [
+    { n:1, date:'Fri, Mar 26, 2027', wd:'Friday', place:'Valencia', kind:'travel',
+      text:'Long-haul flight in (TAP Air Portugal, 1 stop Lisbon). No rooms — jet lag buffer.' },
+    { n:2, date:'Sat, Mar 27, 2027', wd:'Saturday', place:'Valencia', kind:'rooms',
+      rooms:[ r('meteor'), r('miyagiSat') ], travel:[15] },
+    { n:3, date:'Sun, Mar 28, 2027', wd:'Sunday', place:'Valencia → Barcelona area', kind:'rooms',
+      transit:'~350km / 3.5–4hr direct drive from Valencia.',
+      rooms:[ r('londium') ], travel:[] },
+    { n:4, date:'Mon, Mar 29, 2027', wd:'Monday', place:'Barcelona area', kind:'rooms',
+      transit:'Badalona → Terrassa → Sabadell, short hops within the metro area.',
+      rooms:[ r('abduction'), r('intracorpus'), r('nightshift') ], travel:[20,35] },
+    { n:5, date:'Tue, Mar 30, 2027', wd:'Tuesday', place:'Barcelona area', kind:'open',
+      text:'Open — the gap between finishing Barcelona and Krugger’s Secret’s fixed Friday slot. Could revive The Possession (Fear Factory Experience, Sant Sadurní d’Anoia, TERPECA #95 — cut earlier only to compress two Barcelona days, which no longer applies). Otherwise, a rest day.' },
+    { n:6, date:'Wed, Mar 31, 2027', wd:'Wednesday', place:'Sant Fruitós de Bages → Berga', kind:'rooms',
+      transit:'Drive to the Berga area (~40km Sabadell→Sant Fruitós + ~30km on to Berga, both estimated).',
+      rooms:[ r('dolls') ], travel:[] },
+    { n:7, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Berga area', kind:'open',
+      text:'Open — rest before the overnight, or a day trip (Montserrat is within reach of this area, not yet researched).' },
+    { n:8, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Berga', kind:'overnight', room:r('krugger') },
+    { n:9, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Barcelona → Athens', kind:'travel',
+      text:'Checkout 11:30, drive ~84km/1.5hr to Barcelona, drop the rental car, fly to Athens (~1,900km).' },
+    { n:10, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Acharnes & Nea Ionia', kind:'rooms',
+      transit:'Nea Ionia is a short 6.1km/14min hop from the Acharnes cluster.',
+      rooms:[ r('hill'), r('crystallake'), r('hostel') ], travel:[14,0] },
+    { n:11, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Acharnes & Pefki', kind:'rooms',
+      transit:'Pefki is a short hop (~10km, estimated) from Acharnes.',
+      rooms:[ r('cocaina'), r('maestro'), r('evilinside') ], travel:[0,15] },
+    { n:12, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
+      transit:'Both rooms are in the Acharnes cluster — no extra hop.',
+      rooms:[ r('evildead'), r('warrens') ], travel:[0] },
+    { n:13, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Dafni & Akadimia Platonos', kind:'rooms',
+      transit:'Dafni → Akadimia Platonos is 8.1km/14min.',
+      rooms:[ r('obsessed'), r('trick') ], travel:[14] },
+    { n:14, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Kolonos & Peristeri', kind:'rooms',
+      transit:'Peristeri (Antique) is roughly 8km/15min from Kolonos, estimated — the day Paros being cut freed up.',
+      rooms:[ r('dementia'), r('antique') ], travel:[15] },
+    { n:15, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Athens → Home', kind:'travel',
+      text:'Fly home — nonstop Delta/Virgin Atlantic/KLM/Air France, ATH→BOS, ~$552.' },
+  ]
+};
+
+const IDEAL_PLAN = {
+  label: 'ideal',
+  flight: 'Outbound: TAP Air Portugal, Tue Mar 30, 5:45pm, $375 (1 stop Lisbon, 2h35m layover, lands Wed 10:25am) — shortest layover of the options found, picked specifically to minimize layover and give the most usable arrival day. Return: nonstop Delta/Virgin Atlantic/KLM/Air France, Sun Apr 11, ~$552.',
+  days: [
+    { n:1, date:'Tue night, Mar 30 → Wed, Mar 31, 2027', wd:'Tue night / Wed', place:'Valencia', kind:'travel',
+      text:'Red-eye out Tuesday 5:45pm, 1 stop Lisbon (2h35m layover), lands Valencia Wednesday 10:25am (local time) — $375. A cheaper $280 version of the same TAP routing exists but sits 5h10m in Lisbon and lands 5:30pm instead — the extra $95 buys back a full day and the shorter layover, so this is the one to book.',
+      segments:[
+        { time:'5:45 PM Tue', label:'Depart Boston (BOS)' },
+        { time:'', label:'Layover — Lisbon (LIS)', note:'2h35m, shortest of the options found', sub:true },
+        { time:'10:25 AM Wed', label:'Arrive Valencia (VLC)' },
+      ] },
+    { n:2, date:'Wed, Mar 31, 2027', wd:'Wednesday', place:'Valencia', kind:'rooms',
+      transit:'The Essay rooms (Riba-roja de Túria) only run evening/night — live-checked, no morning slots exist on any day. That pins them to tonight, since tomorrow evening is already the Barcelona drive. Night of the Meteor fits first, in the afternoon.',
+      rooms:[ r('meteor', {defaultSlot:780, note:'1:00pm default — ~2.5hr after landing, comfortable with customs and a rental car.'}), r('essay1', {defaultSlot:1035, note:'5:15pm default — ~35–40min drive from Meteor’s venue to Riba-roja de Túria. Playing Stage 1 first, in saga order.'}), r('essay2', {defaultSlot:1140, note:'7:00pm default — same venue as Essay 1, straight into Stage 2 right after.'}) ], travel:[35,0] },
+    { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
+      transit:'The Hairdressing moved here from Wednesday to make room for both Essay games — it has morning/midday slots, unlike them, so it fits around Mr. Miyagi’s before the drive to Barcelona. Charon follows, on Oded’s recommendation.',
+      transitLabel:'Drive to Barcelona (~350km)',
+      rooms:[ r('miyagiThu', {defaultSlot:600, note:'10:00am default. Still flexible per Don Escape’s own policy.'}), r('hairdressing', {defaultSlot:750, note:'12:30pm default — live-checked slot, an hour after Miyagi’s finishes.'}), r('charon', {defaultSlot:900, note:'3:00pm default — live-checked slot, an hour after Hairdressing finishes.'}), r('londium', {defaultSlot:1320, note:'10:00pm default — pushed later than before to clear the drive after Charon. 7 of 8 slots open, no day restriction.'}) ], travel:[20,25,225] },
+    { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
+      transit:'Abduction at 10:00, Intracorpus at 12:30. NightShift is the flex item — skip it here, or it may fit Saturday evening in Barcelona before the Athens flight instead.',
+      rooms:[ r('abduction'), r('intracorpus'), r('nightshift', {flex:true, note:'Optional — the day already has two rooms plus the drive to Berga for Krugger’s 18:00 check-in. Dropping this is fine, or try it Saturday evening in Barcelona instead.'}) ], travel:[20,15],
+      overnightRoom:r('krugger') },
+    { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Barcelona → Athens', kind:'travel',
+      text:'Checkout 11:30, drive ~84km/1.5hr to Barcelona. If NightShift got skipped Friday, an evening slot here is the other option before dropping the car and flying to Athens.',
+      segments:[
+        { time:'11:30 AM', label:'Check out — Krugger’s Secret (Berga)' },
+        { time:'', label:'Drive to Barcelona', note:'~84km / 1.5hr, drop the rental car', sub:true },
+        { time:'~1:00 PM', label:'Arrive Barcelona, drop rental car', note:'NightShift evening slot possible here if skipped Friday' },
+        { time:'—', label:'Fly Barcelona → Athens', note:'Exact flight not yet booked/researched' },
+      ] },
+    { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
+      transit:'Three neighboring suburbs, about 10 minutes’ drive apart at most. Morning free after the late flight in. The Possession is five minutes away if House on the Hill can’t be booked.',
+      rooms:[ r('hill'), r('maestro', {defaultSlot:1170}), r('nosferatu') ], travel:[15,10] },
+    { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Acharnes', kind:'rooms',
+      transit:'Everything is in Acharnes. Morning free.',
+      rooms:[ r('crystallake', {defaultSlot:1020}), r('dahmer'), r('cocaina') ], travel:[10,10] },
+    { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
+      transit:'Hostel and Warrens House are on the same street, a few minutes from Evil Dead. Morning free.',
+      rooms:[ r('evildead', {defaultSlot:1020}), r('hostel'), r('warrens') ], travel:[10,5] },
+    { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Dafni & Agios Dimitrios', kind:'rooms',
+      transit:'Southern Athens all day. Kallithea to Dafni is about 6 minutes’ drive, and Obsessed to Evil Inside is 5 at most.',
+      rooms:[ r('mansion'), r('obsessed'), r('evilinside') ], travel:[15,10] },
+    { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Kallithea, Kolonos & Peristeri', kind:'rooms',
+      transit:'Kallithea to Kolonos is about 10 minutes’ drive, then 7 on to Peristeri.',
+      rooms:[ r('bookstore'), r('dementia'), r('antique') ], travel:[20,15] },
+    { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Metaxourgeio & Akadimia Platonos', kind:'rooms',
+      transit:'Central Athens, with about 4 minutes’ drive between venues. Morning free, and an hour and a half for dinner after The Sanatorium.',
+      rooms:[ r('sanatorium'), r('trick'), r('hellholemonastery') ], travel:[10,10],
+      pencil:{ name:'Wax Museum', text:'Freaky Minds, Akadimia Platonos. Replacing The Sculptor, with no opening date yet. If it is running by April, it fits on this day, near Trick ’r Treat.' } },
+    { n:12, date:'Sat, Apr 10, 2027', wd:'Saturday', place:'Kallithea', kind:'rooms',
+      transit:'All three rooms are in Kallithea, a few minutes apart. Done by about 10:40 PM, ahead of Sunday’s flight.',
+      rooms:[ r('musicacademy'), r('agnes'), r('grithingifford') ], travel:[10,5] },
+    { n:13, date:'Sun, Apr 11, 2027', wd:'Sunday', place:'Athens → Home', kind:'travel',
+      text:'Fly home — nonstop Delta/Virgin Atlantic/KLM, ATH→BOS, 1:10pm–4:44pm (10h34m), $552 (same price as the Fri/Sat/Mon dates — the extra two days cost nothing extra on this fare).',
+      segments:[
+        { time:'1:10 PM', label:'Depart Athens (ATH)' },
+        { time:'', label:'Nonstop flight', note:'10h34m — Delta / Virgin Atlantic / KLM, $552', sub:true },
+        { time:'4:44 PM', label:'Arrive Boston (BOS)', note:'Same local-clock-time arrival — crossing 7 time zones westbound' },
+      ] },
+  ]
+};
+
+function dayTotalMinutes(day){
+  if(!day.rooms) return 0;
+  return day.rooms.reduce((s,r)=> s + (r.duration||0), 0);
+}
+
+function getPlan(){
+  const r = document.querySelector('input[name="planChoice"]:checked');
+  return (r && r.value==='ideal') ? IDEAL_PLAN : CURRENT_PLAN;
+}
+
+function renderStats(plan){
+  const roomDays = plan.days.filter(d=>d.rooms);
+  const totalRooms = roomDays.reduce((s,d)=>s+d.rooms.length,0) + 1; // +1 for Krugger's overnight
+  const lastDay = plan.days[plan.days.length-1].n;
+  const el = document.getElementById('stats');
+  el.innerHTML = `
+    <div class="stat"><span class="n">${Math.ceil(lastDay)}</span><span class="l">days</span></div>
+    <div class="stat"><span class="n">${totalRooms}</span><span class="l">rooms</span></div>
+    <div class="stat"><span class="n">2</span><span class="l">countries</span></div>
+    <div class="stat"><span class="n">${plan.label==='current'?'$429':'$375'}</span><span class="l">outbound</span></div>
+  `;
+}
+
+function uid(planLabel, day, roomIdx){ return `${planLabel}_d${String(day.n).replace('.','_')}_r${roomIdx}`; }
+function dayId(planLabel, day){ return `day_${planLabel}_${String(day.n).replace('.','_')}`; }
+
+function roomBlock(planLabel, day, room, idx){
+  const groupName = uid(planLabel, day, idx);
+  let slotsHtml = '';
+  if(room.slots && room.slots.length){
+    slotsHtml = `<div class="slots" role="radiogroup" aria-label="${room.name} start time">` +
+      room.slots.map((m,i)=>{
+        const id = `${groupName}_${i}`;
+        const checked = (room.defaultSlot===m) ? ' checked' : '';
+        return `<span class="slot"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
+               `<label for="${id}">${fmt(m)}</label></span>`;
+      }).join('') + `</div>`;
+  } else {
+    slotsHtml = `<span class="tbd">No confirmed slot — book directly</span>`;
+    if(room.hint!=null){
+      slotsHtml += `<span class="hint">Planning guess: ${fmt(room.hint)}</span>`;
+    }
+  }
+  const thumb = room.img ? `<img class="thumb" src="${room.img}" alt="${room.name}" loading="lazy">` : '';
+  return `
+    <div class="room${room.flex?' flex':''}" data-group="${groupName}" data-duration="${room.duration}" data-hint="${room.hint??''}">
+      ${thumb}
+      <div class="roombody">
+        <div class="rowtop">
+          <span class="name">${room.name}${room.flex?' <span style="color:var(--text-dim);font-weight:400;">(optional)</span>':''}</span>
+          <span class="rank">${room.rank}</span>
+        </div>
+        <div class="venue">${room.venue} · ${dur(room.duration)}${room.min?` · <b class="min">${room.min}</b>`:''}</div>
+        ${room.note?`<div class="meta">${room.note}</div>`:''}
+        ${slotsHtml}
+        <div class="result" data-result="${groupName}"></div>
+      </div>
+    </div>
+  `;
+}
+
+function gapBlock(planLabel, day, i){
+  return `<div class="gap" data-gap="${uid(planLabel,day,0)}_${i}">—</div>`;
+}
+
+function renderTimeline(segments){
+  return `<div class="timeline">` + segments.map(s => `
+    <div class="tlseg${s.sub?' sub':''}">
+      <div class="tltime">${s.time||''}</div>
+      <div class="tlrail"><div class="tldot"></div><div class="tlline"></div></div>
+      <div class="tlbody">
+        <div class="tllabel">${s.label}</div>
+        ${s.note?`<div class="tlnote">${s.note}</div>`:''}
+      </div>
+    </div>`).join('') + `</div>`;
+}
+
+function renderDay(planLabel, day){
+  let inner = '';
+  if(day.kind==='travel'){
+    inner = day.segments
+      ? `<div class="body">${renderTimeline(day.segments)}</div>`
+      : `<div class="body">${day.text}</div>`;
+  } else if(day.kind==='open'){
+    inner = `<div class="body">${day.text}</div>`;
+  } else if(day.kind==='overnight'){
+    const r = day.room;
+    inner = `<div class="body"><div class="overnight">
+      <div class="name">${r.name} <span class="rank" style="margin-left:8px;">${r.rank}</span></div>
+      <div class="meta">${r.venue} · check-in ${r.checkin} · check-out ${r.checkout} · ${r.price}</div>
+      ${r.note?`<div class="note">${r.note}</div>`:''}
+    </div></div>`;
+  } else if(day.kind==='rooms'){
+    let body = day.transit ? `<div class="note" style="margin:0 0 12px;">${day.transit}</div>` : '';
+    day.rooms.forEach((r,i)=>{
+      body += roomBlock(planLabel, day, r, i);
+      if(i < day.rooms.length-1) body += gapBlock(planLabel, day, i);
+    });
+    if(day.pencil){
+      body += `<div class="pencil"><b>${day.pencil.name}</b> <span>Penciled in</span><div>${day.pencil.text}</div></div>`;
+    }
+    if(day.overnightRoom){
+      const or = day.overnightRoom;
+      body += `<div class="overnight" style="margin-top:10px;">
+        <div class="name">${or.name} <span class="rank" style="margin-left:8px;">${or.rank}</span></div>
+        <div class="meta">${or.venue} · check-in ${or.checkin} · check-out ${or.checkout} · ${or.price}</div>
+        ${or.note?`<div class="note">${or.note}</div>`:''}
+      </div>`;
+    }
+    inner = `<div class="body">${body}</div>`;
+    const total = dayTotalMinutes(day);
+    inner += `<div class="daytotal">Booked gameplay today: <b>${dur(total)}</b></div>`;
+  }
+  return `
+    <section class="day ${day.kind}" id="${dayId(planLabel, day)}">
+      <div class="head">
+        <span class="daynum">Day ${day.n}</span>
+        <span class="date">${day.date}</span>
+        <span class="weekday">${day.wd}</span>
+        <span class="place">${day.place}</span>
+      </div>
+      ${inner}
+    </section>
+  `;
+}
+
+function renderTabs(plan){
+  const el = document.getElementById('daytabs');
+  el.innerHTML = plan.days.map(d => `
+    <button class="daytab ${d.kind}" data-target="${dayId(plan.label, d)}" type="button">
+      <span class="tn">${d.n}</span>
+      <span class="tw">${d.wd.slice(0,3)}</span>
+    </button>`).join('');
+}
+
+let dayObserver = null;
+function setActiveTab(id){
+  document.querySelectorAll('.daytab').forEach(t=>t.classList.toggle('active', t.dataset.target===id));
+}
+function wireDayObserver(){
+  try{
+    if(dayObserver) dayObserver.disconnect();
+    const sections = Array.from(document.querySelectorAll('#main .day'));
+    if(!sections.length || typeof IntersectionObserver==='undefined') return;
+    dayObserver = new IntersectionObserver((entries)=>{
+      const visible = entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+      if(visible.length) setActiveTab(visible[0].target.id);
+    }, { rootMargin: '-56px 0px -70% 0px', threshold: 0 });
+    sections.forEach(s=>dayObserver.observe(s));
+    setActiveTab(sections[0].id);
+  } catch(err){ console.error('wireDayObserver failed (non-fatal):', err); }
+}
+
+document.getElementById('daytabs')?.addEventListener('click', e=>{
+  const btn = e.target.closest('.daytab');
+  if(!btn) return;
+  const target = document.getElementById(btn.dataset.target);
+  if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); setActiveTab(btn.dataset.target); }
+});
+
+document.getElementById('reftabs')?.addEventListener('click', e=>{
+  const btn = e.target.closest('.reftab');
+  if(!btn) return;
+  const target = document.getElementById(btn.dataset.target);
+  if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+function render(){
+  const plan = getPlan();
+  renderStats(plan);
+  try{ renderTabs(plan); } catch(err){ console.error('renderTabs failed (non-fatal):', err); }
+  document.getElementById('main').innerHTML =
+    `<div class="note" style="margin:0 0 16px;">${plan.flight}</div>` +
+    plan.days.map(d=>renderDay(plan.label, d)).join('');
+  recompute();
+  wireDayObserver();
+}
+
+function recompute(){
+  const plan = getPlan();
+  plan.days.forEach(day=>{
+    if(day.kind!=='rooms') return;
+    let prevEnd = null, prevTravel = 0;
+    day.rooms.forEach((room,i)=>{
+      const groupName = uid(plan.label, day, i);
+      const checked = document.querySelector(`input[name="${groupName}"]:checked`);
+      const resultEl = document.querySelector(`[data-result="${groupName}"]`);
+      let start = null, isHint = false;
+      if(checked){ start = Number(checked.value); }
+      else if(room.hint!=null){ start = room.hint; isHint = true; }
+      let end = start!==null ? start + room.duration : null;
+      if(resultEl){
+        resultEl.className = 'result' + (isHint ? ' ishint' : '');
+        resultEl.innerHTML = start!==null
+          ? (isHint
+              ? `Planning guess: starts <b>${fmt(start)}</b> · finish <b>${fmt(end)}</b> — not real until confirmed`
+              : `Starts <b>${fmt(start)}</b> · finishes <b>${fmt(end)}</b>`)
+          : (room.slots ? 'Pick a start time above.' : '');
+      }
+      if(i>0){
+        const gapEl = document.querySelector(`[data-gap="${uid(plan.label,day,0)}_${i-1}"]`);
+        if(gapEl){
+          const need = prevTravel;
+          const major = need >= 60; // a real inter-city drive, not just a cross-town buffer
+          if(prevEnd!==null && start!==null){
+            const have = start - prevEnd;
+            const slack = have - need;
+            let cls = slack>=30 ? 'ok' : 'warn';
+            const time = `${fmt(prevEnd)} – ${fmt(start)}`;
+            if(major){
+              let desc = slack>=0
+                ? `${day.transitLabel||'Drive to the next venue'} — ${dur(need)} needed, ${dur(have)} available (${slack>=90?'plenty of slack':slack>=30?'comfortable':'a little tight'})`
+                : `${day.transitLabel||'Drive to the next venue'} — needs ~${dur(need)}, only ${dur(have)} between finish and start — too tight, recheck times`;
+              gapEl.className = `gap major ${cls}`;
+              gapEl.innerHTML = `<div class="tlicon">🚗</div><div class="tlmain"><div class="tltimerange">${time}</div><div class="tldesc">${desc}</div></div>`;
+            } else {
+              let label = slack>=0
+                ? `${dur(have)} gap (~${dur(need)} travel) — ${slack>=60?(prevEnd<960?'time for lunch':prevEnd<1260?'time for dinner':'time for a late bite'):slack>=30?'time for a quick bite':'tight, but doable'}`
+                : `only ${dur(have)} between finish and start, needs ~${dur(need)} to travel — too tight, recheck times`;
+              gapEl.className = `gap ${cls}`;
+              gapEl.innerHTML = `<span class="bar"></span><span class="time">${time}</span>${label}<span class="bar"></span>`;
+            }
+          } else if(major){
+            gapEl.className = 'gap major unknown';
+            gapEl.innerHTML = `<div class="tlicon">🚗</div><div class="tlmain"><div class="tltimerange">~${dur(need)}</div><div class="tldesc">${day.transitLabel||'Drive to the next venue'} — pick a start time above to see the real departure window.</div></div>`;
+          } else {
+            gapEl.className = 'gap unknown';
+            gapEl.innerHTML = `Pick or propose both times to see the gap to the next room (~${dur(need)} travel estimated).`;
+          }
+        }
+      }
+      prevEnd = end;
+      prevTravel = (day.travel && day.travel[i]!==undefined) ? day.travel[i] : 0;
+    });
+  });
+}
+
+document.getElementById('main')?.addEventListener('change', e=>{
+  if(e.target.matches('input[type="radio"]')) recompute();
+});
+document.querySelectorAll('input[name="planChoice"]').forEach(r=>r.addEventListener('change', render));
+render();
+</script>
+
+<nav class="mobile-nav">
         <a href="/" class="mobile-nav-item">
             <div class="mobile-nav-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -487,6 +992,6 @@
             <div class="mobile-nav-label">TERPECA</div>
         </a>
     </nav>
-    <script src="ptr.js?v=202612050054"></script>
+<script src="ptr.js?v=202612050054"></script>
 </body>
 </html>
