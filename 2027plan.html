@@ -233,29 +233,20 @@
   .result b{color:var(--text);}
   .result.ishint b{color:var(--ideal);}
 
-  .gap{
-    display:flex;align-items:center;gap:8px;
-    margin:0 0 10px;padding:8px 14px;
-    font-size:.8rem;color:var(--transit-text);
-    background:var(--transit-bg);border-left:3px solid var(--transit);border-radius:6px;
+  .stops{display:grid;gap:6px;margin:0 0 10px;}
+  .stops:empty{display:none;}
+  .stop{
+    display:grid;grid-template-columns:172px 1fr auto;align-items:baseline;gap:2px 14px;
+    padding:10px 14px;border-radius:8px;color:#fff;font-size:.92rem;font-variant-numeric:tabular-nums;
   }
-  .gap .time{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
-  .gap.warn{border-left-color:var(--warn);}
-  .gap.warn b, .gap.warn .time{color:var(--warn);}
-  .gap.ok b{color:var(--ok);}
-  .gap.unknown{color:var(--text-dim);font-style:italic;background:transparent;border-left-color:var(--line);}
-
-  .gap.major{
-    display:flex;align-items:center;gap:12px;
-    padding:12px 14px;border-left:none;border:1px dashed var(--transit);border-radius:10px;
-  }
-  .gap.major .tlicon{font-size:1.3rem;flex:none;}
-  .gap.major .tlmain{flex:1;min-width:0;}
-  .gap.major .tltimerange{font-variant-numeric:tabular-nums;font-weight:700;color:var(--transit-text);font-size:.95rem;}
-  .gap.major .tldesc{color:var(--text-dim);font-size:.85rem;margin-top:2px;}
-  .gap.major.warn{border-color:var(--warn);}
-  .gap.major.warn .tltimerange{color:var(--warn);}
-  .gap.major.unknown .tltimerange{color:var(--text-dim);font-style:italic;font-weight:400;}
+  .stop b{font-weight:700;}
+  .stop .n{font-weight:700;font-size:1rem;}
+  .stop.drive,.dot.drive{background:#33508a;}
+  .stop.meal,.dot.meal{background:#23694f;}
+  .stop.rest,.dot.rest{background:#5d4a86;}
+  .stop.late,.dot.late{background:#a8322a;}
+  .tlbody .stop{grid-template-columns:1fr auto;}
+  @media (max-width:480px){ .stop{grid-template-columns:1fr auto;} .stop .t{grid-column:1/-1;} }
 
   .overnight{
     border:1px solid var(--accent);
@@ -272,10 +263,11 @@
   }
 
   .daytotal{
-    display:flex;align-items:center;gap:8px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
     padding:10px 18px;border-top:1px solid var(--line);
-    font-size:.82rem;color:var(--text-dim);background:var(--surface-2);
+    font-size:.88rem;color:var(--text);background:var(--surface-2);
   }
+  .daytotal span{display:inline-flex;align-items:center;gap:6px;}
   .daytotal b{color:var(--text);}
 
   @media (max-width:480px){
@@ -384,10 +376,12 @@
     </div>
     <div class="stats" id="stats"></div>
     <div class="legend">
-      <span><i class="dot ok"></i> comfortable gap</span>
-      <span><i class="dot warn"></i> tight / check it</span>
       <span><i class="dot accent"></i> listed start time</span>
       <span><i class="dot ideal"></i> ask the venue for this time</span>
+      <span><i class="dot drive"></i> driving</span>
+      <span><i class="dot meal"></i> lunch or dinner</span>
+      <span><i class="dot rest"></i> break</span>
+      <span><i class="dot late"></i> too tight</span>
       <span><i class="dot transit"></i> blue-bordered tab = travel day</span>
     </div>
   </div>
@@ -687,15 +681,17 @@ const IDEAL_PLAN = {
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
       transit:'Working north toward Berga, with a quick lunch near Doll’s Island. Dinner is part of the evening at Krugger’s Secret.',
       rooms:[ r('abduction'), r('intracorpus'), r('dolls', {slots:[945], ask:945, defaultSlot:945, note:'2–6 players, in English on request. A 3:45 PM start reaches Berga by about 5:45, ahead of the 6:00 check-in.'}) ], travel:[35,30],
-      overnightRoom:r('krugger') },
+      overnightRoom:r('krugger', {start:1080}), overnightTravel:30 },
     { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Sabadell → Athens', kind:'travel',
       route:[ { name:'Krugger’s Secret', addr:ROOMS.krugger.addr }, { name:'NightShift (optional)', addr:ROOMS.nightshift.addr }, { name:'Barcelona airport', addr:'Barcelona–El Prat Airport, Spain' } ],
       segments:[
         { time:'11:15 AM', label:'Leave Berga', note:'Krugger’s Secret check-out is 11:30 at the latest' },
-        { time:'', label:'Drive to Sabadell', note:'About 1 hour', sub:true },
+        { time:'11:15 AM', type:'drive', label:'Drive to Sabadell', mins:60 },
+        { time:'12:15 PM', type:'rest', label:'Break', mins:25 },
         { time:'12:40 PM', label:'NightShift (optional)', note:'Finishes at 2:40 PM' },
-        { time:'2:40 PM', label:'Late lunch in Sabadell' },
-        { time:'', label:'Drive to Barcelona airport', note:'About 35 minutes, then drop the rental car', sub:true },
+        { time:'2:40 PM', type:'meal', label:'Lunch in Sabadell', mins:75 },
+        { time:'3:55 PM', type:'drive', label:'Drive to Barcelona airport', mins:35 },
+        { time:'4:30 PM', label:'Drop the rental car' },
         { time:'Evening', label:'Fly Barcelona → Athens', note:'Flight not booked yet' },
       ],
       rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 3:30 PM start also works if the flight leaves late enough.'}) ], travel:[] },
@@ -799,7 +795,24 @@ function roomBlock(planLabel, day, room, idx){
 }
 
 function gapBlock(planLabel, day, i){
-  return `<div class="gap" data-gap="${uid(planLabel,day,0)}_${i}">—</div>`;
+  return `<div class="stops" data-gap="${uid(planLabel,day,0)}_${i}"></div>`;
+}
+
+const timeRange = (a,b) => { const x=fmt(a), y=fmt(b); return (x.slice(-2)===y.slice(-2) ? x.slice(0,-3) : x) + ' – ' + y; };
+const stop = (type, time, what, to, mins) => `<div class="stop ${type}">${time?`<span class="t">${time}</span>`:''}<span><b>${what}</b>${to?' '+to:''}</span><span class="n">${mins}</span></div>`;
+
+// What happens between two games: the drive first, then whatever time is left over.
+function between(end, start, drive, to, driveLabel){
+  const name = driveLabel||'Drive', dest = driveLabel ? '' : 'to '+to;
+  if(end===null || start===null) return { html: drive ? stop('drive','',name,dest,dur(drive)) : '', drive, free:0 };
+  const free = start - end - drive;
+  let html = drive ? stop('drive', timeRange(end, end+drive), name, dest, dur(drive)) : '';
+  if(free<0) html += stop('late', '', 'Too tight', 'for these start times', dur(-free)+' short');
+  else if(free>0){
+    const meal = free>=60 || (free>=45 && end<900);
+    html += stop(meal?'meal':'rest', timeRange(end+drive, start), meal ? (end<960?'Lunch':'Dinner') : 'Break', '', dur(free));
+  }
+  return { html, drive, free: Math.max(free,0) };
 }
 
 function renderTimeline(segments){
@@ -808,7 +821,7 @@ function renderTimeline(segments){
       <div class="tltime">${s.time||''}</div>
       <div class="tlrail"><div class="tldot"></div><div class="tlline"></div></div>
       <div class="tlbody">
-        <div class="tllabel">${s.label}</div>
+        ${s.type ? stop(s.type, '', s.label, '', dur(s.mins)) : `<div class="tllabel">${s.label}</div>`}
         ${s.note?`<div class="tlnote">${s.note}</div>`:''}
       </div>
     </div>`).join('') + `</div>`;
@@ -842,7 +855,8 @@ function renderDay(planLabel, day){
     }
     if(day.overnightRoom){
       const or = day.overnightRoom;
-      body += `<div class="overnight" style="margin-top:10px;">
+      body += gapBlock(planLabel, day, day.rooms.length-1);
+      body += `<div class="overnight">
         <div class="name">${or.name} <span class="rank" style="margin-left:8px;">${or.rank}</span></div>
         <div class="meta">${or.venue} · check-in ${or.checkin} · check-out ${or.checkout} · ${or.price}</div>
         ${or.note?`<div class="note">${or.note}</div>`:''}
@@ -850,8 +864,7 @@ function renderDay(planLabel, day){
       </div>`;
     }
     inner = `<div class="body">${body}</div>`;
-    const total = dayTotalMinutes(day);
-    inner += `<div class="daytotal">Booked gameplay today: <b>${dur(total)}</b></div>`;
+    inner += `<div class="daytotal" data-total="${dayId(planLabel, day)}"></div>`;
   }
   return `
     <section class="day ${day.kind}" id="${dayId(planLabel, day)}">
@@ -922,7 +935,13 @@ function recompute(){
   const plan = getPlan();
   plan.days.forEach(day=>{
     if(!day.rooms) return;
-    let prevEnd = null, prevTravel = 0;
+    let prevEnd = null, prevTravel = 0, driving = 0, free = 0;
+    const fill = (i, start, to) => {
+      const el = document.querySelector(`[data-gap="${uid(plan.label,day,0)}_${i}"]`);
+      if(!el) return;
+      const g = between(prevEnd, start, prevTravel, to, prevTravel>=60 ? day.transitLabel : '');
+      el.innerHTML = g.html; driving += g.drive; free += g.free;
+    };
     day.rooms.forEach((room,i)=>{
       const groupName = uid(plan.label, day, i);
       const checked = document.querySelector(`input[name="${groupName}"]:checked`);
@@ -939,42 +958,15 @@ function recompute(){
               : `Starts <b>${fmt(start)}</b> · finishes <b>${fmt(end)}</b>`)
           : (room.slots ? 'Pick a start time above.' : '');
       }
-      if(i>0){
-        const gapEl = document.querySelector(`[data-gap="${uid(plan.label,day,0)}_${i-1}"]`);
-        if(gapEl){
-          const need = prevTravel;
-          const major = need >= 60; // a real inter-city drive, not just a cross-town buffer
-          if(prevEnd!==null && start!==null){
-            const have = start - prevEnd;
-            const slack = have - need;
-            let cls = slack>=15 ? 'ok' : 'warn';
-            const time = `${fmt(prevEnd)} – ${fmt(start)}`;
-            if(major){
-              let desc = slack>=0
-                ? `${day.transitLabel||'Drive to the next venue'}: about ${dur(need)}, which leaves ${dur(slack)}${slack>=60?' for a meal':''}`
-                : `${day.transitLabel||'Drive to the next venue'}: about ${dur(need)}, and only ${dur(have)} between games. Too tight.`;
-              gapEl.className = `gap major ${cls}`;
-              gapEl.innerHTML = `<div class="tlicon">🚗</div><div class="tlmain"><div class="tltimerange">${time}</div><div class="tldesc">${desc}</div></div>`;
-            } else {
-              const meal = prevEnd<960 ? 'lunch' : 'dinner';
-              let label = slack<0
-                ? `Too tight: ${dur(have)} between games and about ${dur(need)} of driving`
-                : `${slack>=60?meal[0].toUpperCase()+meal.slice(1):slack>=45&&prevEnd<900?'Quick lunch':slack>=15?'Short break':'Straight to the next room'}, ${dur(have)}${need?` including ${dur(need)} of driving`:''}`;
-              gapEl.className = `gap ${cls}`;
-              gapEl.innerHTML = `<span class="bar"></span><span class="time">${time}</span>${label}<span class="bar"></span>`;
-            }
-          } else if(major){
-            gapEl.className = 'gap major unknown';
-            gapEl.innerHTML = `<div class="tlicon">🚗</div><div class="tlmain"><div class="tltimerange">~${dur(need)}</div><div class="tldesc">${day.transitLabel||'Drive to the next venue'} — pick a start time above to see the real departure window.</div></div>`;
-          } else {
-            gapEl.className = 'gap unknown';
-            gapEl.innerHTML = `Pick or propose both times to see the gap to the next room (~${dur(need)} travel estimated).`;
-          }
-        }
-      }
+      if(i>0) fill(i-1, start, room.name);
       prevEnd = end;
       prevTravel = (day.travel && day.travel[i]!==undefined) ? day.travel[i] : 0;
     });
+    if(day.overnightRoom){ prevTravel = day.overnightTravel||0; fill(day.rooms.length-1, day.overnightRoom.start??null, day.overnightRoom.name); }
+    const totalEl = document.querySelector(`[data-total="${dayId(plan.label, day)}"]`);
+    if(totalEl) totalEl.innerHTML = `<span><i class="dot accent"></i> Games <b>${dur(dayTotalMinutes(day))}</b></span>`
+      + (free ? `<span><i class="dot meal"></i> Meals and breaks <b>${dur(free)}</b></span>` : '')
+      + (driving ? `<span><i class="dot drive"></i> Driving <b>${dur(driving)}</b></span>` : '');
   });
 }
 
