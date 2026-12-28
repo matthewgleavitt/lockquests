@@ -174,7 +174,7 @@
   }
   .room:last-child{margin-bottom:0;}
   .room.flex{border-style:dashed;}
-  .room .thumb{
+  .room .thumb,.pencil .thumb{
     width:64px;height:88px;object-fit:cover;border-radius:7px;
     border:1px solid var(--line);flex:none;background:var(--surface-2);
   }
@@ -194,13 +194,14 @@
   .book{display:inline-block;margin-top:10px;padding:6px 18px;border-radius:8px;background:var(--ideal);color:#0f1c29;font-weight:700;font-size:.88rem;text-decoration:none;}
   .book:hover,.book:focus-visible{background:#a9cdee;}
   .route{margin:0 0 12px;padding:14px;border-radius:10px;background:var(--surface-2);}
-  .overnight + .route,.timeline + .route{margin:14px 0 0;}
+  .overnight + .route,.timeline + .route,.room + .route{margin:14px 0 0;}
+  .timeline + .room{margin-top:14px;}
   .route iframe{display:block;width:100%;height:340px;border:0;border-radius:8px;margin-bottom:12px;}
   .route ol{margin:0;padding-left:22px;color:var(--text);font-size:.92rem;line-height:1.6;}
   .route li::marker{color:var(--accent);font-weight:700;}
   .route li span{color:var(--text);margin-left:6px;}
   @media (max-width:480px){ .route iframe{height:280px;} .route li span{display:block;margin-left:0;} }
-  .pencil{border:1px dashed var(--ideal);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;color:var(--text-dim);}
+  .pencil{display:flex;gap:12px;border:1px dashed var(--ideal);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;color:var(--text-dim);}
   .pencil b{color:var(--text);font-size:1.02rem;}
   .pencil span{color:var(--ideal);font-weight:700;margin-left:6px;}
   .room .evidence{color:var(--ideal);font-size:.8rem;margin-top:6px;font-style:italic;}
@@ -214,6 +215,8 @@
     cursor:pointer;user-select:none;
   }
   .slot input:checked + label{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;}
+  .slot.ask label{border-color:var(--ideal);color:var(--ideal);font-weight:700;}
+  .slot.ask input:checked + label{background:var(--ideal);border-color:var(--ideal);color:#0f1c29;}
   .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
 
   .tbd{
@@ -326,10 +329,13 @@
   .optarea{font-size:1.15rem;letter-spacing:.03em;color:var(--text);margin:24px 0 8px;}
   .optarea span{font-family:var(--font-body);font-size:.82rem;letter-spacing:0;color:var(--text-dim);margin-left:8px;}
   .optrow{
-    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    display:flex;gap:12px;
     padding:10px 14px;border:1px solid var(--line);border-radius:9px;
     background:var(--surface);margin-bottom:8px;
   }
+  .optrow .thumb{width:128px;height:72px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex:none;background:var(--surface-2);}
+  @media (max-width:480px){ .optrow .thumb{width:104px;height:59px;} }
+  .optbody{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:4px 10px;}
   .optrow .optname{font-weight:700;}
   .optrow .ital{font-style:italic;font-weight:400;color:var(--text-dim);}
   .optrow .optvenue{color:var(--text-dim);font-size:.85rem;flex-basis:100%;}
@@ -369,7 +375,7 @@
     <div class="planswitch" role="radiogroup" aria-label="Which schedule">
       <span class="planopt">
         <input type="radio" name="planChoice" id="plan_ideal" value="ideal" checked>
-        <label for="plan_ideal"><span class="t">Tuesday night out (the plan)</span><span class="d">Tue 3/30 night flight, $375, not yet booked. Miyagi's moves to Thursday morning, pending that message to Don Escape. 13 days.</span></label>
+        <label for="plan_ideal"><span class="t">Tuesday night out (the plan)</span><span class="d">Tue 3/30 night flight, $375, not yet booked. Miyagi's moves to Thursday, pending that message to Don Escape. 13 days.</span></label>
       </span>
       <span class="planopt">
         <input type="radio" name="planChoice" id="plan_current" value="current">
@@ -381,7 +387,7 @@
       <span><i class="dot ok"></i> comfortable gap</span>
       <span><i class="dot warn"></i> tight / check it</span>
       <span><i class="dot accent"></i> listed start time</span>
-      <span><i class="dot ideal"></i> needs a call first</span>
+      <span><i class="dot ideal"></i> ask the venue for this time</span>
       <span><i class="dot transit"></i> blue-bordered tab = travel day</span>
     </div>
   </div>
@@ -396,127 +402,101 @@
 
 <section class="wrap optsection" id="spain-options">
   <div class="opthead"><h2>Spain: rooms to swap in</h2></div>
-  <p class="optintro">Unplayed rooms around Valencia and Barcelona from the 2026 TERPECA rankings and nominees, plus Oded’s list, grouped by area. Hours and prices still need checking for each one.</p>
+  <p class="optintro">Unplayed rooms around Valencia and Barcelona from the 2026 TERPECA rankings and Oded’s list, grouped by area. Hours and prices still need checking for each one.</p>
   <h3 class="optarea">On the way to Berga <span>Between Day 4’s rooms and Krugger’s Secret</span></h3>
-  <div class="optrow"><span class="optname">Doll’s Island</span><span class="opttags"><span class="opttag">TERPECA #45</span></span><div class="optvenue">Cindy Box, Sant Fruitós de Bages</div><div class="optnote">About 30 minutes from Intracorpus and 33 from Berga, so it could take NightShift’s place on Friday, April 2. 90 min.</div></div>
-  <div class="optrow"><span class="optname">The House [La Casa]</span><span class="opttags"><span class="opttag">TERPECA #162</span></span><div class="optvenue">Insomnia Corporation, Berga</div><div class="optnote">Same company and town as Krugger’s Secret.</div></div>
-  <div class="optrow"><span class="optname">Josep Fontcalda House Museum</span><span class="opttags"><span class="opttag">TERPECA #163</span></span><div class="optvenue">1801, Tona</div></div>
-  <div class="optrow"><span class="optname">Inmortum 2</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Hostal 83, Gironella</div></div>
-  <h3 class="optarea">Terrassa &amp; Sabadell <span>Same area as Intracorpus and NightShift</span></h3>
-  <div class="optrow"><span class="optname">Gaya</span><span class="opttags"><span class="opttag">TERPECA #218</span></span><div class="optvenue">Mindblow, Sabadell</div></div>
-  <div class="optrow"><span class="optname">Project Omega</span><span class="opttags"><span class="opttag">TERPECA #308</span></span><div class="optvenue">Proyecto Omega, Terrassa</div></div>
-  <div class="optrow"><span class="optname">One-eyed Willy</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Saga, Sabadell</div><div class="optnote">Same company as Londium.</div></div>
-  <h3 class="optarea">Badalona &amp; Mataró <span>Coast north of Barcelona, same side as Abduction 6</span></h3>
-  <div class="optrow"><span class="optname">The Secret of Jaipur</span><span class="opttags"><span class="opttag">TERPECA #90</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Kadabra, Mataró</div></div>
-  <div class="optrow"><span class="optname">Poison</span><span class="opttags"><span class="opttag">TERPECA #172</span><span class="opttag">Oded #32</span></span><div class="optvenue">Kadabra, Mataró</div><div class="optnote">Same venue as The Secret of Jaipur.</div></div>
-  <div class="optrow"><span class="optname">High School</span><span class="opttags"><span class="opttag">TERPECA #261</span><span class="opttag">Oded #38</span></span><div class="optvenue">Unreal, Mataró</div></div>
-  <div class="optrow"><span class="optname">Abduction 4: Enterprises</span><span class="opttags"><span class="opttag">TERPECA #404</span><span class="opttag">Oded #25</span></span><div class="optvenue">Abduction, Badalona</div><div class="optnote">Same company as Abduction 6.</div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-house-la-casa.jpg" alt="The House [La Casa]" loading="lazy"><div class="optbody"><span class="optname">The House [La Casa]</span><span class="opttags"><span class="opttag">TERPECA #162</span></span><div class="optvenue">Insomnia Corporation, Berga</div><div class="optnote">Same company and town as Krugger’s Secret.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-josep-fontcalda-house-museum.jpg" alt="Josep Fontcalda House Museum" loading="lazy"><div class="optbody"><span class="optname">Josep Fontcalda House Museum</span><span class="opttags"><span class="opttag">TERPECA #163</span></span><div class="optvenue">1801, Tona</div></div></div>
+  <h3 class="optarea">Terrassa, Sabadell &amp; Rubí <span>Same area as Intracorpus and NightShift</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-dark-city.jpg" alt="Dark City" loading="lazy"><div class="optbody"><span class="optname">Dark City</span><span class="opttags"><span class="opttag">TERPECA #122</span><span class="opttag">Oded #15</span></span><div class="optvenue">Obscura Experiences, Rubí</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-gaya.jpg" alt="Gaya" loading="lazy"><div class="optbody"><span class="optname">Gaya</span><span class="opttags"><span class="opttag">TERPECA #218</span></span><div class="optvenue">Mindblow, Sabadell</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-project-omega.jpg" alt="Project Omega" loading="lazy"><div class="optbody"><span class="optname">Project Omega</span><span class="opttags"><span class="opttag">TERPECA #308</span></span><div class="optvenue">Proyecto Omega, Terrassa</div></div></div>
+  <h3 class="optarea">Badalona, Mataró &amp; Calella <span>Coast north of Barcelona, same side as Abduction 6</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-secret-of-jaipur.jpg" alt="The Secret of Jaipur" loading="lazy"><div class="optbody"><span class="optname">The Secret of Jaipur</span><span class="opttags"><span class="opttag">TERPECA #90</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Kadabra, Mataró</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-poison.jpg" alt="Poison" loading="lazy"><div class="optbody"><span class="optname">Poison</span><span class="opttags"><span class="opttag">TERPECA #172</span><span class="opttag">Oded #32</span></span><div class="optvenue">Kadabra, Mataró</div><div class="optnote">Same venue as The Secret of Jaipur.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-high-school.jpg" alt="High School" loading="lazy"><div class="optbody"><span class="optname">High School</span><span class="opttags"><span class="opttag">TERPECA #261</span><span class="opttag">Oded #38</span></span><div class="optvenue">Unreal, Mataró</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-abduction-4-enterprises.jpg" alt="Abduction 4: Enterprises" loading="lazy"><div class="optbody"><span class="optname">Abduction 4: Enterprises</span><span class="opttags"><span class="opttag">TERPECA #404</span><span class="opttag">Oded #25</span></span><div class="optvenue">Abduction, Badalona</div><div class="optnote">Same company as Abduction 6.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-tao-room-escape-japanese-massage-center.jpg" alt="Tao Room Escape: Japanese Massage Center" loading="lazy"><div class="optbody"><span class="optname">Tao Room Escape: Japanese Massage Center</span><span class="opttags"><span class="opttag">Oded #18</span></span><div class="optvenue">Virus Room Escape, Calella</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-roomions.jpg" alt="Roomions" loading="lazy"><div class="optbody"><span class="optname">Roomions</span><span class="opttags"><span class="opttag">Oded #30</span></span><div class="optvenue">Virus Room Escape, Calella</div><div class="optnote">2–7 players, 75 min.</div></div></div>
   <h3 class="optarea">Barcelona and next door</h3>
-  <div class="optrow"><span class="optname">Outline</span><span class="opttags"><span class="opttag">TERPECA #88</span></span><div class="optvenue">Cornellà de Llobregat</div><div class="optnote">In an earlier version of the plan, then taken out.</div></div>
-  <div class="optrow"><span class="optname">Dark City</span><span class="opttags"><span class="opttag">TERPECA #122</span><span class="opttag">Oded #15</span></span><div class="optvenue">Obscura Experiences</div></div>
-  <div class="optrow"><span class="optname">Exorcist</span><span class="opttags"><span class="opttag">TERPECA #131</span><span class="opttag">Oded #19</span></span><div class="optvenue">Terror Stories</div><div class="optnote">Same company as the two Essay rooms.</div></div>
-  <div class="optrow"><span class="optname">Sweeney Todd</span><span class="opttags"><span class="opttag">TERPECA #184</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div>
-  <div class="optrow"><span class="optname">Exodus</span><span class="opttags"><span class="opttag">TERPECA #186</span><span class="opttag">Oded #22</span></span><div class="optvenue">Elements</div><div class="optnote">Same company as Katrina.</div></div>
-  <div class="optrow"><span class="optname">District 111</span><span class="opttags"><span class="opttag">TERPECA #206</span><span class="opttag">Oded #27</span></span><div class="optvenue">Unreal</div></div>
-  <div class="optrow"><span class="optname">The Brewery</span><span class="opttags"><span class="opttag">TERPECA #230</span></span><div class="optvenue">Enigmik</div></div>
-  <div class="optrow"><span class="optname">Whitechapel: Charlotte’s History</span><span class="opttags"><span class="opttag">TERPECA #234</span></span><div class="optvenue">Whitechapel</div></div>
-  <div class="optrow"><span class="optname">Malum</span><span class="opttags"><span class="opttag">TERPECA #247</span></span><div class="optvenue">L’Hospitalet de Llobregat</div></div>
-  <div class="optrow"><span class="optname">11S</span><span class="opttags"><span class="opttag">TERPECA #250</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div>
-  <div class="optrow"><span class="optname">Achijira</span><span class="opttags"><span class="opttag">TERPECA #342</span></span><div class="optvenue">Red Dopamine</div></div>
-  <div class="optrow"><span class="optname">The Bar</span><span class="opttags"><span class="opttag">TERPECA #394</span></span><div class="optvenue">Unreal</div></div>
-  <div class="optrow"><span class="optname">Nakatomi Plaza</span><span class="opttags"><span class="opttag">TERPECA #409</span></span><div class="optvenue">Unreal</div></div>
-  <div class="optrow"><span class="optname">Tomb Hunter: Akasha’s Legend</span><span class="opttags"><span class="opttag">TERPECA #423</span></span><div class="optvenue">Escape Barcelona, Santa Coloma de Gramenet</div></div>
-  <div class="optrow"><span class="optname">Catacombs</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #29</span></span><div class="optvenue">Golden Pop</div></div>
-  <div class="optrow"><span class="optname">Mysteries of Kemet</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Elements, Esplugues de Llobregat</div></div>
-  <div class="optrow"><span class="optname">The Mine</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Unreal, L’Hospitalet de Llobregat</div></div>
-  <div class="optrow"><span class="optname">Slasher Party</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Open Mind</div></div>
-  <div class="optrow"><span class="optname">The Wonders of Agrabah</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Unreal</div></div>
-  <div class="optrow"><span class="optname">Ulysses Spaceship</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Maximum Escape</div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-outline.jpg" alt="Outline" loading="lazy"><div class="optbody"><span class="optname">Outline</span><span class="opttags"><span class="opttag">TERPECA #88</span></span><div class="optvenue">Cornellà de Llobregat</div><div class="optnote">In an earlier version of the plan, then taken out.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-exorcist.jpg" alt="Exorcist" loading="lazy"><div class="optbody"><span class="optname">Exorcist</span><span class="opttags"><span class="opttag">TERPECA #131</span><span class="opttag">Oded #19</span></span><div class="optvenue">Terror Stories</div><div class="optnote">Same company as the two Essay rooms.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-sweeney-todd.jpg" alt="Sweeney Todd" loading="lazy"><div class="optbody"><span class="optname">Sweeney Todd</span><span class="opttags"><span class="opttag">TERPECA #184</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-exodus.jpg" alt="Exodus" loading="lazy"><div class="optbody"><span class="optname">Exodus</span><span class="opttags"><span class="opttag">TERPECA #186</span><span class="opttag">Oded #22</span></span><div class="optvenue">Elements</div><div class="optnote">Same company as Katrina.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-district-111.jpg" alt="District 111" loading="lazy"><div class="optbody"><span class="optname">District 111</span><span class="opttags"><span class="opttag">TERPECA #206</span><span class="opttag">Oded #27</span></span><div class="optvenue">Unreal</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-brewery.jpg" alt="The Brewery" loading="lazy"><div class="optbody"><span class="optname">The Brewery</span><span class="opttags"><span class="opttag">TERPECA #230</span></span><div class="optvenue">Enigmik</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-whitechapel-charlottes-history.jpg" alt="Whitechapel: Charlotte’s History" loading="lazy"><div class="optbody"><span class="optname">Whitechapel: Charlotte’s History</span><span class="opttags"><span class="opttag">TERPECA #234</span></span><div class="optvenue">Whitechapel</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-malum.jpg" alt="Malum" loading="lazy"><div class="optbody"><span class="optname">Malum</span><span class="opttags"><span class="opttag">TERPECA #247</span></span><div class="optvenue">Krematorium, L’Hospitalet de Llobregat</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-11s.jpg" alt="11S" loading="lazy"><div class="optbody"><span class="optname">11S</span><span class="opttags"><span class="opttag">TERPECA #250</span></span><div class="optvenue">Open Mind, Cornellà de Llobregat</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-achijira.jpg" alt="Achijira" loading="lazy"><div class="optbody"><span class="optname">Achijira</span><span class="opttags"><span class="opttag">TERPECA #342</span></span><div class="optvenue">Red Dopamine</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-bar.jpg" alt="The Bar" loading="lazy"><div class="optbody"><span class="optname">The Bar</span><span class="opttags"><span class="opttag">TERPECA #394</span></span><div class="optvenue">Unreal</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-nakatomi-plaza.jpg" alt="Nakatomi Plaza" loading="lazy"><div class="optbody"><span class="optname">Nakatomi Plaza</span><span class="opttags"><span class="opttag">TERPECA #409</span></span><div class="optvenue">Unreal</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-tomb-hunter-akashas-legend.jpg" alt="Tomb Hunter: Akasha’s Legend" loading="lazy"><div class="optbody"><span class="optname">Tomb Hunter: Akasha’s Legend</span><span class="opttags"><span class="opttag">TERPECA #423</span></span><div class="optvenue">Escape Barcelona, Santa Coloma de Gramenet</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-cryogenic.jpg" alt="Cryogenic" loading="lazy"><div class="optbody"><span class="optname">Cryogenic</span><span class="opttags"><span class="opttag">Oded #33</span></span><div class="optvenue">Criogenic</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-slasher-party.jpg" alt="Slasher Party" loading="lazy"><div class="optbody"><span class="optname">Slasher Party</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Open Mind</div><div class="optnote">A slasher story set in a cabin. 2–6 players, 80 min.</div></div></div>
   <h3 class="optarea">Wine country west of Barcelona</h3>
-  <div class="optrow"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #95</span></span><div class="optvenue">Fear Factory Experience, Sant Sadurní d’Anoia</div><div class="optnote">Not related to the Athens room with the same name.</div></div>
-  <div class="optrow"><span class="optname">Cellular Odyssey</span><span class="opttags"><span class="opttag">TERPECA #352</span></span><div class="optvenue">Can Bruna, Vilafranca del Penedès</div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-possession.jpg" alt="The Possession" loading="lazy"><div class="optbody"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #95</span></span><div class="optvenue">Fear Factory Experience, Sant Sadurní d’Anoia</div><div class="optnote">Not related to the Athens room with the same name. 2–6 players, 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-cellular-odyssey.jpg" alt="Cellular Odyssey" loading="lazy"><div class="optbody"><span class="optname">Cellular Odyssey</span><span class="opttags"><span class="opttag">TERPECA #352</span></span><div class="optvenue">Can Bruna, Vilafranca del Penedès</div></div></div>
   <h3 class="optarea">Valencia &amp; Castellón</h3>
-  <div class="optrow"><span class="optname">The House Without Eyes</span><span class="opttags"><span class="opttag">TERPECA #191</span></span><div class="optvenue">Mr Wolley, Castellón</div><div class="optnote">About an hour north of Valencia.</div></div>
-  <div class="optrow"><span class="optname">Perfect Shot in Buddha’s Garden</span><span class="opttags"><span class="opttag">TERPECA #306</span></span><div class="optvenue">Factoría, Valencia</div></div>
-  <h3 class="optarea">Neighborhood still to be checked</h3>
-  <div class="optrow"><span class="optname">Tao Room Escape: Japanese Massage Center</span><span class="opttags"><span class="opttag">Oded #18</span></span></div>
-  <div class="optrow"><span class="optname">Texas Massacre</span><span class="opttags"><span class="opttag">Oded #23</span></span></div>
-  <div class="optrow"><span class="optname">Remigio VS Trump</span><span class="opttags"><span class="opttag">Oded #24</span></span></div>
-  <div class="optrow"><span class="optname">Chapter 2: Diamond of Souls</span><span class="opttags"><span class="opttag">Oded #26</span></span></div>
-  <div class="optrow"><span class="optname">Cursed Expedition</span><span class="opttags"><span class="opttag">Oded #28</span></span></div>
-  <div class="optrow"><span class="optname">Roomions</span><span class="opttags"><span class="opttag">Oded #30</span></span></div>
-  <div class="optrow"><span class="optname">Cryogenic</span><span class="opttags"><span class="opttag">Oded #33</span></span></div>
-  <div class="optrow"><span class="optname">Velatoria Escape Experience</span><span class="opttags"><span class="opttag">Oded #36</span></span></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-house-without-eyes.jpg" alt="The House Without Eyes" loading="lazy"><div class="optbody"><span class="optname">The House Without Eyes</span><span class="opttags"><span class="opttag">TERPECA #191</span></span><div class="optvenue">Mr Wolley, Castellón</div><div class="optnote">About an hour north of Valencia.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-perfect-shot-in-buddhas-garden.jpg" alt="Perfect Shot in Buddha’s Garden" loading="lazy"><div class="optbody"><span class="optname">Perfect Shot in Buddha’s Garden</span><span class="opttags"><span class="opttag">TERPECA #306</span></span><div class="optvenue">Factoría, Valencia</div></div></div>
 </section>
 
 <section class="wrap optsection" id="athens-options">
   <div class="opthead"><h2>Athens: rooms to swap in</h2></div>
-  <p class="optintro">Unplayed rooms from the 2026 TERPECA rankings and nominees, plus Oded’s lists, grouped by neighborhood. Closed rooms are left out. Hours and prices still need checking for each one.</p>
-  <h3 class="optarea">Nea Ionia &amp; Iraklio <span>Same area as Day 10</span></h3>
-  <div class="optrow"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #177</span><span class="opttag">Oded #46</span></span><div class="optvenue">Stay Alive</div><div class="optnote">Five minutes from House on the Hill. First backup if that one can’t be booked. Works for two. 100 min.</div></div>
-  <div class="optrow"><span class="optname">The Mine Box</span><span class="opttags"><span class="opttag">Oded #23</span></span><div class="optvenue">The Box</div></div>
-  <div class="optrow"><span class="optname">The School of the Burning Souls</span><span class="opttags"><span class="opttag">TERPECA #365</span><span class="opttag">Oded #43</span></span><div class="optvenue">LockDown</div></div>
-  <div class="optrow"><span class="optname">Anneliese</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Panic Button</div></div>
-  <h3 class="optarea">Acharnes &amp; Ano Liosia <span>Same area as Days 6 and 12</span></h3>
-  <div class="optrow"><span class="optname">28 Days Later</span><span class="opttags"><span class="opttag">TERPECA #29</span><span class="opttag">Oded #13</span></span><div class="optvenue">Vansa 4, Ano Liosia</div><div class="optnote">Far from central and southern Athens, but 5 to 9 minutes’ drive from the Acharnes rooms. It would have to replace a Saturday or Sunday room. 130 min.</div></div>
-  <div class="optrow"><span class="optname">Amnesia 2</span><span class="opttags"><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Same building as Hostel and Jeffrey Dahmer. 130 min.</div></div>
-  <div class="optrow"><span class="optname">Metanoia</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Same building as Hostel and Jeffrey Dahmer. 110 min.</div></div>
-  <div class="optrow"><span class="optname">Amnesia</span><span class="opttags"><span class="opttag">TERPECA #233</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Not on Neverland’s current room list, which shows only Amnesia 2.</div></div>
-  <div class="optrow"><span class="optname">Amen</span><span class="opttags"><span class="opttag">TERPECA #192</span><span class="opttag">Oded #44</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland, Agioi Anargyroi</div><div class="optnote">A different Neverland address from Hostel. 110 min.</div></div>
-  <h3 class="optarea">Peristeri &amp; Egaleo <span>Same area as Antique on Day 11</span></h3>
-  <div class="optrow"><span class="optname">The Nun</span><span class="opttags"><span class="opttag">TERPECA #74</span><span class="opttag">Oded #32</span><span class="opttag need">3+ players</span></span><div class="optvenue">Vansa, Peristeri</div><div class="optnote">Highest-ranked room left in Athens after 28 Days Later.</div></div>
-  <div class="optrow"><span class="optname">The Grudge</span><span class="opttags"><span class="opttag">TERPECA #211</span><span class="opttag">Oded #26</span></span><div class="optvenue">1Way, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Stigmata</span><span class="opttags"><span class="opttag">TERPECA #226</span><span class="opttag">Oded #25</span></span><div class="optvenue">Dark Maze, Egaleo</div></div>
-  <div class="optrow"><span class="optname">Lunacy</span><span class="opttags"><span class="opttag">TERPECA #227</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Horrorville, Egaleo</div></div>
-  <div class="optrow"><span class="optname">03:15</span><span class="opttags"><span class="opttag">TERPECA #252</span></span><div class="optvenue">Insanity, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Lethal Decision 2: Hell Awaits</span><span class="opttags"><span class="opttag">TERPECA #265</span></span><div class="optvenue">EscapeClue, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Lethal Decision</span><span class="opttags"><span class="opttag">TERPECA #319</span></span><div class="optvenue">EscapeClue, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Sherlock Maze 2</span><span class="opttags"><span class="opttag">TERPECA #345</span><span class="opttag">Oded #42</span></span><div class="optvenue">Sherlocked Homes, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Cryogenesis: The Experiment Phase 1</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Run Productions, Peristeri</div></div>
-  <div class="optrow"><span class="optname">Ninja Turtles</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Mastermind, Peristeri</div></div>
-  <h3 class="optarea">Central Athens <span>Same area as Day 11</span></h3>
-  <div class="optrow"><span class="optname">Sinister</span><span class="opttags"><span class="opttag">TERPECA #266</span></span><div class="optvenue">Lockholic</div></div>
-  <div class="optrow"><span class="optname">Deadlock: The Brother’s Redemption</span><span class="opttags"><span class="opttag">Oded #27</span></span></div>
-  <div class="optrow"><span class="optname">A Cheap Ticket</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
-  <div class="optrow"><span class="optname">Sociopath</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #48</span></span><div class="optvenue">Blind Alley</div></div>
-  <div class="optrow"><span class="optname">Cosmos 05: Death in Space</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Escapepolis Gazi</div></div>
-  <h3 class="optarea">Kallithea &amp; Moschato <span>Same area as Days 7, 8 and 9</span></h3>
-  <div class="optrow"><span class="optname">Woman in Black</span><span class="opttags"><span class="opttag">TERPECA #273</span><span class="opttag">Oded #11</span><span class="opttag need">3+ players</span></span><div class="optvenue">Coven</div><div class="optnote">Same building as Grithin Gifford. 100 min.</div></div>
-  <div class="optrow"><span class="optname">Black Phone</span><span class="opttags"><span class="opttag">TERPECA #157</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Idrigo</div></div>
-  <div class="optrow"><span class="optname">Whistleblower</span><span class="opttags"><span class="opttag">TERPECA #224</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Brain On</div></div>
-  <div class="optrow"><span class="optname">The Sacrifice</span><span class="opttags"><span class="opttag">TERPECA #197</span><span class="opttag">Oded #24</span></span><div class="optvenue">Disappear, Moschato</div></div>
-  <div class="optrow"><span class="optname">Monika’s Diary</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Ban Bang Theory</div></div>
-  <h3 class="optarea">Agios Dimitrios <span>Same area as Evil Inside on Day 9</span></h3>
-  <div class="optrow"><span class="optname">The Last of Us</span><span class="opttags"><span class="opttag">TERPECA #176</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Mystic Corporation</div></div>
-  <div class="optrow"><span class="optname">The Litchver Woodland</span><span class="opttags"><span class="opttag">TERPECA #385</span></span><div class="optvenue">Ban Bang Theory</div></div>
-  <h3 class="optarea">Chalandri &amp; Galatsi <span>Northeast, away from the planned days</span></h3>
-  <div class="optrow"><span class="optname">The Crypt: Fallen Sky</span><span class="opttags"><span class="opttag">TERPECA #129</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Escapepolis Spectroom, Chalandri</div></div>
-  <div class="optrow"><span class="optname">The Butcher</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #38</span></span><div class="optvenue">Escapepolis Galatsi</div></div>
-  <h3 class="optarea">Neighborhood still to be checked</h3>
-  <div class="optrow"><span class="optname">Houdini: The Dark Truth</span><span class="opttags"><span class="opttag">TERPECA #98</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">No Exit, in Ilioupoli or Neos Kosmos</div><div class="optnote">Cut earlier to bring a five-game day down to three.</div></div>
-  <div class="optrow"><span class="optname">The Maid</span><span class="opttags"><span class="opttag">TERPECA #120</span><span class="opttag">Oded #39</span></span><div class="optvenue">Vansa</div></div>
-  <div class="optrow"><span class="optname">Der Solist</span><span class="opttags"><span class="opttag">TERPECA #123</span></span><div class="optvenue">Paranoid Guys</div></div>
-  <div class="optrow"><span class="optname">Soviet Sleep Experiment</span><span class="opttags"><span class="opttag">TERPECA #139</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Secret Code Company</div></div>
-  <div class="optrow"><span class="optname">Zoe: Luna’s Revenge</span><span class="opttags"><span class="opttag">TERPECA #182</span><span class="opttag">Oded #19</span></span><div class="optvenue">XII Divisions</div></div>
-  <div class="optrow"><span class="optname">Secret Novel</span><span class="opttags"><span class="opttag">TERPECA #194</span></span><div class="optvenue">No Hope</div></div>
-  <div class="optrow"><span class="optname">Wrong Turn</span><span class="opttags"><span class="opttag">TERPECA #236</span></span><div class="optvenue">Fear Factor</div></div>
-  <div class="optrow"><span class="optname">Mystic Project</span><span class="opttags"><span class="opttag">TERPECA #284</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Mystic Corporation</div></div>
-  <div class="optrow"><span class="optname">Death Row</span><span class="opttags"><span class="opttag">TERPECA #300</span><span class="opttag">Oded #36</span></span><div class="optvenue">No Exit, in Ilioupoli or Neos Kosmos</div></div>
-  <div class="optrow"><span class="optname">Manifesto</span><span class="opttags"><span class="opttag">TERPECA #331</span></span><div class="optvenue">Dark Vision Project</div></div>
-  <div class="optrow"><span class="optname">Truth or Dare</span><span class="opttags"><span class="opttag">TERPECA #370</span></span><div class="optvenue">Clock</div></div>
-  <div class="optrow"><span class="optname">Experimentum X</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #29</span></span><div class="optvenue">Trapped</div></div>
-  <div class="optrow"><span class="optname">The Curse of La Llorona</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Vansa</div></div>
-  <div class="optrow"><span class="optname">Omerta</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Last Wish</div></div>
-  <div class="optrow"><span class="optname">Día de los Muertos</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Mystery Lab &amp; Paradox Project</div></div>
-  <div class="optrow"><span class="optname">The Painting</span><span class="opttags"><span class="opttag">TERPECA nominee</span></span><div class="optvenue">Dark Sense</div></div>
-  <div class="optrow"><span class="optname">Dark Mirror</span><span class="opttags"><span class="opttag">Oded #28</span></span></div>
-  <div class="optrow"><span class="optname">Frankenstein’s Legacy</span><span class="opttags"><span class="opttag">Oded #31</span></span></div>
-  <div class="optrow"><span class="optname">Age of Dawn</span><span class="opttags"><span class="opttag">Oded #35</span></span></div>
-  <div class="optrow"><span class="optname">Escape the Car (Killer Edition)</span><span class="opttags"><span class="opttag">Oded #37</span></span></div>
-  <div class="optrow"><span class="optname">The E.N.D. Project</span><span class="opttags"><span class="opttag">Oded #41</span></span></div>
-  <div class="optrow"><span class="optname">H-Ice-T Tiki</span><span class="opttags"><span class="opttag">Oded #45</span></span></div>
-  <div class="optrow"><span class="optname">Pandemonium</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
-  <div class="optrow"><span class="optname">You Are Next</span><span class="opttags"><span class="opttag">Oded wants to play</span></span></div>
+  <p class="optintro">Unplayed rooms from the 2026 TERPECA rankings and Oded’s lists, grouped by neighborhood. Closed rooms are left out. Hours and prices still need checking for each one.</p>
+  <h3 class="optarea">Nea Ionia &amp; Iraklio <span>Same area as Day 6</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-possession.jpg" alt="The Possession" loading="lazy"><div class="optbody"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #177</span><span class="opttag">Oded #46</span></span><div class="optvenue">Stay Alive, Nea Ionia</div><div class="optnote">Five minutes from House on the Hill, so it is the first backup if that one can’t be booked. 2–5 players, 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-soviet-sleep-experiment.jpg" alt="Soviet Sleep Experiment" loading="lazy"><div class="optbody"><span class="optname">Soviet Sleep Experiment</span><span class="opttags"><span class="opttag">TERPECA #139</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Secret Code Company, Nea Chalkidona</div><div class="optnote">The suburb next to Nea Ionia. 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-school-of-the-burning-souls.jpg" alt="The School of the Burning Souls" loading="lazy"><div class="optbody"><span class="optname">The School of the Burning Souls</span><span class="opttags"><span class="opttag">TERPECA #365</span><span class="opttag">Oded #43</span></span><div class="optvenue">LockDown, Nea Ionia</div><div class="optnote">2–6 players, 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-mine-box.jpg" alt="The Mine Box" loading="lazy"><div class="optbody"><span class="optname">The Mine Box</span><span class="opttags"><span class="opttag">Oded #23</span></span><div class="optvenue">The Box, Nea Ionia</div><div class="optnote">2–6 players, 80 min.</div></div></div>
+  <h3 class="optarea">Acharnes &amp; Ano Liosia <span>Same area as Days 8 and 12</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-28-days-later.jpg" alt="28 Days Later" loading="lazy"><div class="optbody"><span class="optname">28 Days Later</span><span class="opttags"><span class="opttag">TERPECA #29</span><span class="opttag">Oded #13</span></span><div class="optvenue">Vansa 4, Ano Liosia</div><div class="optnote">5 to 9 minutes’ drive from the Acharnes rooms. 2–7 players, 130 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-amen.jpg" alt="Amen" loading="lazy"><div class="optbody"><span class="optname">Amen</span><span class="opttags"><span class="opttag">TERPECA #192</span><span class="opttag">Oded #44</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland, Agioi Anargyroi</div><div class="optnote">A different Neverland address from Hostel. 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-amnesia.jpg" alt="Amnesia" loading="lazy"><div class="optbody"><span class="optname">Amnesia</span><span class="opttags"><span class="opttag">TERPECA #233</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">105 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-amnesia-2.jpg" alt="Amnesia 2" loading="lazy"><div class="optbody"><span class="optname">Amnesia 2</span><span class="opttags"><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Neverland</div><div class="optnote">Same building as Hostel and Jeffrey Dahmer. 130 min.</div></div></div>
+  <h3 class="optarea">Peristeri, Egaleo &amp; Petroupoli <span>Same area as The Nun and Antique on Day 10</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-maid.jpg" alt="The Maid" loading="lazy"><div class="optbody"><span class="optname">The Maid</span><span class="opttags"><span class="opttag">TERPECA #120</span><span class="opttag">Oded #39</span></span><div class="optvenue">Vansa, Peristeri</div><div class="optnote">Same building as The Nun. 2–6 players, 150 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-der-solist.jpg" alt="Der Solist" loading="lazy"><div class="optbody"><span class="optname">Der Solist</span><span class="opttags"><span class="opttag">TERPECA #123</span></span><div class="optvenue">Paranoid Guys, Petroupoli</div><div class="optnote">2–5 players, 105 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-zoe-lunas-revenge.jpg" alt="Zoe: Luna’s Revenge" loading="lazy"><div class="optbody"><span class="optname">Zoe: Luna’s Revenge</span><span class="opttags"><span class="opttag">TERPECA #182</span><span class="opttag">Oded #19</span></span><div class="optvenue">XII Divisions, Egaleo</div><div class="optnote">2–6 players, 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-secret-novel.jpg" alt="Secret Novel" loading="lazy"><div class="optbody"><span class="optname">Secret Novel</span><span class="opttags"><span class="opttag">TERPECA #194</span></span><div class="optvenue">No Hope, Petroupoli</div><div class="optnote">2–6 players, 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-grudge.jpg" alt="The Grudge" loading="lazy"><div class="optbody"><span class="optname">The Grudge</span><span class="opttags"><span class="opttag">TERPECA #211</span><span class="opttag">Oded #26</span></span><div class="optvenue">1Way, Peristeri</div><div class="optnote">2–6 players, 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-stigmata.jpg" alt="Stigmata" loading="lazy"><div class="optbody"><span class="optname">Stigmata</span><span class="opttags"><span class="opttag">TERPECA #226</span><span class="opttag">Oded #25</span></span><div class="optvenue">Dark Maze, Egaleo</div><div class="optnote">2–5 players, 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-lunacy.jpg" alt="Lunacy" loading="lazy"><div class="optbody"><span class="optname">Lunacy</span><span class="opttags"><span class="opttag">TERPECA #227</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Horrorville, Egaleo</div><div class="optnote">2–6 players, 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-03-15.jpg" alt="03:15" loading="lazy"><div class="optbody"><span class="optname">03:15</span><span class="opttags"><span class="opttag">TERPECA #252</span></span><div class="optvenue">Insanity, Peristeri</div><div class="optnote">2–6 players, 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-lethal-decision-2-hell-awaits.jpg" alt="Lethal Decision 2: Hell Awaits" loading="lazy"><div class="optbody"><span class="optname">Lethal Decision 2: Hell Awaits</span><span class="opttags"><span class="opttag">TERPECA #265</span></span><div class="optvenue">EscapeClue, Peristeri</div><div class="optnote">2–5 players, 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-lethal-decision.jpg" alt="Lethal Decision" loading="lazy"><div class="optbody"><span class="optname">Lethal Decision</span><span class="opttags"><span class="opttag">TERPECA #319</span></span><div class="optvenue">EscapeClue, Peristeri</div><div class="optnote">2–6 players, 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-sherlock-maze-2.jpg" alt="Sherlock Maze 2" loading="lazy"><div class="optbody"><span class="optname">Sherlock Maze 2</span><span class="opttags"><span class="opttag">TERPECA #345</span><span class="opttag">Oded #42</span></span><div class="optvenue">Sherlocked Homes, Peristeri</div><div class="optnote">2–5 players, 105 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-cryogenesis-the-experiment-phase-1.jpg" alt="Cryogenesis: The Experiment Phase 1" loading="lazy"><div class="optbody"><span class="optname">Cryogenesis: The Experiment Phase 1</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Run Productions, Peristeri</div><div class="optnote">Horror with actors and running. 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-pandemonium.jpg" alt="Pandemonium" loading="lazy"><div class="optbody"><span class="optname">Pandemonium</span><span class="opttags"><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Horrorville, Egaleo</div><div class="optnote">Circus horror with actors. 100 min.</div></div></div>
+  <h3 class="optarea">Central Athens <span>Same area as Days 9 and 10</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-sinister.jpg" alt="Sinister" loading="lazy"><div class="optbody"><span class="optname">Sinister</span><span class="opttags"><span class="opttag">TERPECA #266</span></span><div class="optvenue">Lockholic</div><div class="optnote">2–5 players, 105 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-deadlock-the-brothers-redemption.jpg" alt="Deadlock: The Brother’s Redemption" loading="lazy"><div class="optbody"><span class="optname">Deadlock: The Brother’s Redemption</span><span class="opttags"><span class="opttag">Oded #27</span></span><div class="optvenue">Reality Ripples</div><div class="optnote">2–6 players, 90 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-escape-the-car-killer-edition.jpg" alt="Escape the Car (Killer Edition)" loading="lazy"><div class="optbody"><span class="optname">Escape the Car (Killer Edition)</span><span class="opttags"><span class="opttag">Oded #37</span></span><div class="optvenue">Lockholic</div><div class="optnote">2–4 players, 80 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-sociopath.jpg" alt="Sociopath" loading="lazy"><div class="optbody"><span class="optname">Sociopath</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #48</span><span class="opttag need">3+ players</span></span><div class="optvenue">Blind Alley</div><div class="optnote">Horror with actors and running. 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-a-cheap-ticket.jpg" alt="A Cheap Ticket" loading="lazy"><div class="optbody"><span class="optname">A Cheap Ticket</span><span class="opttags"><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Cerca Trova</div><div class="optnote">120 min.</div></div></div>
+  <h3 class="optarea">Kallithea &amp; Moschato <span>Same area as Days 7, 9 and 11</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-black-phone.jpg" alt="Black Phone" loading="lazy"><div class="optbody"><span class="optname">Black Phone</span><span class="opttags"><span class="opttag">TERPECA #157</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Idrigo, Kallithea</div><div class="optnote">2–5 players, 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-sacrifice.jpg" alt="The Sacrifice" loading="lazy"><div class="optbody"><span class="optname">The Sacrifice</span><span class="opttags"><span class="opttag">TERPECA #197</span><span class="opttag">Oded #24</span><span class="opttag need">3+ players</span></span><div class="optvenue">Disappear, Moschato</div><div class="optnote">110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-whistleblower.jpg" alt="Whistleblower" loading="lazy"><div class="optbody"><span class="optname">Whistleblower</span><span class="opttags"><span class="opttag">TERPECA #224</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Brain On, Kallithea</div><div class="optnote">120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-woman-in-black.jpg" alt="Woman in Black" loading="lazy"><div class="optbody"><span class="optname">Woman in Black</span><span class="opttags"><span class="opttag">TERPECA #273</span><span class="opttag">Oded #11</span><span class="opttag need">3+ players</span></span><div class="optvenue">Coven, Kallithea</div><div class="optnote">Same building as Grithin Gifford. 100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-mystic-project.jpg" alt="Mystic Project" loading="lazy"><div class="optbody"><span class="optname">Mystic Project</span><span class="opttags"><span class="opttag">TERPECA #284</span><span class="opttag">Oded #9</span><span class="opttag need">3+ players</span></span><div class="optvenue">Mystic Corporation, Moschato</div><div class="optnote">150 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-manifesto.jpg" alt="Manifesto" loading="lazy"><div class="optbody"><span class="optname">Manifesto</span><span class="opttags"><span class="opttag">TERPECA #331</span><span class="opttag need">3+ players</span></span><div class="optvenue">Dark Vision Project, Moschato</div><div class="optnote">105 min.</div></div></div>
+  <h3 class="optarea">Agios Dimitrios &amp; Ilioupoli <span>Near Obsessed on Day 7 and Evil Inside on Day 11</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-houdini-the-dark-truth.jpg" alt="Houdini: The Dark Truth" loading="lazy"><div class="optbody"><span class="optname">Houdini: The Dark Truth</span><span class="opttags"><span class="opttag">TERPECA #98</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">No Exit, Ilioupoli</div><div class="optnote">110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-last-of-us.jpg" alt="The Last of Us" loading="lazy"><div class="optbody"><span class="optname">The Last of Us</span><span class="opttags"><span class="opttag">TERPECA #176</span><span class="opttag">Oded wants to play</span><span class="opttag need">3+ players</span></span><div class="optvenue">Mystic Corporation, Agios Dimitrios</div><div class="optnote">120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-death-row.jpg" alt="Death Row" loading="lazy"><div class="optbody"><span class="optname">Death Row</span><span class="opttags"><span class="opttag">TERPECA #300</span><span class="opttag">Oded #36</span><span class="opttag need">3+ players</span></span><div class="optvenue">No Exit, Ilioupoli</div><div class="optnote">100 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-litchver-woodland.jpg" alt="The Litchver Woodland" loading="lazy"><div class="optbody"><span class="optname">The Litchver Woodland</span><span class="opttags"><span class="opttag">TERPECA #385</span><span class="opttag need">3+ players</span></span><div class="optvenue">Ban Bang Theory, Agios Dimitrios</div><div class="optnote">90 min.</div></div></div>
+  <h3 class="optarea">Piraeus &amp; Nikaia <span>Southwest of Kallithea</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-wrong-turn.jpg" alt="Wrong Turn" loading="lazy"><div class="optbody"><span class="optname">Wrong Turn</span><span class="opttags"><span class="opttag">TERPECA #236</span><span class="opttag need">3+ players</span></span><div class="optvenue">Fear Factor, Piraeus</div><div class="optnote">120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-frankensteins-legacy.jpg" alt="Frankenstein’s Legacy" loading="lazy"><div class="optbody"><span class="optname">Frankenstein’s Legacy</span><span class="opttags"><span class="opttag">Oded #31</span><span class="opttag need">3+ players</span></span><div class="optvenue">Braincells, Piraeus</div><div class="optnote">90 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-e-n-d-project.jpg" alt="The E.N.D. Project" loading="lazy"><div class="optbody"><span class="optname">The E.N.D. Project</span><span class="opttags"><span class="opttag">Oded #41</span></span><div class="optvenue">Odyssey, Nikaia</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-you-are-next.jpg" alt="You Are Next" loading="lazy"><div class="optbody"><span class="optname">You Are Next</span><span class="opttags"><span class="opttag">Oded wants to play</span></span><div class="optvenue">Knockout, Nikaia</div><div class="optnote">2–5 players, 105 min.</div></div></div>
+  <h3 class="optarea">Chalandri, Galatsi &amp; the northeast <span>Away from the planned days</span></h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-crypt-fallen-sky.jpg" alt="The Crypt: Fallen Sky" loading="lazy"><div class="optbody"><span class="optname">The Crypt: Fallen Sky</span><span class="opttags"><span class="opttag">TERPECA #129</span><span class="opttag">Oded wants to play</span></span><div class="optvenue">Escapepolis Spectroom, Chalandri</div><div class="optnote">2–5 players, 120 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-truth-or-dare.jpg" alt="Truth or Dare" loading="lazy"><div class="optbody"><span class="optname">Truth or Dare</span><span class="opttags"><span class="opttag">TERPECA #370</span></span><div class="optvenue">Clock, Agia Paraskevi</div><div class="optnote">2–5 players, 110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-dark-mirror.jpg" alt="Dark Mirror" loading="lazy"><div class="optbody"><span class="optname">Dark Mirror</span><span class="opttags"><span class="opttag">Oded #28</span><span class="opttag need">3+ players</span></span><div class="optvenue">Escapepolis, Galatsi</div><div class="optnote">110 min.</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-h-ice-t-tiki.jpg" alt="H-Ice-T Tiki" loading="lazy"><div class="optbody"><span class="optname">H-Ice-T Tiki</span><span class="opttags"><span class="opttag">Oded #45</span></span><div class="optvenue">Way Out, Vrilissia</div></div></div>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-athens-the-butcher.jpg" alt="The Butcher" loading="lazy"><div class="optbody"><span class="optname">The Butcher</span><span class="opttags"><span class="opttag">TERPECA nominee</span><span class="opttag">Oded #38</span><span class="opttag need">3+ players</span></span><div class="optvenue">Escapepolis, Galatsi</div><div class="optnote">Horror with a live actor. 100 min.</div></div></div>
 </section>
 
 <script type="module">
@@ -563,7 +543,7 @@ const ROOMS = {
                  checkin:'18:00', checkout:'11:30 (next day)', price:'€195pp',
                  note:'Confirmed open by email for this date. 6-hour overnight experience with accommodation — pack a separate small bag.', url:'https://www.insomniacorp.com/reserves', addr:'Insomnia Corporation Hotel & Escape Rooms, Berga, Spain' },
   hill:        { name:'House on the Hill', venue:'Lockhill, Nea Ionia', rank:'TERPECA #3', duration:120,
-                 slots:null, hint:960, img:'photos/2027plan/house-on-the-hill.png', note:'Books out almost as soon as dates open. The calendar runs about 90 days ahead, so Thursday, April 8 should open around January 8. Of nine dates checked between Feb 24 and Mar 27, eight were full and one had a single 4:00 PM slot. Closed Monday and Tuesday, which leaves April 4, 7, 9 and 10 as fallbacks. Sequel to Chapel &amp; Catacombs. 1–5 players.', url:'https://lockhill.gr/booking', addr:'Averof 30, Nea Ionia 142 32, Greece' },
+                 slots:null, hint:960, img:'photos/2027plan/house-on-the-hill.png', note:'Books out almost as soon as dates open. The calendar runs about 90 days ahead, so Sunday, April 4 should open around January 4. Saturday, April 10 is the fallback and should open around January 10. Hours start at 2:00 PM on weekends and 5:00 PM on weekdays, and it is closed Monday and Tuesday. Sequel to Chapel &amp; Catacombs. 1–5 players.', url:'https://lockhill.gr/booking', addr:'Averof 30, Nea Ionia 142 32, Greece' },
   crystallake: { name:'Crystal Lake', venue:'Horror Productions, Acharnes', rank:'TERPECA #57', duration:130,
                  slots:[1020,1170,1320,1470], img:'photos/2027plan/crystal-lake.png', url:'https://horrorproductions.gr/rooms/crystal-lake-en/', addr:'Parnithos 6, Acharnes 136 73, Greece' },
   hostel:      { name:'Hostel', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #70', duration:130,
@@ -581,7 +561,7 @@ const ROOMS = {
   obsessed:    { name:'Obsessed', venue:'Dark Riddles, Dafni', rank:'TERPECA #38', duration:110,
                  slots:[1140,1275,1410], img:'photos/2027plan/obsessed.jpg', note:'2–6 players. Friday to Sunday add a 4:15 PM start. Nothing was open on the Tuesday or Thursday checked.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/obsessed', addr:'Gymnastiriou 17, Dafni 172 35, Greece' },
   trick:       { name:"Trick 'r Treat", venue:'Freaky Minds Horror Live Games 2, Akadimia Platonos', rank:'Not yet on TERPECA', duration:150,
-                 slots:null, hint:1185, img:'photos/2027plan/trick-r-treat.jpg', note:'150 minutes and 2–4 players per one listing. No open dates on its January calendar, so the start time needs a call.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/trick-or-treat', addr:'Triteas 2, Athens 104 41, Greece' },
+                 slots:null, hint:1185, img:'photos/2027plan/trick-r-treat.jpg', note:'2–4 players, in Greek or English. No open dates on its January calendar yet.', url:'https://freakymindsescaperooms.gr/book/trick-or-treat', addr:'Triteas 2, Athens 104 41, Greece' },
   dementia:    { name:'Dementia', venue:'Insane Escape Room, Kolonos', rank:'TERPECA #61', duration:130,
                  slots:[1070,1220,1370], img:'photos/2027plan/dementia.png', note:'Two listings give a 3-player minimum. The venue has not confirmed it.', min:'3+ players, to confirm', url:'https://www.escapeall.gr/en/EscapeRoom/Details/dementia', addr:'Kreontos 99, Athens 104 43, Greece' },
   antique:     { name:'Antique', venue:'Horror Bros, Peristeri', rank:'TERPECA #133', duration:105,
@@ -608,6 +588,8 @@ const ROOMS = {
   agnes:       { name:'Agnes', venue:'Nocturne, Sofokleous 250, Kallithea', rank:'TERPECA #264 · Oded #15', duration:120, min:'3+ players',
                  slots:[1140,1290,1440], img:'photos/2027plan/agnes.jpg',
                  note:'3–5 players. Friday to Sunday add a 4:30 PM start.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/agnes', addr:'Sofokleous 250, Kallithea 176 74, Greece' },
+  nun:         { name:'The Nun', venue:'Vansa, Peristeri', rank:'TERPECA #74 · Oded #32', duration:130,
+                 slots:[1080,1245,1410], img:'photos/2027plan/the-nun.jpg', note:'2–6 players. Horror with a live actor.', url:'https://www.escapeall.gr/en/EscapeRoom/Details/the-nun', addr:'Pelopida 38, Peristeri 121 34, Greece' },
   dahmer:      { name:'Jeffrey Dahmer', venue:'Neverland, Leof. Dimokratias 329, Acharnes', rank:'TERPECA #102', duration:110, min:'3+ players',
                  slots:[1125,1290,1455], img:'photos/2027plan/jeffrey-dahmer.jpg',
                  note:'3–5 players. Same building as Hostel, and on Oded’s want-to-play list.', url:'https://neverland-escape.gr/en/escape-room/jeffrey-dahmer-eng/', addr:'Leof. Dimokratias 329, Acharnes 136 75, Greece' },
@@ -699,44 +681,46 @@ const IDEAL_PLAN = {
       transit:'The Essay rooms (Riba-roja de Túria) only run evening/night — live-checked, no morning slots exist on any day. That pins them to tonight, since tomorrow evening is already the Barcelona drive. Night of the Meteor fits first, in the afternoon.',
       rooms:[ r('meteor', {defaultSlot:780, note:'1:00pm default — ~2.5hr after landing, comfortable with customs and a rental car.'}), r('essay1', {defaultSlot:1035, note:'5:15pm default — about 20 minutes’ drive from Night of the Meteor to Riba-roja de Túria. Playing Stage 1 first, in saga order.'}), r('essay2', {defaultSlot:1140, note:'7:00pm default — same venue as Essay 1, straight into Stage 2 right after.'}) ], travel:[25,0] },
     { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
-      transit:'The Hairdressing moved here from Wednesday to make room for both Essay games — it has morning/midday slots, unlike them, so it fits around Mr. Miyagi’s before the drive to Barcelona. Charon follows, on Oded’s recommendation.',
+      transit:'Two games before lunch, one after, then the drive north with dinner before Londium.',
       transitLabel:'Drive to Barcelona (~350km)',
-      rooms:[ r('miyagiThu', {defaultSlot:600, note:'10:00am default. Still flexible per Don Escape’s own policy.'}), r('hairdressing', {defaultSlot:750, note:'12:30pm default — live-checked slot, an hour after Miyagi’s finishes.'}), r('charon', {defaultSlot:900, note:'3:00pm default — live-checked slot, an hour after Hairdressing finishes.'}), r('londium', {defaultSlot:1320, note:'10:00pm default — pushed later than before to clear the drive after Charon. 7 of 8 slots open, no day restriction.'}) ], travel:[20,25,230] },
+      rooms:[ r('hairdressing', {defaultSlot:615, note:'2–6 players, €60 each for two.'}), r('miyagiThu', {ask:735, defaultSlot:735, note:'The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('charon', {defaultSlot:900, note:'Recommended by Oded. 2–6 players.'}), r('londium', {defaultSlot:1320, note:''}) ], travel:[15,20,230] },
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
-      transit:'Abduction at 10:00, Intracorpus at 12:30. NightShift is the flex item — skip it here, or it may fit Saturday evening in Barcelona before the Athens flight instead.',
-      rooms:[ r('abduction'), r('intracorpus'), r('nightshift', {flex:true, note:'Optional, and it doesn’t fit well here. The first start after Intracorpus is 3:30 PM, and Berga is an hour’s drive from Sabadell, so arrival would be about 6:30 PM, after Krugger’s 6:00 check-in. Saturday evening in Barcelona works better if the Athens flight allows it.'}) ], travel:[35,20],
+      transit:'Working north toward Berga, with a quick lunch near Doll’s Island. Dinner is part of the evening at Krugger’s Secret.',
+      rooms:[ r('abduction'), r('intracorpus'), r('dolls', {slots:[945], ask:945, defaultSlot:945, note:'2–6 players, in English on request. A 3:45 PM start reaches Berga by about 5:45, ahead of the 6:00 check-in.'}) ], travel:[35,30],
       overnightRoom:r('krugger') },
-    { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Barcelona → Athens', kind:'travel',
-      route:[ { name:'Krugger’s Secret', addr:ROOMS.krugger.addr }, { name:'Barcelona airport', addr:'Barcelona–El Prat Airport, Spain' } ],
-      text:'Checkout 11:30, drive ~84km/1.5hr to Barcelona. If NightShift got skipped Friday, an evening slot here is the other option before dropping the car and flying to Athens.',
+    { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Sabadell → Athens', kind:'travel',
+      route:[ { name:'Krugger’s Secret', addr:ROOMS.krugger.addr }, { name:'NightShift (optional)', addr:ROOMS.nightshift.addr }, { name:'Barcelona airport', addr:'Barcelona–El Prat Airport, Spain' } ],
       segments:[
-        { time:'11:30 AM', label:'Check out — Krugger’s Secret (Berga)' },
-        { time:'', label:'Drive to Barcelona', note:'111 km, about 1 hr 15 min to the airport, then drop the rental car', sub:true },
-        { time:'~12:45 PM', label:'Arrive Barcelona, drop rental car', note:'NightShift evening slot possible here if skipped Friday' },
-        { time:'—', label:'Fly Barcelona → Athens', note:'Exact flight not yet booked/researched' },
-      ] },
-    { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Acharnes', kind:'rooms',
-      transit:'Everything is in Acharnes, a few minutes apart. Evil Dead only opens at 2:20 PM on weekends, which is why Acharnes gets the Sunday.',
-      rooms:[ r('evildead', {slots:[860,1020,1180,1340], defaultSlot:860}), r('crystallake', {defaultSlot:1020}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
+        { time:'11:15 AM', label:'Leave Berga', note:'Krugger’s Secret check-out is 11:30 at the latest' },
+        { time:'', label:'Drive to Sabadell', note:'About 1 hour', sub:true },
+        { time:'12:40 PM', label:'NightShift (optional)', note:'Finishes at 2:40 PM' },
+        { time:'2:40 PM', label:'Late lunch in Sabadell' },
+        { time:'', label:'Drive to Barcelona airport', note:'About 35 minutes, then drop the rental car', sub:true },
+        { time:'Evening', label:'Fly Barcelona → Athens', note:'Flight not booked yet' },
+      ],
+      rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 3:30 PM start also works if the flight leaves late enough.'}) ], travel:[] },
+    { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
+      transit:'A later start after the Saturday night flight. House on the Hill opens at 2:00 PM on weekends, and all three rooms are neighboring suburbs. If only 4:00 PM is open there, Maestro moves to 7:30 and Nosferatu to 11:00.',
+      rooms:[ r('hill', {slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
     { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea & Dafni', kind:'rooms',
-      transit:'Southern Athens all day. The first two rooms are about 4 minutes apart, then 10 minutes’ drive to Dafni. Evening free from 8:50 PM.',
-      rooms:[ r('mansion'), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}) ], travel:[10,15] },
-    { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Kallithea & Kolonos', kind:'rooms',
-      transit:'Kallithea to Hell Hole Monastery is about 13 minutes’ drive, and Dementia is 4 minutes from there.',
-      rooms:[ r('bookstore'), r('hellholemonastery', {defaultSlot:1035}), r('dementia', {defaultSlot:1220}) ], travel:[20,10] },
-    { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
-      transit:'Southern Athens again, with a long afternoon break before Evil Inside.',
-      rooms:[ r('musicacademy'), r('evilinside', {defaultSlot:1110}), r('agnes', {defaultSlot:1290}) ], travel:[20,15] },
-    { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
-      transit:'Three neighboring suburbs, about 15 minutes’ drive apart at most. The Possession is five minutes away if House on the Hill can’t be booked.',
-      rooms:[ r('hill'), r('maestro', {defaultSlot:1170}), r('nosferatu', {defaultSlot:1380}) ], travel:[20,10] },
-    { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Metaxourgeio, Akadimia Platonos & Peristeri', kind:'rooms',
-      transit:'About 5 minutes’ drive to Trick ’r Treat, then 11 to Antique.',
-      rooms:[ r('sanatorium'), r('trick'), r('antique', {defaultSlot:1380}) ], travel:[10,15],
-      pencil:{ name:'Wax Museum', text:'Freaky Minds, Akadimia Platonos. Replacing The Sculptor, with no opening date yet. If it is running by April, it fits on this day, near Trick ’r Treat.' } },
+      transit:'Southern Athens all day. If Grithin Gifford can only do its regular 4:00 PM, Obsessed moves to 9:15.',
+      rooms:[ r('mansion', {slots:[600], ask:600, defaultSlot:600}), r('grithingifford', {slots:[900,960,1140,1320], ask:900, defaultSlot:900}), r('obsessed', {defaultSlot:1140}) ], travel:[10,15] },
+    { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
+      transit:'Everything is within ten minutes’ drive. If Crystal Lake can only do its regular 5:00 PM, Jeffrey Dahmer moves to 9:30.',
+      rooms:[ r('warrens', {slots:[630], ask:630, defaultSlot:630, note:'2–5 players. No open dates on its calendar yet.'}), r('crystallake', {slots:[870,1020,1170,1320], ask:870, defaultSlot:870}), r('dahmer', {defaultSlot:1125}) ], travel:[10,10] },
+    { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Metaxourgeio & Kolonos', kind:'rooms',
+      transit:'One long game in Kallithea, then two in central Athens. If The Sanatorium starts at 6:00 PM, Dementia moves to 10:50.',
+      rooms:[ r('bookstore', {slots:[630], ask:630, defaultSlot:630}), r('sanatorium', {ask:960, defaultSlot:960}), r('dementia', {defaultSlot:1220}) ], travel:[20,10] },
+    { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Peristeri & central Athens', kind:'rooms',
+      transit:'The one day with four games. They are 5 to 10 minutes apart, with lunch after The Nun and dinner before Antique.',
+      rooms:[ r('nun', {slots:[600,1080,1245,1410], ask:600, defaultSlot:600}), r('trick', {slots:[825], ask:825, defaultSlot:825}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {defaultSlot:1245}) ], travel:[15,10,15],
+      pencil:{ name:'Wax House: The Sculptor Returns', img:'photos/2027plan/wax-house-the-sculptor-returns.jpg', text:'Freaky Minds, Akadimia Platonos. Listed as coming soon, with no opening date yet. If it is running by April, it fits on this day, near Trick ’r Treat.' } },
+    { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
+      transit:'Southern Athens again. If Agnes can only do its regular 4:30 PM, Evil Inside moves to 9:00.',
+      rooms:[ r('musicacademy', {slots:[600], ask:600, defaultSlot:600}), r('agnes', {slots:[900,990,1140,1290,1440], ask:900, defaultSlot:900, note:'3–5 players.'}), r('evilinside', {defaultSlot:1110}) ], travel:[10,15] },
     { n:12, date:'Sat, Apr 10, 2027', wd:'Saturday', place:'Acharnes', kind:'rooms',
-      transit:'Back in Acharnes. If Warrens House has no afternoon start, Evil Dead can move here at 2:20 PM and Warrens House can take a late start on Sunday.',
-      rooms:[ r('warrens'), r('cocaina'), r('hostel', {defaultSlot:1310}) ], travel:[10,10] },
+      transit:'Back in Acharnes, done by 8:10 PM the night before the flight home. If Hostel can’t open in the morning, its regular 9:50 PM start fits after Cocaina and dinner.',
+      rooms:[ r('hostel', {slots:[630,1150,1310,1470], ask:630, defaultSlot:630}), r('evildead', {slots:[860,1020,1180,1340], defaultSlot:860, note:'3–5 players. The 2:20 PM start shows on some weekends only.'}), r('cocaina', {slots:[1080], defaultSlot:1080}) ], travel:[10,10] },
     { n:13, date:'Sun, Apr 11, 2027', wd:'Sunday', place:'Athens → Home', kind:'travel',
       text:'Fly home — nonstop Delta/Virgin Atlantic/KLM, ATH→BOS, 1:10pm–4:44pm (10h34m), $552 (same price as the Fri/Sat/Mon dates — the extra two days cost nothing extra on this fare).',
       segments:[
@@ -785,8 +769,9 @@ function roomBlock(planLabel, day, room, idx){
       room.slots.map((m,i)=>{
         const id = `${groupName}_${i}`;
         const checked = (room.defaultSlot===m) ? ' checked' : '';
-        return `<span class="slot"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
-               `<label for="${id}">${fmt(m)}</label></span>`;
+        const ask = room.ask===m;
+        return `<span class="slot${ask?' ask':''}"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
+               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label></span>`;
       }).join('') + `</div>`;
   } else {
     slotsHtml = `<span class="tbd">Start time not confirmed</span>`;
@@ -833,7 +818,7 @@ function renderDay(planLabel, day){
   let inner = '';
   if(day.kind==='travel'){
     inner = day.segments
-      ? `<div class="body">${renderTimeline(day.segments)}${routeMap(day)}</div>`
+      ? `<div class="body">${renderTimeline(day.segments)}${(day.rooms||[]).map((r,i)=>roomBlock(planLabel, day, r, i)).join('')}${routeMap(day)}</div>`
       : `<div class="body">${day.text}</div>`;
   } else if(day.kind==='open'){
     inner = `<div class="body">${day.text}</div>`;
@@ -853,7 +838,7 @@ function renderDay(planLabel, day){
       if(i < day.rooms.length-1) body += gapBlock(planLabel, day, i);
     });
     if(day.pencil){
-      body += `<div class="pencil"><b>${day.pencil.name}</b> <span>Penciled in</span><div>${day.pencil.text}</div></div>`;
+      body += `<div class="pencil"><img class="thumb" src="${day.pencil.img}" alt="${day.pencil.name}" loading="lazy"><div><b>${day.pencil.name}</b> <span>Penciled in</span><div>${day.pencil.text}</div></div></div>`;
     }
     if(day.overnightRoom){
       const or = day.overnightRoom;
@@ -936,7 +921,7 @@ function render(){
 function recompute(){
   const plan = getPlan();
   plan.days.forEach(day=>{
-    if(day.kind!=='rooms') return;
+    if(!day.rooms) return;
     let prevEnd = null, prevTravel = 0;
     day.rooms.forEach((room,i)=>{
       const groupName = uid(plan.label, day, i);
@@ -962,18 +947,19 @@ function recompute(){
           if(prevEnd!==null && start!==null){
             const have = start - prevEnd;
             const slack = have - need;
-            let cls = slack>=30 ? 'ok' : 'warn';
+            let cls = slack>=15 ? 'ok' : 'warn';
             const time = `${fmt(prevEnd)} – ${fmt(start)}`;
             if(major){
               let desc = slack>=0
-                ? `${day.transitLabel||'Drive to the next venue'} — ${dur(need)} needed, ${dur(have)} available (${slack>=90?'plenty of slack':slack>=30?'comfortable':'a little tight'})`
-                : `${day.transitLabel||'Drive to the next venue'} — needs ~${dur(need)}, only ${dur(have)} between finish and start — too tight, recheck times`;
+                ? `${day.transitLabel||'Drive to the next venue'}: about ${dur(need)}, which leaves ${dur(slack)}${slack>=60?' for a meal':''}`
+                : `${day.transitLabel||'Drive to the next venue'}: about ${dur(need)}, and only ${dur(have)} between games. Too tight.`;
               gapEl.className = `gap major ${cls}`;
               gapEl.innerHTML = `<div class="tlicon">🚗</div><div class="tlmain"><div class="tltimerange">${time}</div><div class="tldesc">${desc}</div></div>`;
             } else {
-              let label = slack>=0
-                ? `${dur(have)} gap (~${dur(need)} travel) — ${slack>=60?(prevEnd<960?'time for lunch':prevEnd<1260?'time for dinner':'time for a late bite'):slack>=30?'time for a quick bite':'tight, but doable'}`
-                : `only ${dur(have)} between finish and start, needs ~${dur(need)} to travel — too tight, recheck times`;
+              const meal = prevEnd<960 ? 'lunch' : 'dinner';
+              let label = slack<0
+                ? `Too tight: ${dur(have)} between games and about ${dur(need)} of driving`
+                : `${slack>=60?meal[0].toUpperCase()+meal.slice(1):slack>=45&&prevEnd<900?'Quick lunch':slack>=15?'Short break':'Straight to the next room'}, ${dur(have)}${need?` including ${dur(need)} of driving`:''}`;
               gapEl.className = `gap ${cls}`;
               gapEl.innerHTML = `<span class="bar"></span><span class="time">${time}</span>${label}<span class="bar"></span>`;
             }
