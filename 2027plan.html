@@ -656,7 +656,7 @@ const CURRENT_PLAN = {
 
 const IDEAL_PLAN = {
   label: 'ideal',
-  flight: 'Outbound: TAP Air Portugal, Tue Mar 30, 5:45pm, $375 (1 stop Lisbon, 2h35m layover, lands Wed 10:25am) — shortest layover of the options found, picked specifically to minimize layover and give the most usable arrival day. Return: nonstop Delta/Virgin Atlantic/KLM/Air France, Sun Apr 11, ~$552.',
+  flight: 'Outbound: TAP Air Portugal, Tue Mar 30, 5:45pm, $375 (1 stop Lisbon, 2h35m layover, lands Wed 10:25am) — shortest layover of the options found, picked specifically to minimize layover and give the most usable arrival day. Barcelona to Athens: nonstop Aegean A3 713, Sat Apr 3, 6:05pm, $178 for two. Return: nonstop Delta/Virgin Atlantic/KLM/Air France, Sun Apr 11, ~$552.',
   days: [
     { n:1, date:'Tue night, Mar 30 → Wed, Mar 31, 2027', wd:'Tue night / Wed', place:'Valencia', kind:'travel',
       text:'Red-eye out Tuesday 5:45pm, 1 stop Lisbon (2h35m layover), lands Valencia Wednesday 10:25am (local time) — $375. A cheaper $280 version of the same TAP routing exists but sits 5h10m in Lisbon and lands 5:30pm instead — the extra $95 buys back a full day and the shorter layover, so this is the one to book.',
@@ -685,10 +685,12 @@ const IDEAL_PLAN = {
         { time:'12:40 PM', label:'NightShift (optional)', note:'Finishes at 2:40 PM' },
         { time:'2:40 PM', type:'meal', label:'Lunch in Sabadell', mins:75 },
         { time:'3:55 PM', type:'drive', label:'Drive to Barcelona airport', mins:35 },
-        { time:'4:30 PM', label:'Drop the rental car' },
-        { time:'Evening', label:'Fly Barcelona → Athens', note:'Flight not booked yet' },
+        { time:'4:30 PM', label:'Drop the rental car', note:'Aegean check-in closes at 5:25 PM' },
+        { time:'6:05 PM', label:'Depart Barcelona (BCN)' },
+        { time:'', label:'Nonstop flight', note:'2h 50m, Aegean A3 713, $178 for two. Not booked yet.', sub:true },
+        { time:'9:55 PM', label:'Arrive Athens (ATH)' },
       ],
-      rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 3:30 PM start also works if the flight leaves late enough.'}) ], travel:[] },
+      rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 12:40 PM start is the one that makes the 6:05 PM flight.'}) ], travel:[] },
     { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Ano Liosia, Nea Ionia, Pefki & Iraklio', kind:'rooms',
       transit:'28 Days Later is 15 minutes’ drive from House on the Hill, which opens at 2:00 PM on weekends. If Vansa can’t open in the morning, The Mine Box in Nea Ionia has a regular 12:00 PM start. If House on the Hill only has 4:00 PM, Maestro moves to 7:30 and Nosferatu to 11:00.',
       rooms:[ r('dayslater', {slots:[600,915,1070,1225,1380], ask:600, defaultSlot:600}), r('hill', {slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,20,10] },
