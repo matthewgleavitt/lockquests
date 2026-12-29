@@ -174,7 +174,7 @@
   }
   .room:last-child{margin-bottom:0;}
   .room.flex{border-style:dashed;}
-  .room .thumb,.pencil .thumb{
+  .room .thumb{
     width:64px;height:88px;object-fit:cover;border-radius:7px;
     border:1px solid var(--line);flex:none;background:var(--surface-2);
   }
@@ -201,9 +201,6 @@
   .route li::marker{color:var(--accent);font-weight:700;}
   .route li span{color:var(--text);margin-left:6px;}
   @media (max-width:480px){ .route iframe{height:280px;} .route li span{display:block;margin-left:0;} }
-  .pencil{display:flex;gap:12px;border:1px dashed var(--ideal);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;color:var(--text-dim);}
-  .pencil b{color:var(--text);font-size:1.02rem;}
-  .pencil span{color:var(--ideal);font-weight:700;margin-left:6px;}
   .room .evidence{color:var(--ideal);font-size:.8rem;margin-top:6px;font-style:italic;}
 
   .slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
@@ -329,6 +326,7 @@
   @media (max-width:480px){ .optrow .thumb{width:104px;height:59px;} }
   .optbody{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:4px 10px;}
   .optrow .optname{font-weight:700;}
+  .optrow .optname a{color:var(--text);text-decoration:underline;text-decoration-color:var(--ideal);text-underline-offset:3px;}
   .optrow .ital{font-style:italic;font-weight:400;color:var(--text-dim);}
   .optrow .optvenue{color:var(--text-dim);font-size:.85rem;flex-basis:100%;}
   .optrow .optnote{color:var(--ideal);font-size:.8rem;font-style:italic;flex-basis:100%;}
@@ -431,6 +429,7 @@
   <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-possession.jpg" alt="The Possession" loading="lazy"><div class="optbody"><span class="optname">The Possession</span><span class="opttags"><span class="opttag">TERPECA #95</span></span><div class="optvenue">Fear Factory Experience, Sant Sadurní d’Anoia</div><div class="optnote">Not related to the Athens room with the same name. 2–6 players, 100 min.</div></div></div>
   <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-cellular-odyssey.jpg" alt="Cellular Odyssey" loading="lazy"><div class="optbody"><span class="optname">Cellular Odyssey</span><span class="opttags"><span class="opttag">TERPECA #352</span></span><div class="optvenue">Can Bruna, Vilafranca del Penedès</div></div></div>
   <h3 class="optarea">Valencia &amp; Castellón</h3>
+  <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-charon.jpg" alt="Charon" loading="lazy"><div class="optbody"><span class="optname"><a href="https://terrorstories.com/valencia/en/reservar?room=caronte" target="_blank" rel="noopener">Charon</a></span><span class="opttags"><span class="opttag">Oded #31</span></span><div class="optvenue">Terror Stories, Valencia</div><div class="optnote">Horror with a live actor and a lot of physical contact. It has a regular 3:00 PM start on Thursday, April 1, so it is the backup for Mr. Miyagi’s. 2–6 players, 90 min.</div></div></div>
   <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-the-house-without-eyes.jpg" alt="The House Without Eyes" loading="lazy"><div class="optbody"><span class="optname">The House Without Eyes</span><span class="opttags"><span class="opttag">TERPECA #191</span></span><div class="optvenue">Mr Wolley, Castellón</div><div class="optnote">About an hour north of Valencia.</div></div></div>
   <div class="optrow"><img class="thumb" src="photos/2027plan/swap-spain-perfect-shot-in-buddhas-garden.jpg" alt="Perfect Shot in Buddha’s Garden" loading="lazy"><div class="optbody"><span class="optname">Perfect Shot in Buddha’s Garden</span><span class="opttags"><span class="opttag">TERPECA #306</span></span><div class="optvenue">Factoría, Valencia</div></div></div>
 </section>
@@ -513,9 +512,6 @@ const ROOMS = {
   essay1:      { name:'Essay 1: Paranoia', venue:'Terror Stories (Experiencity), Riba-roja de Túria', rank:'TERPECA #152 · Oded #37', duration:90,
                  slots:[1035,1155,1275,1395], img:'photos/2027plan/essay-1-paranoia.jpg',
                  note:'Same venue as Essay 2 — no travel between them. Live-checked the same way: evening/night only (17:15–23:15), no morning slots. 2–7 players, 16+.', url:'https://terrorstories.com/valencia/en/reservar?room=paranoia', addr:'Carrer Sèquia del Quint 124, 46190 Riba-roja de Túria, Spain' },
-  charon:      { name:'Charon [Caronte]', venue:'Evil House Escape Room (Terror Stories), Valencia', rank:'Oded #31', duration:90,
-                 slots:[900,1020,1140], img:'photos/2027plan/charon-caronte.jpg',
-                 note:'Recommended by Oded. Terror Stories again, at a third address (Calle Ingeniero José Sirera) rather than the Essay rooms’ Riba-roja de Túria venue. Open at 15:00, 17:00 and 19:00 on both Wed Mar 31 and Thu Apr 1, 2027. 2–6 players.', url:'https://terrorstories.com/valencia/en/reservar?room=caronte', addr:'Carrer de l’Enginyer José Sirera 37, 46017 Valencia, Spain' },
   miyagiSat:   { name:"Mr. Miyagi's Tea Shop", venue:'Don Escape', rank:'TERPECA #85', duration:90,
                  slots:[600,735,870,1005,1140,1275], img:'photos/2027plan/mr-miyagis-tea-shop.jpg',
                  note:'English game only runs Sat/Sun/Mon on the calendar — Saturday qualifies.', url:'https://donescape.es/en/home/', addr:'Polo y Peyrolón 13, 46022 Valencia, Spain' },
@@ -673,12 +669,12 @@ const IDEAL_PLAN = {
         { time:'10:25 AM Wed', label:'Arrive Valencia (VLC)' },
       ] },
     { n:2, date:'Wed, Mar 31, 2027', wd:'Wednesday', place:'Valencia', kind:'rooms',
-      transit:'The Essay rooms (Riba-roja de Túria) only run evening/night — live-checked, no morning slots exist on any day. That pins them to tonight, since tomorrow evening is already the Barcelona drive. Night of the Meteor fits first, in the afternoon.',
-      rooms:[ r('meteor', {defaultSlot:780, note:'1:00pm default — ~2.5hr after landing, comfortable with customs and a rental car.'}), r('essay1', {defaultSlot:1035, note:'5:15pm default — about 20 minutes’ drive from Night of the Meteor to Riba-roja de Túria. Playing Stage 1 first, in saga order.'}), r('essay2', {defaultSlot:1140, note:'7:00pm default — same venue as Essay 1, straight into Stage 2 right after.'}) ], travel:[25,0] },
+      transit:'Land at 10:25 AM, then lunch and a rest. The two Essay rooms share a building in Riba-roja de Túria, about 25 minutes’ drive from the city, and finish at 8:40, in time for a late dinner.',
+      rooms:[ r('essay1', {defaultSlot:1035, note:'First of the two, in story order. 2–7 players.'}), r('essay2', {defaultSlot:1140, note:'Same building as Essay 1. 2–7 players.'}) ], travel:[0] },
     { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
-      transit:'Two games before lunch, one after, then the drive north with dinner before Londium.',
+      transit:'Night of the Meteor first, The Hairdressing before lunch and Mr. Miyagi’s after, then the drive north with dinner before Londium. If Don Escape can’t run the English game that afternoon, Charon has a regular 3:00 PM start.',
       transitLabel:'Drive to Barcelona (~350km)',
-      rooms:[ r('hairdressing', {defaultSlot:615, note:'2–6 players, €60 each for two.'}), r('miyagiThu', {ask:735, defaultSlot:735, note:'The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('charon', {defaultSlot:900, note:'Recommended by Oded. 2–6 players.'}), r('londium', {defaultSlot:1320, note:''}) ], travel:[15,20,230] },
+      rooms:[ r('meteor', {defaultSlot:600, note:'2–6 players. A tribute to Day of the Tentacle. Bookings for April aren’t open yet.'}), r('hairdressing', {defaultSlot:750, note:'2–6 players, €60 each for two. Bookings for April 1 are open.'}), r('miyagiThu', {slots:[600,735,870,915,1005,1140,1275], ask:915, defaultSlot:915, note:'The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('londium', {defaultSlot:1320, note:''}) ], travel:[20,15,230] },
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
       transit:'Working north toward Berga, with a quick lunch near Doll’s Island. Dinner is part of the evening at Krugger’s Secret.',
       rooms:[ r('abduction'), r('intracorpus'), r('dolls', {slots:[945], ask:945, defaultSlot:945, note:'2–6 players, in English on request. A 3:45 PM start reaches Berga by about 5:45, ahead of the 6:00 check-in.'}) ], travel:[35,30],
@@ -710,8 +706,7 @@ const IDEAL_PLAN = {
       rooms:[ r('bookstore', {slots:[630], ask:630, defaultSlot:630}), r('sanatorium', {ask:960, defaultSlot:960}), r('dementia', {defaultSlot:1220}) ], travel:[20,10] },
     { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Peristeri & central Athens', kind:'rooms',
       transit:'Four games. They are 5 to 10 minutes apart, with lunch after The Nun and dinner before Antique.',
-      rooms:[ r('nun', {slots:[600,1080,1245,1410], ask:600, defaultSlot:600}), r('trick', {slots:[825], ask:825, defaultSlot:825}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {defaultSlot:1245}) ], travel:[15,10,15],
-      pencil:{ name:'Wax House: The Sculptor Returns', img:'photos/2027plan/wax-house-the-sculptor-returns.jpg', text:'Freaky Minds, Akadimia Platonos. Listed as coming soon, with no opening date yet. If it is running by April, it fits on this day, near Trick ’r Treat.' } },
+      rooms:[ r('nun', {slots:[600,1080,1245,1410], ask:600, defaultSlot:600}), r('trick', {slots:[825], ask:825, defaultSlot:825}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {defaultSlot:1245}) ], travel:[15,10,15] },
     { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
       transit:'Southern Athens again. If Agnes can only do its regular 4:30 PM, Evil Inside moves to 9:00.',
       rooms:[ r('musicacademy', {slots:[600], ask:600, defaultSlot:600}), r('agnes', {slots:[900,990,1140,1290,1440], ask:900, defaultSlot:900, note:'3–5 players.'}), r('evilinside', {defaultSlot:1110}) ], travel:[10,15] },
@@ -851,9 +846,6 @@ function renderDay(planLabel, day){
       body += roomBlock(planLabel, day, r, i);
       if(i < day.rooms.length-1) body += gapBlock(planLabel, day, i);
     });
-    if(day.pencil){
-      body += `<div class="pencil"><img class="thumb" src="${day.pencil.img}" alt="${day.pencil.name}" loading="lazy"><div><b>${day.pencil.name}</b> <span>Penciled in</span><div>${day.pencil.text}</div></div></div>`;
-    }
     if(day.overnightRoom){
       const or = day.overnightRoom;
       body += gapBlock(planLabel, day, day.rooms.length-1);
