@@ -217,6 +217,8 @@
   .slot.ask input:checked + label{background:var(--ideal);border-color:var(--ideal);color:#0f1c29;}
   .confirmed{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:#7ee2b0;color:#0d2419;font-weight:700;font-size:.78rem;white-space:nowrap;}
   .dot.confirmed{margin:0;padding:0;}
+  .emailed{align-self:center;padding:3px 10px;border-radius:999px;background:#f1f2f6;color:#1b1f2b;font-weight:700;font-size:.75rem;white-space:nowrap;}
+  .dot.emailed{padding:0;}
   .dot.booked{border:2px solid #7ee2b0;border-radius:3px;width:14px;}
   .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
 
@@ -381,6 +383,7 @@
       <span><i class="dot accent"></i> listed start time</span>
       <span><i class="dot booked"></i> booked</span>
       <span><i class="dot confirmed"></i> time confirmed open on that date</span>
+      <span><i class="dot emailed"></i> emailed, waiting to hear</span>
       <span><i class="dot ideal"></i> ask the venue for this time</span>
       <span><i class="dot drive"></i> driving</span>
       <span><i class="dot meal"></i> lunch or dinner</span>
@@ -699,25 +702,25 @@ const IDEAL_PLAN = {
       rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 12:40 PM start is the one that makes the 6:05 PM flight.'}) ], travel:[] },
     { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
       transit:'House on the Hill opens the day. If it only has 4:00 PM, Maestro moves to 7:30 and Nosferatu to 11:00.',
-      rooms:[ r('hill', {slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020, confirmed:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
+      rooms:[ r('hill', {emailed:true, slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020, confirmed:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
     { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea, Kolonos, Peristeri & Ano Liosia', kind:'rooms',
       transit:'Four games, moving north through the day. 28 Days Later is a regular late start.',
-      rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}), r('dayslater', {slots:[1070,1225,1380], defaultSlot:1380}) ], travel:[20,15,20] },
+      rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}), r('dayslater', {emailed:true, slots:[1070,1225,1380], defaultSlot:1380}) ], travel:[20,15,20] },
     { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
       transit:'Crystal Lake opens early for this date. Everything is within ten minutes’ drive, and Warrens House fits any start from 5:00 to 7:00 PM.',
-      rooms:[ r('crystallake', {slots:[870], defaultSlot:870, confirmed:870, booked:true, note:'2 players. €35 paid, €91 due at the venue. Free changes until April 1, full refund until April 3.'}), r('warrens', {slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
+      rooms:[ r('crystallake', {slots:[870], defaultSlot:870, confirmed:870, booked:true, note:'2 players. €35 paid, €91 due at the venue. Free changes until April 1, full refund until April 3.'}), r('warrens', {emailed:true, slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
     { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Dafni & Kolonos', kind:'rooms',
       transit:'Four games, the first three in southern Athens, with dinner before Dementia.',
       rooms:[ r('bookstore', {slots:[660], ask:660, defaultSlot:660}), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}), r('dementia', {defaultSlot:1370}) ], travel:[10,15,20] },
     { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Akadimia Platonos, Peristeri & Metaxourgeio', kind:'rooms',
       transit:'A slow morning after the late finish. If Midnight Mode isn’t offered at 10:00 PM, The Sanatorium moves to 6:00 and The Nun to 11:30.',
-      rooms:[ r('trick', {slots:[900], ask:900, defaultSlot:900, note:'2–4 players, in Greek or English. Its Sunday calendar starts at 3:00 PM in Riddle Mode. No open Thursday dates yet.'}), r('nun', {slots:[1080,1245,1410], defaultSlot:1080}), r('sanatorium', {slots:[1080,1200,1320], defaultSlot:1320}) ], travel:[15,15] },
+      rooms:[ r('trick', {slots:[900], ask:900, defaultSlot:900, note:'2–4 players, in Greek or English. Its Sunday calendar starts at 3:00 PM in Riddle Mode. No open Thursday dates yet.'}), r('nun', {emailed:true, slots:[1080,1245,1410], defaultSlot:1080}), r('sanatorium', {emailed:true, slots:[1080,1200,1320], defaultSlot:1320}) ], travel:[15,15] },
     { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
       transit:'Southern Athens again. Agnes opens at 4:30 PM on Fridays.',
       rooms:[ r('musicacademy', {slots:[660], ask:660, defaultSlot:660}), r('agnes', {slots:[990,1140,1290,1440], defaultSlot:990, note:'3–5 players.'}), r('evilinside', {defaultSlot:1260}) ], travel:[10,15] },
     { n:12, date:'Sat, Apr 10, 2027', wd:'Saturday', place:'Acharnes', kind:'rooms',
       transit:'Back in Acharnes, done by midnight, with the flight home at 1:10 PM on Sunday. If Evil Dead only has its later starts that day, it moves to 10:20 PM and Hostel goes to Tuesday at 12:30 AM, after Jeffrey Dahmer.',
-      rooms:[ r('evildead', {slots:[860,1020,1180,1340], defaultSlot:860, note:'3–5 players. The 2:20 PM start shows on some weekends only.'}), r('cocaina', {slots:[1080], defaultSlot:1080}), r('hostel', {slots:[1150,1310,1470], defaultSlot:1310}) ], travel:[10,10] },
+      rooms:[ r('evildead', {emailed:true, slots:[860,1020,1180,1340], defaultSlot:860, note:'3–5 players. The 2:20 PM start shows on some weekends only.'}), r('cocaina', {emailed:true, slots:[1080], defaultSlot:1080}), r('hostel', {slots:[1150,1310,1470], defaultSlot:1310}) ], travel:[10,10] },
     { n:13, date:'Sun, Apr 11, 2027', wd:'Sunday', place:'Athens → Home', kind:'travel',
       text:'Fly home — nonstop Delta/Virgin Atlantic/KLM, ATH→BOS, 1:10pm–4:44pm (10h34m), $552 (same price as the Fri/Sat/Mon dates — the extra two days cost nothing extra on this fare).',
       segments:[
@@ -783,6 +786,7 @@ function roomBlock(planLabel, day, room, idx){
       <div class="roombody">
         <div class="rowtop">
           <span class="name">${room.url?`<a href="${room.url}" target="_blank" rel="noopener">${room.name}</a>`:room.name}${room.flex?' <span style="color:var(--text-dim);font-weight:400;">(optional)</span>':''}</span>
+          ${room.emailed?'<b class="emailed">✉\uFE0E Emailed</b>':''}
           <span class="rank">${room.rank}</span>
         </div>
         <div class="venue">${room.venue} · ${dur(room.duration)}${room.min?` · <b class="min">${room.min}</b>`:''}</div>
