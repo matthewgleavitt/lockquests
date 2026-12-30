@@ -174,6 +174,7 @@
   }
   .room:last-child{margin-bottom:0;}
   .room.flex{border-style:dashed;}
+  .room.booked{border-color:#7ee2b0;box-shadow:0 0 0 2px #7ee2b0;}
   .room .thumb{
     width:64px;height:88px;object-fit:cover;border-radius:7px;
     border:1px solid var(--line);flex:none;background:var(--surface-2);
@@ -216,6 +217,7 @@
   .slot.ask input:checked + label{background:var(--ideal);border-color:var(--ideal);color:#0f1c29;}
   .confirmed{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:#7ee2b0;color:#0d2419;font-weight:700;font-size:.78rem;white-space:nowrap;}
   .dot.confirmed{margin:0;padding:0;}
+  .dot.booked{border:2px solid #7ee2b0;border-radius:3px;width:14px;}
   .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
 
   .tbd{
@@ -377,6 +379,7 @@
     <div class="stats" id="stats"></div>
     <div class="legend">
       <span><i class="dot accent"></i> listed start time</span>
+      <span><i class="dot booked"></i> booked</span>
       <span><i class="dot confirmed"></i> time confirmed open on that date</span>
       <span><i class="dot ideal"></i> ask the venue for this time</span>
       <span><i class="dot drive"></i> driving</span>
@@ -702,7 +705,7 @@ const IDEAL_PLAN = {
       rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}), r('dayslater', {slots:[1070,1225,1380], defaultSlot:1380}) ], travel:[20,15,20] },
     { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
       transit:'Crystal Lake opens early for this date. Everything is within ten minutes’ drive, and Warrens House fits any start from 5:00 to 7:00 PM.',
-      rooms:[ r('crystallake', {slots:[870,1020,1170,1320,1470], defaultSlot:870, confirmed:870, note:'2–6 players, €126 for two. Booking takes a €35 non-refundable deposit online.'}), r('warrens', {slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
+      rooms:[ r('crystallake', {slots:[870], defaultSlot:870, confirmed:870, booked:true, note:'2 players. €35 paid, €91 due at the venue. Free changes until April 1, full refund until April 3.'}), r('warrens', {slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
     { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Dafni & Kolonos', kind:'rooms',
       transit:'Four games, the first three in southern Athens, with dinner before Dementia.',
       rooms:[ r('bookstore', {slots:[660], ask:660, defaultSlot:660}), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}), r('dementia', {defaultSlot:1370}) ], travel:[10,15,20] },
@@ -765,7 +768,7 @@ function roomBlock(planLabel, day, room, idx){
         const checked = (room.defaultSlot===m) ? ' checked' : '';
         const ask = room.ask===m;
         return `<span class="slot${ask?' ask':''}"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
-               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label>${room.confirmed===m?'<b class="confirmed">✓ Confirmed</b>':''}</span>`;
+               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label>${room.confirmed===m?`<b class="confirmed">✓ ${room.booked?'Booked':'Confirmed'}</b>`:''}</span>`;
       }).join('') + `</div>`;
   } else {
     slotsHtml = `<span class="tbd">Start time not confirmed</span>`;
@@ -775,7 +778,7 @@ function roomBlock(planLabel, day, room, idx){
   }
   const thumb = room.img ? `<img class="thumb" src="${room.img}" alt="${room.name}" loading="lazy">` : '';
   return `
-    <div class="room${room.flex?' flex':''}" data-group="${groupName}" data-duration="${room.duration}" data-hint="${room.hint??''}">
+    <div class="room${room.flex?' flex':''}${room.booked?' booked':''}" data-group="${groupName}" data-duration="${room.duration}" data-hint="${room.hint??''}">
       ${thumb}
       <div class="roombody">
         <div class="rowtop">
@@ -786,7 +789,7 @@ function roomBlock(planLabel, day, room, idx){
         ${room.note?`<div class="meta">${room.note}</div>`:''}
         ${slotsHtml}
         <div class="result" data-result="${groupName}"></div>
-        ${bookLink(room)}
+        ${room.booked?'':bookLink(room)}
       </div>
     </div>
   `;
