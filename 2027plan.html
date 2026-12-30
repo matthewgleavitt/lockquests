@@ -175,6 +175,8 @@
   .room:last-child{margin-bottom:0;}
   .room.flex{border-style:dashed;}
   .room.booked{border-color:#7ee2b0;box-shadow:0 0 0 2px #7ee2b0;}
+  .room.waiting{border-color:#ff5cad;box-shadow:0 0 0 2px #ff5cad;}
+  .dot.waiting{border:2px solid #ff5cad;border-radius:3px;width:14px;}
   .room .thumb{
     width:64px;height:88px;object-fit:cover;border-radius:7px;
     border:1px solid var(--line);flex:none;background:var(--surface-2);
@@ -217,8 +219,9 @@
   .slot.ask input:checked + label{background:var(--ideal);border-color:var(--ideal);color:#0f1c29;}
   .confirmed{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:#7ee2b0;color:#0d2419;font-weight:700;font-size:.78rem;white-space:nowrap;}
   .dot.confirmed{margin:0;padding:0;}
-  .emailed{align-self:center;padding:3px 10px;border-radius:999px;background:#f1f2f6;color:#1b1f2b;font-weight:700;font-size:.75rem;white-space:nowrap;}
-  .dot.emailed{padding:0;}
+  .room .thumbcol{flex:none;width:64px;}
+  .room .tag{display:block;margin-top:6px;padding:5px 0;border-radius:7px;background:#ff5cad;color:#2b0518;font-weight:700;font-size:.8rem;line-height:1.3;text-align:center;}
+  .room.booked .tag{background:#7ee2b0;color:#0d2419;}
   .dot.booked{border:2px solid #7ee2b0;border-radius:3px;width:14px;}
   .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
 
@@ -383,7 +386,7 @@
       <span><i class="dot accent"></i> listed start time</span>
       <span><i class="dot booked"></i> booked</span>
       <span><i class="dot confirmed"></i> time confirmed open on that date</span>
-      <span><i class="dot emailed"></i> emailed, waiting to hear</span>
+      <span><i class="dot waiting"></i> emailed, waiting to hear</span>
       <span><i class="dot ideal"></i> ask the venue for this time</span>
       <span><i class="dot drive"></i> driving</span>
       <span><i class="dot meal"></i> lunch or dinner</span>
@@ -680,7 +683,7 @@ const IDEAL_PLAN = {
     { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
       transit:'Night of the Meteor first, then lunch and Mr. Miyagi’s, and the drive north with dinner and hotel check-in before Intracorpus. If Don Escape can’t run the English game that afternoon, Charon has a regular 3:00 PM start.',
       transitLabel:'Drive to Terrassa (~350km)',
-      rooms:[ r('meteor', {defaultSlot:600, note:'2–6 players. A tribute to Day of the Tentacle. Bookings for April aren’t open yet.'}), r('miyagiThu', {ask:870, defaultSlot:870, note:'2:30 PM is a regular start. The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('intracorpus', {slots:[600,750,900,1200,1350], defaultSlot:1350, confirmed:1350, note:'2–7 players, €120 for two or €150 for three.'}) ], travel:[15,220] },
+      rooms:[ r('meteor', {defaultSlot:600, note:'2–6 players. A tribute to Day of the Tentacle. Bookings for April aren’t open yet.'}), r('miyagiThu', {emailed:'Dec 29', ask:870, defaultSlot:870, note:'2:30 PM is a regular start. The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('intracorpus', {slots:[600,750,900,1200,1350], defaultSlot:1350, confirmed:1350, note:'2–7 players, €120 for two or €150 for three.'}) ], travel:[15,220] },
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
       transit:'A slow morning after the late finish, with brunch before Londium. Abduction is next, then the drive to Berga for the 6:00 PM check-in. Dinner is part of the evening at Krugger’s Secret.',
       rooms:[ r('londium', {slots:[600,720,840,960,1080,1200,1320,1439], defaultSlot:720, confirmed:720, note:'2–6 players. Arriving more than 15 minutes late cancels the booking with no refund.'}), r('abduction', {defaultSlot:840, confirmed:840, note:'2–6 players.'}) ], travel:[25],
@@ -700,27 +703,27 @@ const IDEAL_PLAN = {
         { time:'9:55 PM', label:'Arrive Athens (ATH)' },
       ],
       rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 12:40 PM start is the one that makes the 6:05 PM flight.'}) ], travel:[] },
-    { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
-      transit:'House on the Hill opens the day. If it only has 4:00 PM, Maestro moves to 7:30 and Nosferatu to 11:00.',
-      rooms:[ r('hill', {emailed:true, slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020, confirmed:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
-    { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea, Kolonos, Peristeri & Ano Liosia', kind:'rooms',
-      transit:'Four games, moving north through the day. 28 Days Later is a regular late start.',
-      rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}), r('dayslater', {emailed:true, slots:[1070,1225,1380], defaultSlot:1380}) ], travel:[20,15,20] },
+    { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Ano Liosia, Nea Ionia, Pefki & Iraklio', kind:'rooms',
+      transit:'28 Days Later is about 15 minutes’ drive from House on the Hill. If Vansa can’t open in the morning, it goes to Monday at 11:00 PM, after Antique. If House on the Hill only has 4:00 PM, Maestro moves to 7:30 and Nosferatu to 11:00.',
+      rooms:[ r('dayslater', {emailed:'Dec 29', slots:[600], ask:600, defaultSlot:600}), r('hill', {emailed:'Dec 29', slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020, confirmed:1020}), r('nosferatu', {emailed:'Dec 29', defaultSlot:1245}) ], travel:[20,20,10] },
+    { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea, Kolonos & Peristeri', kind:'rooms',
+      transit:'Three games, moving north through the day.',
+      rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}) ], travel:[20,15] },
     { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
-      transit:'Crystal Lake opens early for this date. Everything is within ten minutes’ drive, and Warrens House fits any start from 5:00 to 7:00 PM.',
-      rooms:[ r('crystallake', {slots:[870], defaultSlot:870, confirmed:870, booked:true, note:'2 players. €35 paid, €91 due at the venue. Free changes until April 1, full refund until April 3.'}), r('warrens', {emailed:true, slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
+      transit:'Crystal Lake opens early for this date. Jeffrey Dahmer and Hostel are in the same building, about 8 minutes’ drive from Crystal Lake.',
+      rooms:[ r('crystallake', {slots:[870], defaultSlot:870, confirmed:870, booked:true, note:'2 players. €35 paid, €91 due at the venue. Free changes until April 1, full refund until April 3.'}), r('dahmer', {emailed:'Dec 29', defaultSlot:1125}), r('hostel', {emailed:'Dec 29', slots:[1150,1310,1470], defaultSlot:1310}) ], travel:[10,0] },
     { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Dafni & Kolonos', kind:'rooms',
       transit:'Four games, the first three in southern Athens, with dinner before Dementia.',
       rooms:[ r('bookstore', {slots:[660], ask:660, defaultSlot:660}), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}), r('dementia', {defaultSlot:1370}) ], travel:[10,15,20] },
     { n:10, date:'Thu, Apr 8, 2027', wd:'Thursday', place:'Akadimia Platonos, Peristeri & Metaxourgeio', kind:'rooms',
       transit:'A slow morning after the late finish. If Midnight Mode isn’t offered at 10:00 PM, The Sanatorium moves to 6:00 and The Nun to 11:30.',
-      rooms:[ r('trick', {slots:[900], ask:900, defaultSlot:900, note:'2–4 players, in Greek or English. Its Sunday calendar starts at 3:00 PM in Riddle Mode. No open Thursday dates yet.'}), r('nun', {emailed:true, slots:[1080,1245,1410], defaultSlot:1080}), r('sanatorium', {emailed:true, slots:[1080,1200,1320], defaultSlot:1320}) ], travel:[15,15] },
+      rooms:[ r('trick', {emailed:'Dec 29', slots:[900], ask:900, defaultSlot:900, note:'2–4 players, in Greek or English. Its Sunday calendar starts at 3:00 PM in Riddle Mode. No open Thursday dates yet.'}), r('nun', {emailed:'Dec 29', slots:[1080,1245,1410], defaultSlot:1080}), r('sanatorium', {emailed:'Dec 29', slots:[1080,1200,1320], defaultSlot:1320}) ], travel:[15,15] },
     { n:11, date:'Fri, Apr 9, 2027', wd:'Friday', place:'Kallithea & Agios Dimitrios', kind:'rooms',
       transit:'Southern Athens again. Agnes opens at 4:30 PM on Fridays.',
-      rooms:[ r('musicacademy', {slots:[660], ask:660, defaultSlot:660}), r('agnes', {slots:[990,1140,1290,1440], defaultSlot:990, note:'3–5 players.'}), r('evilinside', {defaultSlot:1260}) ], travel:[10,15] },
+      rooms:[ r('musicacademy', {slots:[660], ask:660, defaultSlot:660}), r('agnes', {slots:[990,1140,1290,1440], defaultSlot:990, note:'3–5 players.'}), r('evilinside', {emailed:'Dec 29', defaultSlot:1260}) ], travel:[10,15] },
     { n:12, date:'Sat, Apr 10, 2027', wd:'Saturday', place:'Acharnes', kind:'rooms',
-      transit:'Back in Acharnes, done by midnight, with the flight home at 1:10 PM on Sunday. If Evil Dead only has its later starts that day, it moves to 10:20 PM and Hostel goes to Tuesday at 12:30 AM, after Jeffrey Dahmer.',
-      rooms:[ r('evildead', {emailed:true, slots:[860,1020,1180,1340], defaultSlot:860, note:'3–5 players. The 2:20 PM start shows on some weekends only.'}), r('cocaina', {emailed:true, slots:[1080], defaultSlot:1080}), r('hostel', {slots:[1150,1310,1470], defaultSlot:1310}) ], travel:[10,10] },
+      transit:'Back in Acharnes, done by midnight, with the flight home at 1:10 PM on Sunday. If Evil Dead only has its later starts that day, it moves to 10:20 PM and Warrens House goes first, around 3:00 PM.',
+      rooms:[ r('evildead', {emailed:'Dec 29', slots:[860,1020,1180,1340], defaultSlot:860, note:'3–5 players. The 2:20 PM start shows on some weekends only.'}), r('cocaina', {emailed:'Dec 29', slots:[1080], defaultSlot:1080}), r('warrens', {emailed:'Dec 29', slots:[1290], ask:1290, defaultSlot:1290, note:'2–5 players. No open dates on its calendar yet. Any start from 9:00 to 10:00 PM fits.'}) ], travel:[10,10] },
     { n:13, date:'Sun, Apr 11, 2027', wd:'Sunday', place:'Athens → Home', kind:'travel',
       text:'Fly home — nonstop Delta/Virgin Atlantic/KLM, ATH→BOS, 1:10pm–4:44pm (10h34m), $552 (same price as the Fri/Sat/Mon dates — the extra two days cost nothing extra on this fare).',
       segments:[
@@ -771,7 +774,7 @@ function roomBlock(planLabel, day, room, idx){
         const checked = (room.defaultSlot===m) ? ' checked' : '';
         const ask = room.ask===m;
         return `<span class="slot${ask?' ask':''}"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
-               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label>${room.confirmed===m?`<b class="confirmed">✓ ${room.booked?'Booked':'Confirmed'}</b>`:''}</span>`;
+               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label>${room.confirmed===m&&!room.booked?'<b class="confirmed">✓ Confirmed</b>':''}</span>`;
       }).join('') + `</div>`;
   } else {
     slotsHtml = `<span class="tbd">Start time not confirmed</span>`;
@@ -781,12 +784,11 @@ function roomBlock(planLabel, day, room, idx){
   }
   const thumb = room.img ? `<img class="thumb" src="${room.img}" alt="${room.name}" loading="lazy">` : '';
   return `
-    <div class="room${room.flex?' flex':''}${room.booked?' booked':''}" data-group="${groupName}" data-duration="${room.duration}" data-hint="${room.hint??''}">
-      ${thumb}
+    <div class="room${room.flex?' flex':''}${room.booked?' booked':''}${room.emailed?' waiting':''}" data-group="${groupName}" data-duration="${room.duration}" data-hint="${room.hint??''}">
+      ${room.booked||room.emailed?`<div class="thumbcol">${thumb}<b class="tag">${room.booked?'Booked':`Emailed<br>${room.emailed}`}</b></div>`:thumb}
       <div class="roombody">
         <div class="rowtop">
           <span class="name">${room.url?`<a href="${room.url}" target="_blank" rel="noopener">${room.name}</a>`:room.name}${room.flex?' <span style="color:var(--text-dim);font-weight:400;">(optional)</span>':''}</span>
-          ${room.emailed?'<b class="emailed">✉\uFE0E Emailed</b>':''}
           <span class="rank">${room.rank}</span>
         </div>
         <div class="venue">${room.venue} · ${dur(room.duration)}${room.min?` · <b class="min">${room.min}</b>`:''}</div>
@@ -807,15 +809,17 @@ const timeRange = (a,b) => { const x=fmt(a), y=fmt(b); return (x.slice(-2)===y.s
 const stop = (type, time, what, to, mins) => `<div class="stop ${type}">${time?`<span class="t">${time}</span>`:''}<span><b>${what}</b>${to?' '+to:''}</span><span class="n">${mins}</span></div>`;
 
 // What happens between two games: the drive first, then whatever time is left over.
-function between(end, start, drive, to, driveLabel){
+function between(end, start, drive, to, driveLabel, moreLater){
   const name = driveLabel||'Drive', dest = driveLabel ? '' : 'to '+to;
   if(end===null || start===null) return { html: drive ? stop('drive','',name,dest,dur(drive)) : '', drive, free:0 };
   const free = start - end - drive;
   let html = drive ? stop('drive', timeRange(end, end+drive), name, dest, dur(drive)) : '';
   if(free<0) html += stop('late', '', 'Too tight', 'for these start times', dur(-free)+' short');
   else if(free>0){
-    const meal = free>=60 || (free>=45 && end<900);
-    html += stop(meal?'meal':'rest', timeRange(end+drive, start), meal ? (end<990?'Lunch':'Dinner') : 'Break', '', dur(free));
+    const at = end+drive;
+    // A late-afternoon gap is only a break when dinner comes after another game.
+    const meal = (free>=60 || (free>=45 && end<900)) && !(at>=960 && at<1080 && moreLater);
+    html += stop(meal?'meal':'rest', timeRange(at, start), meal ? (at<960?'Lunch':'Dinner') : 'Break', '', dur(free));
   }
   return { html, drive, free: Math.max(free,0) };
 }
@@ -942,7 +946,8 @@ function recompute(){
     const fill = (i, start, to) => {
       const el = document.querySelector(`[data-gap="${uid(plan.label,day,0)}_${i}"]`);
       if(!el) return;
-      const g = between(prevEnd, start, prevTravel, to, prevTravel>=60 ? day.transitLabel : '');
+      const later = document.querySelector(`[data-gap="${uid(plan.label,day,0)}_${i+1}"]`);
+      const g = between(prevEnd, start, prevTravel, to, prevTravel>=60 ? day.transitLabel : '', !!later);
       el.innerHTML = g.html; driving += g.drive; free += g.free;
     };
     day.rooms.forEach((room,i)=>{
