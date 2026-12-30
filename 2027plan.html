@@ -214,6 +214,8 @@
   .slot input:checked + label{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:700;}
   .slot.ask label{border-color:var(--ideal);color:var(--ideal);font-weight:700;}
   .slot.ask input:checked + label{background:var(--ideal);border-color:var(--ideal);color:#0f1c29;}
+  .confirmed{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:#7ee2b0;color:#0d2419;font-weight:700;font-size:.78rem;white-space:nowrap;}
+  .dot.confirmed{margin:0;padding:0;}
   .slot input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
 
   .tbd{
@@ -375,6 +377,7 @@
     <div class="stats" id="stats"></div>
     <div class="legend">
       <span><i class="dot accent"></i> listed start time</span>
+      <span><i class="dot confirmed"></i> time confirmed open on that date</span>
       <span><i class="dot ideal"></i> ask the venue for this time</span>
       <span><i class="dot drive"></i> driving</span>
       <span><i class="dot meal"></i> lunch or dinner</span>
@@ -667,15 +670,15 @@ const IDEAL_PLAN = {
       ] },
     { n:2, date:'Wed, Mar 31, 2027', wd:'Wednesday', place:'Valencia', kind:'rooms',
       transit:'Land at 10:25 AM, then lunch and a rest. The two Essay rooms share a building in Riba-roja de Túria, about 25 minutes’ drive from the city, and finish at 8:40, in time for a late dinner.',
-      rooms:[ r('essay1', {defaultSlot:1035, note:'First of the two, in story order. 2–7 players.'}), r('essay2', {defaultSlot:1140, note:'Same building as Essay 1. 2–7 players.'}) ], travel:[0] },
+      rooms:[ r('essay1', {defaultSlot:1035, confirmed:1035, note:'First of the two, in story order. 2–7 players.'}), r('essay2', {defaultSlot:1140, confirmed:1140, note:'Same building as Essay 1. 2–7 players.'}) ], travel:[0] },
     { n:3, date:'Thu, Apr 1, 2027', wd:'Thursday', place:'Valencia → Barcelona area', kind:'rooms',
       transit:'Night of the Meteor first, then lunch and Mr. Miyagi’s, and the drive north with dinner and hotel check-in before Intracorpus. If Don Escape can’t run the English game that afternoon, Charon has a regular 3:00 PM start.',
       transitLabel:'Drive to Terrassa (~350km)',
-      rooms:[ r('meteor', {defaultSlot:600, note:'2–6 players. A tribute to Day of the Tentacle. Bookings for April aren’t open yet.'}), r('miyagiThu', {ask:870, defaultSlot:870, note:'2:30 PM is a regular start. The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('intracorpus', {slots:[600,750,900,1200,1350], defaultSlot:1350, note:'2–7 players, €120 for two or €150 for three. 10:30 PM is open to book.'}) ], travel:[15,220] },
+      rooms:[ r('meteor', {defaultSlot:600, note:'2–6 players. A tribute to Day of the Tentacle. Bookings for April aren’t open yet.'}), r('miyagiThu', {ask:870, defaultSlot:870, note:'2:30 PM is a regular start. The English game normally runs Saturday to Monday, so a Thursday needs Don Escape’s OK.'}), r('intracorpus', {slots:[600,750,900,1200,1350], defaultSlot:1350, confirmed:1350, note:'2–7 players, €120 for two or €150 for three.'}) ], travel:[15,220] },
     { n:4, date:'Fri, Apr 2, 2027', wd:'Friday', place:'Barcelona area → Berga', kind:'rooms',
       transit:'A slow morning after the late finish, with brunch before Londium. Abduction is next, then the drive to Berga for the 6:00 PM check-in. Dinner is part of the evening at Krugger’s Secret.',
-      rooms:[ r('londium', {slots:[600,720,840,960,1080,1200,1320,1439], defaultSlot:720, note:'2–6 players. 12:00 PM is open to book. Arriving more than 15 minutes late cancels the booking with no refund.'}), r('abduction', {defaultSlot:840, note:'2–6 players. 2:00 PM is open to book.'}) ], travel:[25],
-      overnightRoom:r('krugger', {start:1080}), overnightTravel:80 },
+      rooms:[ r('londium', {slots:[600,720,840,960,1080,1200,1320,1439], defaultSlot:720, confirmed:720, note:'2–6 players. Arriving more than 15 minutes late cancels the booking with no refund.'}), r('abduction', {defaultSlot:840, confirmed:840, note:'2–6 players.'}) ], travel:[25],
+      overnightRoom:r('krugger', {start:1080, confirmed:'Friday, April 2 confirmed'}), overnightTravel:80 },
     { n:5, date:'Sat, Apr 3, 2027', wd:'Saturday', place:'Berga → Sabadell → Athens', kind:'travel',
       route:[ { name:'Krugger’s Secret', addr:ROOMS.krugger.addr }, { name:'NightShift (optional)', addr:ROOMS.nightshift.addr }, { name:'Barcelona airport', addr:'Barcelona–El Prat Airport, Spain' } ],
       segments:[
@@ -693,13 +696,13 @@ const IDEAL_PLAN = {
       rooms:[ r('nightshift', {flex:true, defaultSlot:760, note:'The 12:40 PM start is the one that makes the 6:05 PM flight.'}) ], travel:[] },
     { n:6, date:'Sun, Apr 4, 2027', wd:'Sunday', place:'Nea Ionia, Pefki & Iraklio', kind:'rooms',
       transit:'House on the Hill opens the day. If it only has 4:00 PM, Maestro moves to 7:30 and Nosferatu to 11:00.',
-      rooms:[ r('hill', {slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
+      rooms:[ r('hill', {slots:[840,960], ask:840, defaultSlot:840}), r('maestro', {defaultSlot:1020, confirmed:1020}), r('nosferatu', {defaultSlot:1245}) ], travel:[20,10] },
     { n:7, date:'Mon, Apr 5, 2027', wd:'Monday', place:'Kallithea, Kolonos, Peristeri & Ano Liosia', kind:'rooms',
       transit:'Four games, moving north through the day. 28 Days Later is a regular late start.',
       rooms:[ r('mansion', {slots:[690], ask:690, defaultSlot:690}), r('hellholemonastery', {defaultSlot:1035}), r('antique', {slots:[1110,1245,1380], defaultSlot:1245}), r('dayslater', {slots:[1070,1225,1380], defaultSlot:1380}) ], travel:[20,15,20] },
     { n:8, date:'Tue, Apr 6, 2027', wd:'Tuesday', place:'Acharnes', kind:'rooms',
-      transit:'Everything is within ten minutes’ drive. If Warrens House can only start later, Crystal Lake moves to 7:30 and Jeffrey Dahmer to 12:15 AM.',
-      rooms:[ r('warrens', {slots:[870], ask:870, defaultSlot:870, note:'2–5 players. No open dates on its calendar yet.'}), r('crystallake', {slots:[1020,1170,1320,1470], defaultSlot:1020}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
+      transit:'Crystal Lake opens early for this date. Everything is within ten minutes’ drive, and Warrens House fits any start from 5:00 to 7:00 PM.',
+      rooms:[ r('crystallake', {slots:[870,1020,1170,1320,1470], defaultSlot:870, confirmed:870, note:'2–6 players, €126 for two. Booking takes a €35 non-refundable deposit online.'}), r('warrens', {slots:[1050], ask:1050, defaultSlot:1050, note:'2–5 players. No open dates on its calendar yet.'}), r('dahmer', {defaultSlot:1290}) ], travel:[10,10] },
     { n:9, date:'Wed, Apr 7, 2027', wd:'Wednesday', place:'Kallithea, Dafni & Kolonos', kind:'rooms',
       transit:'Four games, the first three in southern Athens, with dinner before Dementia.',
       rooms:[ r('bookstore', {slots:[660], ask:660, defaultSlot:660}), r('grithingifford', {defaultSlot:960}), r('obsessed', {defaultSlot:1140}), r('dementia', {defaultSlot:1370}) ], travel:[10,15,20] },
@@ -762,7 +765,7 @@ function roomBlock(planLabel, day, room, idx){
         const checked = (room.defaultSlot===m) ? ' checked' : '';
         const ask = room.ask===m;
         return `<span class="slot${ask?' ask':''}"><input type="radio" name="${groupName}" id="${id}" value="${m}"${checked}>`+
-               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label></span>`;
+               `<label for="${id}">${ask?'Ask for ':''}${fmt(m)}</label>${room.confirmed===m?'<b class="confirmed">✓ Confirmed</b>':''}</span>`;
       }).join('') + `</div>`;
   } else {
     slotsHtml = `<span class="tbd">Start time not confirmed</span>`;
@@ -805,7 +808,7 @@ function between(end, start, drive, to, driveLabel){
   if(free<0) html += stop('late', '', 'Too tight', 'for these start times', dur(-free)+' short');
   else if(free>0){
     const meal = free>=60 || (free>=45 && end<900);
-    html += stop(meal?'meal':'rest', timeRange(end+drive, start), meal ? (end<960?'Lunch':'Dinner') : 'Break', '', dur(free));
+    html += stop(meal?'meal':'rest', timeRange(end+drive, start), meal ? (end<990?'Lunch':'Dinner') : 'Break', '', dur(free));
   }
   return { html, drive, free: Math.max(free,0) };
 }
@@ -851,6 +854,7 @@ function renderDay(planLabel, day){
       body += `<div class="overnight">
         <div class="name">${or.name} <span class="rank" style="margin-left:8px;">${or.rank}</span></div>
         <div class="meta">${or.venue} · check-in ${or.checkin} · check-out ${or.checkout} · ${or.price}</div>
+        ${or.confirmed?`<div style="margin-top:8px;"><b class="confirmed" style="margin-left:0;">✓ ${or.confirmed}</b></div>`:''}
         ${or.note?`<div class="note">${or.note}</div>`:''}
         ${bookLink(or)}
       </div>`;
